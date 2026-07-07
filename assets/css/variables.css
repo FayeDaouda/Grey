@@ -1,0 +1,102 @@
+/* ==========================================================================
+   GREY CONCRETE — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Couleurs officielles Grey Concrete — palette 100% monochrome, aucune couleur d'accent */
+  --noir-profond: #1A1A18;     /* fond principal dark */
+  --noir-absolu: #0D0D0D;      /* noir maximum */
+  --gris-medium: #808080;      /* variante logo */
+  --gris-anthracite: #3D3D3D;  /* variante logo dark */
+  --blanc: #FFFFFF;            /* texte / logo clair / fond clair */
+
+  /* Nuances dérivées (overlays, bordures, états) — toujours en niveaux de gris */
+  --noir-90: rgba(13, 13, 13, 0.9);
+  --noir-70: rgba(13, 13, 13, 0.7);
+  --noir-40: rgba(13, 13, 13, 0.4);
+
+  --blanc-80: rgba(255, 255, 255, 0.8);
+  --blanc-40: rgba(255, 255, 255, 0.4);
+  --blanc-14: rgba(255, 255, 255, 0.14);
+  --blanc-08: rgba(255, 255, 255, 0.08);
+
+  /* Rôles sémantiques */
+  --bg: var(--noir-profond);
+  --bg-deep: var(--noir-absolu);
+  --surface: #232321;
+  --text: var(--blanc);
+  --text-muted: var(--gris-medium);
+  --accent: var(--gris-medium);
+  --border: var(--blanc-08);
+  --border-light: var(--blanc-14);
+
+  /* Typographies */
+  --font-display: 'A-Space Demo', 'Space Grotesk', sans-serif; /* police officielle — H1, hero, logo GREY */
+  --font-subtitle: 'Avenir', 'Poppins', sans-serif; /* police officielle — H2, H3, tagline logo */
+  --font-body: 'Roboto', sans-serif;             /* corps de texte, officielle */
+
+  /* Échelle typographique (fluide, clamp) */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --fs-2xl: clamp(2.25rem, 1.7rem + 2.5vw, 3.5rem);
+  --fs-3xl: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  --fs-4xl: clamp(3.5rem, 2rem + 7vw, 7.5rem);
+
+  /* Interlignage & tracking */
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-normal: 1.55;
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.08em;
+  --ls-wider: 0.2em;
+
+  /* Espacements (échelle 8px) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  --sp-11: 12rem;
+
+  /* Layout */
+  --container-max: 1440px;
+  --container-pad: clamp(1.5rem, 4vw, 5rem);
+  --grid-gap: var(--sp-5);
+
+  /* Rayons */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.77, 0, 0.175, 1); /* snap architectural — préloader & séquence hero */
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+  --dur-slower: 1200ms;
+
+  /* Z-index */
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-cursor: 400;
+
+  /* Breakpoints (référence, utilisés dans responsive.css) */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+}

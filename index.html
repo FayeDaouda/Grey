@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grey Concrete — Cabinet de développement immobilier, d'architecture et d'aménagement intérieur</title>
+
+  <!-- Google Fonts : Space Grotesk (titres) · Poppins (sous-titres) · Roboto (corps de texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Sans JS, la séquence d'ouverture ne peut pas se déclencher : on affiche le hero directement -->
+  <noscript>
+    <style>
+      .preloader { display: none; }
+      .hero-arch__vline, .hero-arch__hline, .hero-arch__coords,
+      .hero-arch__viewport, .hero-arch__curtain,
+      .hero-arch__line > span, .hero-arch__footer,
+      .hero-arch__scroll, .hero-arch__marquee {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <div class="preloader" id="preloader">
+    <svg class="preloader__building" viewBox="0 20 1000 480" aria-hidden="true">
+      <path d="M0.0,330.0 L150.0,330.0" pathLength="1" style="--d:0.00s;--dur:0.45s"/>
+      <path d="M955.0,352.0 L1000.0,352.0" pathLength="1" style="--d:0.10s;--dur:0.30s"/>
+      <path d="M140.0,432.0 L1000.0,379.0" pathLength="1" style="--d:0.15s;--dur:0.65s"/>
+      <path d="M55.0,472.0 L1000.0,396.0" pathLength="1" style="--d:0.28s;--dur:0.65s"/>
+      <path d="M560.0,115.0 L560.0,405.0" pathLength="1" style="--d:0.60s;--dur:0.55s"/>
+      <path d="M560.0,115.0 L282.8,175.2" pathLength="1" style="--d:0.78s;--dur:0.50s"/>
+      <path d="M560.0,405.0 L282.8,384.0" pathLength="1" style="--d:0.90s;--dur:0.50s"/>
+      <path d="M282.8,175.2 L282.8,384.0" pathLength="1" style="--d:1.02s;--dur:0.45s"/>
+      <path d="M560.0,115.0 L974.8,188.1" pathLength="1" style="--d:1.10s;--dur:0.50s"/>
+      <path d="M974.8,188.1 L974.8,260.7" pathLength="1" style="--d:1.22s;--dur:0.40s"/>
+      <path d="M560.0,225.0 L974.8,260.7" pathLength="1" style="--d:1.30s;--dur:0.50s"/>
+      <path d="M560.0,225.0 L852.8,250.2" pathLength="1" style="--d:1.42s;--dur:0.50s"/>
+      <path d="M852.8,250.2 L852.8,387.0" pathLength="1" style="--d:1.50s;--dur:0.40s"/>
+      <path d="M560.0,405.0 L852.8,387.0" pathLength="1" style="--d:1.56s;--dur:0.50s"/>
+      <path d="M270.0,75.0 L270.0,355.0" pathLength="1" style="--d:1.55s;--dur:0.50s"/>
+      <path d="M270.0,75.0 L25.0,164.2" pathLength="1" style="--d:1.70s;--dur:0.50s"/>
+      <path d="M270.0,355.0 L25.0,346.2" pathLength="1" style="--d:1.80s;--dur:0.50s"/>
+      <path d="M25.0,164.2 L25.0,346.2" pathLength="1" style="--d:1.90s;--dur:0.40s"/>
+      <path d="M270.0,75.0 L421.0,100.5" pathLength="1" style="--d:1.98s;--dur:0.50s"/>
+      <path d="M421.0,100.5 L421.0,352.5" pathLength="1" style="--d:2.06s;--dur:0.40s"/>
+      <path d="M270.0,355.0 L421.0,352.5" pathLength="1" style="--d:2.14s;--dur:0.50s"/>
+      <path d="M288.0,75.0 L288.0,44.0" pathLength="1" style="--d:2.20s;--dur:0.30s"/>
+      <path d="M288.0,44.0 L312.0,40.0" pathLength="1" style="--d:2.26s;--dur:0.25s"/>
+      <path d="M312.0,40.0 L312.0,75.0" pathLength="1" style="--d:2.30s;--dur:0.30s"/>
+      <path d="M34.0,302.0 L150.0,295.0 L251.1,297.2" pathLength="1" style="--d:2.10s;--dur:0.55s"/>
+      <path d="M34.0,358.0 L150.0,365.0 L251.1,362.8" pathLength="1" style="--d:2.20s;--dur:0.55s"/>
+      <path d="M150.0,295.0 L150.0,365.0" pathLength="1" style="--d:2.30s;--dur:0.30s"/>
+      <path d="M34.0,302.0 L34.0,358.0" pathLength="1" style="--d:2.36s;--dur:0.30s"/>
+      <path d="M251.1,297.2 L251.1,362.8" pathLength="1" style="--d:2.42s;--dur:0.30s"/>
+      <path d="M540.6,119.2 L540.6,403.5" pathLength="1" style="--d:2.35s;--dur:0.35s"/>
+      <path d="M520.6,123.5 L520.6,402.0" pathLength="1" style="--d:2.39s;--dur:0.35s"/>
+      <path d="M500.7,127.9 L500.7,400.5" pathLength="1" style="--d:2.42s;--dur:0.35s"/>
+      <path d="M480.7,132.2 L480.7,399.0" pathLength="1" style="--d:2.46s;--dur:0.35s"/>
+      <path d="M460.8,136.6 L460.8,397.5" pathLength="1" style="--d:2.49s;--dur:0.35s"/>
+      <path d="M440.8,140.9 L440.8,396.0" pathLength="1" style="--d:2.52s;--dur:0.35s"/>
+      <path d="M420.8,145.2 L420.8,394.5" pathLength="1" style="--d:2.56s;--dur:0.35s"/>
+      <path d="M400.9,149.6 L400.9,392.9" pathLength="1" style="--d:2.60s;--dur:0.35s"/>
+      <path d="M380.9,153.9 L380.9,391.4" pathLength="1" style="--d:2.63s;--dur:0.35s"/>
+      <path d="M361.0,158.2 L361.0,389.9" pathLength="1" style="--d:2.67s;--dur:0.35s"/>
+      <path d="M341.0,162.6 L341.0,388.4" pathLength="1" style="--d:2.70s;--dur:0.35s"/>
+      <path d="M321.1,166.9 L321.1,386.9" pathLength="1" style="--d:2.74s;--dur:0.35s"/>
+      <path d="M301.1,171.2 L301.1,385.4" pathLength="1" style="--d:2.77s;--dur:0.35s"/>
+      <path d="M560.0,132.6 L974.8,199.7" pathLength="1" style="--d:2.55s;--dur:0.40s"/>
+      <path d="M560.0,144.2 L974.8,207.3" pathLength="1" style="--d:2.60s;--dur:0.40s"/>
+      <path d="M560.0,155.7 L974.8,215.0" pathLength="1" style="--d:2.65s;--dur:0.40s"/>
+      <path d="M560.0,167.2 L974.8,222.6" pathLength="1" style="--d:2.70s;--dur:0.40s"/>
+      <path d="M560.0,178.8 L974.8,230.2" pathLength="1" style="--d:2.75s;--dur:0.40s"/>
+      <path d="M560.0,190.4 L974.8,237.8" pathLength="1" style="--d:2.80s;--dur:0.40s"/>
+      <path d="M560.0,201.9 L974.8,245.5" pathLength="1" style="--d:2.85s;--dur:0.40s"/>
+      <path d="M560.0,250.2 L852.8,269.4" pathLength="1" style="--d:2.90s;--dur:0.40s"/>
+      <path d="M586.4,251.9 L586.4,403.4" pathLength="1" style="--d:2.95s;--dur:0.30s"/>
+      <path d="M615.6,253.8 L615.6,401.6" pathLength="1" style="--d:2.98s;--dur:0.30s"/>
+      <path d="M644.9,255.8 L644.9,399.8" pathLength="1" style="--d:3.01s;--dur:0.30s"/>
+      <path d="M674.2,257.7 L674.2,398.0" pathLength="1" style="--d:3.04s;--dur:0.30s"/>
+      <path d="M703.5,259.6 L703.5,396.2" pathLength="1" style="--d:3.07s;--dur:0.30s"/>
+      <path d="M732.8,261.5 L732.8,394.4" pathLength="1" style="--d:3.10s;--dur:0.30s"/>
+      <path d="M762.0,263.4 L762.0,392.6" pathLength="1" style="--d:3.13s;--dur:0.30s"/>
+      <path d="M791.3,265.3 L791.3,390.8" pathLength="1" style="--d:3.16s;--dur:0.30s"/>
+      <path d="M820.6,267.2 L820.6,389.0" pathLength="1" style="--d:3.19s;--dur:0.30s"/>
+      <path d="M245.5,83.9 L245.5,354.1" pathLength="1" style="--d:3.00s;--dur:0.30s"/>
+      <path d="M218.6,93.7 L218.6,353.2" pathLength="1" style="--d:3.03s;--dur:0.30s"/>
+      <path d="M191.6,103.6 L191.6,352.2" pathLength="1" style="--d:3.06s;--dur:0.30s"/>
+      <path d="M164.7,113.4 L164.7,351.2" pathLength="1" style="--d:3.09s;--dur:0.30s"/>
+      <path d="M137.7,123.2 L137.7,350.3" pathLength="1" style="--d:3.12s;--dur:0.30s"/>
+      <path d="M110.8,133.0 L110.8,349.3" pathLength="1" style="--d:3.15s;--dur:0.30s"/>
+      <path d="M83.8,142.8 L83.8,348.4" pathLength="1" style="--d:3.18s;--dur:0.30s"/>
+      <path d="M56.9,152.6 L56.9,347.4" pathLength="1" style="--d:3.21s;--dur:0.30s"/>
+      <path d="M200.0,428.3 L152.8,420.9" pathLength="1" style="--d:3.10s;--dur:0.30s"/>
+      <path d="M278.0,423.4 L224.9,416.4" pathLength="1" style="--d:3.15s;--dur:0.30s"/>
+      <path d="M356.0,418.6 L297.1,411.9" pathLength="1" style="--d:3.20s;--dur:0.30s"/>
+      <path d="M434.0,413.7 L369.2,407.4" pathLength="1" style="--d:3.25s;--dur:0.30s"/>
+      <path d="M512.0,408.9 L441.4,402.9" pathLength="1" style="--d:3.30s;--dur:0.30s"/>
+      <path d="M590.0,404.0 L513.5,398.5" pathLength="1" style="--d:3.35s;--dur:0.30s"/>
+      <path d="M668.0,399.2 L585.6,394.0" pathLength="1" style="--d:3.40s;--dur:0.30s"/>
+    </svg>
+    <p class="preloader__label">Grey Concrete — Dakar</p>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">
+      <img src="assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" class="is-active">Accueil</a>
+      <span class="nav__divider"></span>
+      <a href="pages/le-cabinet.html">À propos</a>
+      <span class="nav__divider"></span>
+      <a href="pages/projets.html">Nos projets</a>
+      <span class="nav__divider"></span>
+      <a href="pages/services.html">Nos services</a>
+      <span class="nav__divider"></span>
+      <a href="pages/contact.html">Contact</a>
+    </div>
+
+    <span class="nav__bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
+
+    <button class="nav__toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero-arch" data-hero-slider data-snap-section>
+    <!-- Prisme 3D interactif : les 3 photos forment un triptyque concave que le curseur fait pivoter -->
+    <div class="hero-arch__viewport">
+      <div class="hero-arch__stage" data-hero-stage>
+        <img class="hero-arch__bg" data-pos="left" src="assets/images/hero/hero-gauche.jpg" alt="" loading="eager">
+        <img class="hero-arch__bg is-active" data-pos="center" src="assets/images/hero/hero-centre.jpg" alt="Architecture en béton — projet Grey Concrete" loading="eager">
+        <img class="hero-arch__bg" data-pos="right" src="assets/images/hero/hero-droite.jpg" alt="" loading="eager">
+      </div>
+    </div>
+
+    <div class="hero-arch__scrim" aria-hidden="true"></div>
+
+    <div class="hero-arch__blueprint" aria-hidden="true">
+      <span class="hero-arch__vline"></span>
+      <span class="hero-arch__vline"></span>
+      <span class="hero-arch__vline"></span>
+      <span class="hero-arch__hline"></span>
+    </div>
+
+    <div class="hero-arch__curtain" aria-hidden="true"></div>
+
+    <p class="hero-arch__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
+
+    <div class="hero-arch__body">
+      <h1 class="hero-arch__title">
+        <span class="hero-arch__line"><span class="hero-arch__outline">Grey</span></span>
+        <span class="hero-arch__line"><span><span class="hero-arch__fill">Concrete</span><span class="hero-arch__dot">.</span></span></span>
+      </h1>
+
+      <div class="hero-arch__footer">
+        <p class="hero-arch__tagline">Notre rigueur et notre sens du détail font partie intégrante de notre ligne directrice. Nous dessinons l'héritage d'un continent en émergence.</p>
+      </div>
+    </div>
+
+    <button class="hero-arch__scroll" data-scroll-cue aria-label="Défiler vers le bas">
+      <span class="hero-arch__scroll-label">Scroll</span>
+      <span class="hero-arch__scroll-track"></span>
+    </button>
+
+    <div class="hero-arch__marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Développement immobilier</span><span>—</span><span>Architecture</span><span>—</span><span>Aménagement intérieur</span><span>—</span><span>Dakar · Sénégal</span><span>—</span>
+        <span>Développement immobilier</span><span>—</span><span>Architecture</span><span>—</span><span>Aménagement intérieur</span><span>—</span><span>Dakar · Sénégal</span><span>—</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" data-snap-section>
+    <!-- Construction du nombre d'or : les carrés de Fibonacci (21, 13, 8…)
+         se tracent en séquence, puis la spirale s'enroule — clin d'œil aux
+         proportions classiques de l'architecture -->
+    <div class="statement__spirale" data-reveal aria-hidden="true">
+      <svg viewBox="-2 -2 684 424">
+        <rect x="0" y="0" width="420" height="420" pathLength="1" style="--d:0s"/>
+        <rect x="420" y="0" width="260" height="260" pathLength="1" style="--d:0.2s"/>
+        <rect x="520" y="260" width="160" height="160" pathLength="1" style="--d:0.4s"/>
+        <rect x="420" y="320" width="100" height="100" pathLength="1" style="--d:0.55s"/>
+        <rect x="420" y="260" width="60" height="60" pathLength="1" style="--d:0.7s"/>
+        <rect x="480" y="260" width="40" height="40" pathLength="1" style="--d:0.85s"/>
+        <rect x="480" y="300" width="20" height="20" pathLength="1" style="--d:0.95s"/>
+        <rect x="500" y="300" width="20" height="20" pathLength="1" style="--d:1.05s"/>
+        <path d="M 0,420 A 420,420 0 0 1 420,0 A 260,260 0 0 1 680,260 A 160,160 0 0 1 520,420 A 100,100 0 0 1 420,320 A 60,60 0 0 1 480,260 A 40,40 0 0 1 520,300 A 20,20 0 0 1 500,320" pathLength="1"/>
+        <text x="16" y="404">21</text>
+        <text x="432" y="28">13</text>
+        <text x="528" y="410">8</text>
+        <text x="428" y="252">φ = 1,618</text>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="statement__mark" data-reveal>
+        <img src="assets/images/identite/logo.png" alt="Grey Concrete" class="statement__mark-img">
+      </div>
+
+      <div class="statement__panel" data-reveal>
+        <p class="statement__heading">Entrez dans notre univers</p>
+        <p class="statement__text">
+          Nous pensons chaque projet comme une réponse précise à un site, un usage et une ambition.
+          De la conception au développement immobilier jusqu'à l'aménagement intérieur, notre cabinet
+          accompagne les mêmes lieux du premier trait à la dernière finition — avec la même exigence.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest" data-snap-section>
+    <div class="container latest__head">
+      <p class="latest__heading" data-reveal>Nos derniers projets</p>
+      <a href="pages/projets.html" class="latest__more" data-reveal>Tous les projets <span aria-hidden="true">→</span></a>
+    </div>
+
+    <!-- Défilé continu : avance seul en boucle, ralentit au survol, se laisse
+         tirer à la souris (assets/js/latest-slider.js). Sans JS : bandeau à
+         faire défiler à la molette. -->
+    <!-- TODO : titres, lieux et années plausibles à valider avec le cabinet —
+         mêmes projets que la page Projets (visuels réels, les 6 plus récents) -->
+    <div class="latest__slider" data-latest-slider>
+      <div class="latest__track">
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/residence-almadies-1.jpg" alt="Résidence Almadies — tour résidentielle aux balcons de bois" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>01</span> Développement immobilier</p>
+          <p class="latest-card__title">Résidence Almadies</p>
+          <p class="latest-card__place">Almadies, Dakar — 2026</p>
+        </a>
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/tour-corniche-1.jpg" alt="Tour Corniche Ouest — balcons sculptés face à l'Atlantique" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>02</span> Développement immobilier</p>
+          <p class="latest-card__title">Tour Corniche Ouest</p>
+          <p class="latest-card__place">Corniche Ouest, Dakar — 2026</p>
+        </a>
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/villa-ngor-1.jpg" alt="Villa Ngor — villa en falaise avec piscine à débordement" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>03</span> Conception</p>
+          <p class="latest-card__title">Villa Ngor</p>
+          <p class="latest-card__place">Ngor, Dakar — 2025</p>
+        </a>
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/immeuble-sacre-coeur-1.jpg" alt="Immeuble Sacré-Cœur — façade facettée aux balcons en zigzag" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>04</span> Développement immobilier</p>
+          <p class="latest-card__title">Immeuble Sacré-Cœur</p>
+          <p class="latest-card__place">Sacré-Cœur 3, Dakar — 2025</p>
+        </a>
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/villa-saly-1.jpg" alt="Villa Saly — villa de vacances entre murs enduits et boiseries" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>05</span> Conception</p>
+          <p class="latest-card__title">Villa Saly</p>
+          <p class="latest-card__place">Saly, Petite Côte — 2025</p>
+        </a>
+        <a href="pages/projets.html" class="latest-card">
+          <figure class="latest-card__media">
+            <img src="assets/images/projets/immeuble-point-e-1.jpg" alt="Immeuble Point E — immeuble d'angle aux loggias de bois" loading="lazy">
+          </figure>
+          <p class="latest-card__meta"><span>06</span> Développement immobilier</p>
+          <p class="latest-card__title">Immeuble Point E</p>
+          <p class="latest-card__place">Point E, Dakar — 2024</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" data-snap-section>
+    <div class="container">
+      <div class="values__divider"></div>
+
+      <div class="values__top">
+        <p class="values__heading" data-reveal>Nos valeurs</p>
+
+        <div class="values__grid" data-reveal-group>
+          <div class="values__item" data-reveal>
+            <div class="values__icon-frame">
+              <img src="assets/images/valeurs/ambition.svg" alt="" class="values__icon">
+            </div>
+            <span class="values__label">Ambition</span>
+          </div>
+          <div class="values__item" data-reveal>
+            <div class="values__icon-frame">
+              <img src="assets/images/valeurs/vision.svg" alt="" class="values__icon">
+            </div>
+            <span class="values__label">Vision</span>
+          </div>
+          <div class="values__item" data-reveal>
+            <!-- TODO : mission.jpg fourni était vide — icône reconstituée en attendant un vrai export -->
+            <div class="values__icon-frame">
+              <img src="assets/images/valeurs/mission.svg" alt="" class="values__icon">
+            </div>
+            <span class="values__label">Mission</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="values__divider"></div>
+
+      <div class="values__stat" data-reveal>
+        <!-- TODO : chiffre à confirmer avec le cabinet -->
+        <p class="values__stat-number" data-count-to="60">0</p>
+        <p class="values__stat-label">Projets</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" data-snap-section>
+    <div class="footer__inner container">
+
+      <!-- Invitation : le footer est la dernière chance de convertir la visite en conversation -->
+      <div class="footer__cta">
+        <p class="footer__eyebrow" data-reveal>Un projet en tête ?</p>
+        <a href="pages/contact.html" class="footer__cta-link" data-reveal>
+          <span class="footer__cta-text">
+            <span class="footer__cta-outline">Concevons</span>
+            <span class="footer__cta-fill">ensemble<span class="footer__cta-dot">.</span></span>
+          </span>
+          <span class="footer__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="footer__grid" data-reveal>
+        <div class="footer__col footer__col--brand">
+          <img src="assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
+          <p class="footer__text">
+            Cabinet de développement immobilier, d'architecture et
+            d'aménagement intérieur. Nous dessinons l'héritage d'un
+            continent en émergence.
+          </p>
+        </div>
+
+        <nav class="footer__col" aria-label="Plan du site">
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="pages/le-cabinet.html">À propos</a></li>
+            <li><a href="pages/projets.html">Nos projets</a></li>
+            <li><a href="pages/services.html">Nos services</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Nos départements">
+          <p class="footer__col-title">Départements</p>
+          <ul class="footer__list">
+            <li><a href="pages/developpement.html">Développement</a></li>
+            <li><a href="pages/conception.html">Conception</a></li>
+            <li><a href="pages/amenagements.html">Aménagements</a></li>
+            <li><a href="pages/methode.html">Notre méthode</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Contact</p>
+          <!-- TODO : email et téléphone à confirmer avec le cabinet -->
+          <address class="footer__address">
+            <p>Dakar, Sénégal</p>
+            <p><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+            <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </address>
+          <div class="footer__socials">
+            <!-- TODO : URLs des réseaux à renseigner -->
+            <a href="#" rel="noopener">Instagram</a>
+            <a href="#" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature : le wordmark géant, tronqué à la base comme un plan qui sort du cadre -->
+      <div class="footer__wordmark" aria-hidden="true">
+        <span>Greyconcrete</span>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Grey Concrete — Tous droits réservés</p>
+        <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
+        <a href="pages/contact.html" class="footer__legal">Mentions légales</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

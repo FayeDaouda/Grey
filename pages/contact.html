@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Grey Concrete</title>
+  <meta name="description" content="Contactez Grey Concrete à Dakar — un terrain, un programme, une idée : formulaire de cadrage, téléphone, email.">
+
+  <!-- Google Fonts : Space Grotesk (titres) · Poppins (sous-titres) · Roboto (corps de texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="page-flow">
+
+  <nav class="nav nav--page">
+    <a href="../index.html" class="nav__logo">
+      <img src="../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="../index.html">Accueil</a>
+      <span class="nav__divider"></span>
+      <a href="le-cabinet.html">À propos</a>
+      <span class="nav__divider"></span>
+      <a href="projets.html">Nos projets</a>
+      <span class="nav__divider"></span>
+      <a href="services.html">Nos services</a>
+      <span class="nav__divider"></span>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <span class="nav__bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
+
+    <button class="nav__toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow" data-reveal>Contact — Dakar, Sénégal</p>
+
+      <h1 class="page-hero__title" data-reveal>
+        <span class="page-hero__outline">Parlons</span>
+        <span class="page-hero__fill">en<span class="page-hero__dot">.</span></span>
+      </h1>
+
+      <div class="page-hero__row" data-reveal>
+        <p class="page-hero__intro">
+          Un terrain, un programme, une idée encore floue — dites-nous où
+          vous en êtes, nous prenons le relais. Réponse sous 48 h ouvrées.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contact">
+    <div class="container">
+      <div class="contact__grid">
+
+        <!-- Accès directs -->
+        <aside class="cinfo" data-reveal>
+          <!-- TODO : coordonnées à confirmer avec le cabinet -->
+          <div class="cinfo__item">
+            <p class="cinfo__label">Cabinet</p>
+            <p class="cinfo__value">Dakar, Sénégal</p>
+            <p class="cinfo__note">14.6928° N — 17.4467° W</p>
+          </div>
+
+          <div class="cinfo__item">
+            <p class="cinfo__label">Téléphone</p>
+            <p class="cinfo__value"><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </div>
+
+          <div class="cinfo__item">
+            <p class="cinfo__label">Email</p>
+            <p class="cinfo__value"><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+          </div>
+
+          <div class="cinfo__item">
+            <p class="cinfo__label">Horaires</p>
+            <p class="cinfo__value">Lundi — Vendredi · 9h — 18h</p>
+            <p class="cinfo__note">Samedi sur rendez-vous</p>
+          </div>
+
+          <div class="cinfo__item">
+            <p class="cinfo__label">Réseaux</p>
+            <!-- TODO : URLs des réseaux à renseigner -->
+            <div class="cinfo__socials">
+              <a href="#" rel="noopener">Instagram</a>
+              <a href="#" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Formulaire de cadrage -->
+        <form class="cform" data-contact-form novalidate data-reveal>
+          <div class="cform__row cform__row--2">
+            <div class="cform__field">
+              <label for="cf-nom">Nom complet *</label>
+              <input type="text" id="cf-nom" name="nom" autocomplete="name" required>
+            </div>
+            <div class="cform__field">
+              <label for="cf-email">Email *</label>
+              <input type="email" id="cf-email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="cform__row cform__row--2">
+            <div class="cform__field">
+              <label for="cf-tel">Téléphone</label>
+              <input type="tel" id="cf-tel" name="telephone" autocomplete="tel">
+            </div>
+            <div class="cform__field">
+              <label for="cf-lieu">Localisation du projet</label>
+              <input type="text" id="cf-lieu" name="localisation" placeholder="Quartier, ville…">
+            </div>
+          </div>
+
+          <fieldset class="cform__chips">
+            <legend>Type de projet</legend>
+            <label><input type="radio" name="type" value="Développement immobilier"><span>Développement</span></label>
+            <label><input type="radio" name="type" value="Conception architecturale"><span>Conception</span></label>
+            <label><input type="radio" name="type" value="Aménagements intérieurs"><span>Aménagements</span></label>
+            <label><input type="radio" name="type" value="À définir ensemble"><span>Je ne sais pas encore</span></label>
+          </fieldset>
+
+          <fieldset class="cform__chips">
+            <legend>Budget indicatif <em>(optionnel)</em></legend>
+            <label><input type="radio" name="budget" value="Moins de 50 M FCFA"><span>&lt; 50 M</span></label>
+            <label><input type="radio" name="budget" value="50 à 200 M FCFA"><span>50 — 200 M</span></label>
+            <label><input type="radio" name="budget" value="200 M à 1 Md FCFA"><span>200 M — 1 Md</span></label>
+            <label><input type="radio" name="budget" value="Plus de 1 Md FCFA"><span>&gt; 1 Md</span></label>
+            <label><input type="radio" name="budget" value="À discuter"><span>À discuter</span></label>
+          </fieldset>
+
+          <div class="cform__field">
+            <label for="cf-message">Votre projet *</label>
+            <textarea id="cf-message" name="message" rows="5" required
+              placeholder="Le site, le programme envisagé, vos échéances…"></textarea>
+          </div>
+
+          <p class="cform__mention">* Champs requis. Vos informations restent confidentielles et ne servent qu'à vous répondre.</p>
+
+          <button type="submit" class="hero-arch__cta cform__submit">
+            <span class="hero-arch__cta-panes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+            Envoyer la demande <span class="hero-arch__arrow">→</span>
+          </button>
+
+          <p class="cform__status" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Carte N&B : Google Maps passée dans le monochrome du site -->
+    <div class="cmap" data-reveal>
+      <!-- TODO : remplacer la requête par l'adresse exacte du cabinet -->
+      <iframe
+        src="https://www.google.com/maps?q=Dakar%2C%20S%C3%A9n%C3%A9gal&z=13&output=embed"
+        title="Grey Concrete — Dakar, Sénégal"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </main>
+
+  <!-- Footer allégé : pas de CTA « Concevons ensemble » (on y est déjà) -->
+  <footer class="footer footer--compact">
+    <div class="footer__inner container">
+
+      <div class="footer__grid" data-reveal>
+        <div class="footer__col footer__col--brand">
+          <img src="../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
+          <p class="footer__text">
+            Cabinet de développement immobilier, d'architecture et
+            d'aménagement intérieur. Nous dessinons l'héritage d'un
+            continent en émergence.
+          </p>
+        </div>
+
+        <nav class="footer__col" aria-label="Plan du site">
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="le-cabinet.html">À propos</a></li>
+            <li><a href="projets.html">Nos projets</a></li>
+            <li><a href="services.html">Nos services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Nos départements">
+          <p class="footer__col-title">Départements</p>
+          <ul class="footer__list">
+            <li><a href="developpement.html">Développement</a></li>
+            <li><a href="conception.html">Conception</a></li>
+            <li><a href="amenagements.html">Aménagements</a></li>
+            <li><a href="methode.html">Notre méthode</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Contact</p>
+          <!-- TODO : email et téléphone à confirmer avec le cabinet -->
+          <address class="footer__address">
+            <p>Dakar, Sénégal</p>
+            <p><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+            <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </address>
+          <div class="footer__socials">
+            <!-- TODO : URLs des réseaux à renseigner -->
+            <a href="#" rel="noopener">Instagram</a>
+            <a href="#" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">
+        <span>Greyconcrete</span>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Grey Concrete — Tous droits réservés</p>
+        <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
+        <a href="contact.html" class="footer__legal">Mentions légales</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

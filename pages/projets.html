@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos projets — Grey Concrete</title>
+  <meta name="description" content="Réalisations du cabinet Grey Concrete — développement immobilier, architecture et aménagement intérieur à Dakar, Sénégal.">
+
+  <!-- Google Fonts : Space Grotesk (titres) · Poppins (sous-titres) · Roboto (corps de texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="page-flow">
+
+  <nav class="nav nav--page">
+    <a href="../index.html" class="nav__logo">
+      <img src="../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="../index.html">Accueil</a>
+      <span class="nav__divider"></span>
+      <a href="le-cabinet.html">À propos</a>
+      <span class="nav__divider"></span>
+      <a href="projets.html">Nos projets</a>
+      <span class="nav__divider"></span>
+      <a href="services.html">Nos services</a>
+      <span class="nav__divider"></span>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <span class="nav__bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
+
+    <button class="nav__toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow" data-reveal>Portfolio — Dakar, Sénégal</p>
+
+      <h1 class="page-hero__title" data-reveal>
+        <span class="page-hero__outline">Nos</span>
+        <span class="page-hero__fill">projets<span class="page-hero__dot">.</span></span>
+      </h1>
+
+      <div class="page-hero__row" data-reveal>
+        <p class="page-hero__intro">
+          Chaque projet est une réponse précise à un site, un usage et une
+          ambition. Du développement immobilier à l'aménagement intérieur,
+          voici une sélection de ce que nous avons dessiné, développé et livré.
+        </p>
+
+        <p class="page-hero__stat">
+          <span class="page-hero__stat-number" data-count-to="60">0</span>
+          <span class="page-hero__stat-label">Projets livrés</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="projects">
+    <div class="container">
+
+      <div class="projects__filters" data-filter-bar data-reveal>
+        <button type="button" data-filter="all" class="is-active">Tous</button>
+        <button type="button" data-filter="developpement">Développement</button>
+        <button type="button" data-filter="conception">Conception</button>
+        <button type="button" data-filter="amenagements">Aménagements</button>
+      </div>
+
+      <!-- TODO : titres, lieux, années et descriptions plausibles à valider avec
+           le cabinet — visuels réels dans assets/images/projets/ (sauf les deux
+           projets Aménagements, toujours en photos placeholder en attendant des
+           photos d'intérieur) -->
+      <div class="projects__grid">
+
+        <a href="#" class="project-card project-card--wide" data-project="residence-almadies" data-category="developpement" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/residence-almadies-1.jpg" alt="Résidence Almadies — tour résidentielle aux balcons de bois" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>01</span> Développement immobilier</p>
+            <h2 class="project-card__title">Résidence Almadies</h2>
+            <p class="project-card__place">Almadies, Dakar — 2026</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="tour-corniche" data-category="developpement" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/tour-corniche-1.jpg" alt="Tour Corniche Ouest — balcons sculptés face à l'Atlantique" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>02</span> Développement immobilier</p>
+            <h2 class="project-card__title">Tour Corniche Ouest</h2>
+            <p class="project-card__place">Corniche Ouest, Dakar — 2026</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="villa-ngor" data-category="conception" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/villa-ngor-1.jpg" alt="Villa Ngor — villa en falaise avec piscine à débordement" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>03</span> Conception</p>
+            <h2 class="project-card__title">Villa Ngor</h2>
+            <p class="project-card__place">Ngor, Dakar — 2025</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="immeuble-sacre-coeur" data-category="developpement" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/immeuble-sacre-coeur-1.jpg" alt="Immeuble Sacré-Cœur — façade facettée aux balcons en zigzag" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>04</span> Développement immobilier</p>
+            <h2 class="project-card__title">Immeuble Sacré-Cœur</h2>
+            <p class="project-card__place">Sacré-Cœur 3, Dakar — 2025</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="villa-saly" data-category="conception" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/villa-saly-1.jpg" alt="Villa Saly — villa de vacances entre murs enduits et boiseries" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>05</span> Conception</p>
+            <h2 class="project-card__title">Villa Saly</h2>
+            <p class="project-card__place">Saly, Petite Côte — 2025</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="villas-ngaparou" data-category="conception" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/villas-ngaparou-1.jpg" alt="Villas jumelées Ngaparou — deux villas sœurs au jardin privatif" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>06</span> Conception</p>
+            <h2 class="project-card__title">Villas jumelées Ngaparou</h2>
+            <p class="project-card__place">Ngaparou, Petite Côte — 2024</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="immeuble-point-e" data-category="developpement" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/immeuble-point-e-1.jpg" alt="Immeuble Point E — immeuble d'angle aux loggias de bois" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>07</span> Développement immobilier</p>
+            <h2 class="project-card__title">Immeuble Point E</h2>
+            <p class="project-card__place">Point E, Dakar — 2024</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="villa-fann-hock" data-category="conception" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/projets/villa-fann-hock-1.jpg" alt="Villa Fann Hock — étage en porte-à-faux habillé de bois" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>08</span> Conception</p>
+            <h2 class="project-card__title">Villa Fann Hock</h2>
+            <p class="project-card__place">Fann Hock, Dakar — 2024</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card" data-project="penthouse-mermoz" data-category="amenagements" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/hero/hero-droite.jpg" alt="Penthouse Mermoz — aménagement intérieur" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>09</span> Aménagements</p>
+            <h2 class="project-card__title">Penthouse Mermoz</h2>
+            <p class="project-card__place">Mermoz, Dakar — 2024</p>
+          </div>
+        </a>
+
+        <a href="#" class="project-card project-card--wide" data-project="siege-plateau" data-category="amenagements" data-reveal>
+          <figure class="project-card__media">
+            <img src="../assets/images/hero/hero-gauche.jpg" alt="Siège social Plateau — aménagement intérieur" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>10</span> Aménagements</p>
+            <h2 class="project-card__title">Siège social Plateau</h2>
+            <p class="project-card__place">Plateau, Dakar — 2022</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner container">
+
+      <div class="footer__cta">
+        <p class="footer__eyebrow" data-reveal>Un projet en tête ?</p>
+        <a href="contact.html" class="footer__cta-link" data-reveal>
+          <span class="footer__cta-text">
+            <span class="footer__cta-outline">Concevons</span>
+            <span class="footer__cta-fill">ensemble<span class="footer__cta-dot">.</span></span>
+          </span>
+          <span class="footer__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="footer__grid" data-reveal>
+        <div class="footer__col footer__col--brand">
+          <img src="../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
+          <p class="footer__text">
+            Cabinet de développement immobilier, d'architecture et
+            d'aménagement intérieur. Nous dessinons l'héritage d'un
+            continent en émergence.
+          </p>
+        </div>
+
+        <nav class="footer__col" aria-label="Plan du site">
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="le-cabinet.html">À propos</a></li>
+            <li><a href="projets.html">Nos projets</a></li>
+            <li><a href="services.html">Nos services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Nos départements">
+          <p class="footer__col-title">Départements</p>
+          <ul class="footer__list">
+            <li><a href="developpement.html">Développement</a></li>
+            <li><a href="conception.html">Conception</a></li>
+            <li><a href="amenagements.html">Aménagements</a></li>
+            <li><a href="methode.html">Notre méthode</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Contact</p>
+          <!-- TODO : email et téléphone à confirmer avec le cabinet -->
+          <address class="footer__address">
+            <p>Dakar, Sénégal</p>
+            <p><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+            <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </address>
+          <div class="footer__socials">
+            <!-- TODO : URLs des réseaux à renseigner -->
+            <a href="#" rel="noopener">Instagram</a>
+            <a href="#" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">
+        <span>Greyconcrete</span>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Grey Concrete — Tous droits réservés</p>
+        <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
+        <a href="contact.html" class="footer__legal">Mentions légales</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

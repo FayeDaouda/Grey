@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Fichiers bruts lourds (originaux des rendus, assets écartés) — hors du site
+sources/

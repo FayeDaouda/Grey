@@ -1,0 +1,129 @@
+/* ==========================================================================
+   GREY CONCRETE — Police officielle des titres : A-Space Demo
+   Fichiers sources : assets/fonts/a-space-demo/
+   ========================================================================== */
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space_Thin Demo.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Thin Italic Demo.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Light Demo.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Light Italic Demo.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Regular Demo.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Italic Demo.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Bold Demo.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Bold Italic Demo.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Black Demo.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'A-Space Demo';
+  src: url('../fonts/a-space-demo/A-Space Black Italic Demo.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   GREY CONCRETE — Police officielle des sous-titres : Avenir
+   Fichiers sources : assets/fonts/Avenir/
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('../fonts/Avenir/Avenir Light/Avenir Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('../fonts/Avenir/Avenir Book/Avenir Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('../fonts/Avenir/Avenir Regular/Avenir Regular.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('../fonts/Avenir/Avenir Heavy/Avenir Heavy.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('../fonts/Avenir/Avenir Black/Avenir Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

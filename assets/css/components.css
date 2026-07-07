@@ -1,0 +1,3151 @@
+/* ==========================================================================
+   GREY CONCRETE — Composants
+   ========================================================================== */
+
+/* --- Curseur personnalisé ---------------------------------------------------
+   Point précis + cercle en retard fluide (assets/js/cursor.js). La classe
+   has-cursor n'est posée sur <html> que si pointeur fin + animations
+   autorisées : sans elle, rien ne change pour l'utilisateur. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Les champs texte gardent leur curseur natif (utilisabilité avant tout) */
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+html.has-cursor select {
+  cursor: auto !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  /* Le réticule s'inverse sur les zones claires (titres, images) :
+     toujours lisible, jamais perdu */
+  mix-blend-mode: difference;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+/* Sur un champ texte, le réticule s'efface au profit du curseur natif */
+.cursor.is-text {
+  opacity: 0;
+}
+
+.cursor__cross,
+.cursor__frame,
+.cursor__coords {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* Croix de repérage : deux traits fins qui se croisent au point exact */
+.cursor__cross i {
+  position: absolute;
+  background: var(--blanc);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.cursor__cross i:nth-child(1) {
+  width: 22px;
+  height: 1px;
+  margin: 0 0 0 -11px;
+}
+
+.cursor__cross i:nth-child(2) {
+  width: 1px;
+  height: 22px;
+  margin: -11px 0 0 0;
+}
+
+/* Coordonnées de table traçante, en retrait sous la croix */
+.cursor__coords {
+  font-family: var(--font-body);
+  font-size: 0.563rem;
+  letter-spacing: var(--ls-wide);
+  color: var(--blanc-40);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Crochets de visée : quatre angles, repliés au repos, déployés au survol */
+.cursor__frame {
+  --spread: 0px;
+}
+
+.cursor__corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 0 solid var(--blanc);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-out), opacity 0.25s var(--ease-out);
+}
+
+.cursor__corner:nth-child(1) { border-top-width: 1px; border-left-width: 1px;  transform: translate(calc(-50% - var(--spread)), calc(-50% - var(--spread))); }
+.cursor__corner:nth-child(2) { border-top-width: 1px; border-right-width: 1px; transform: translate(calc(-50% + var(--spread)), calc(-50% - var(--spread))); }
+.cursor__corner:nth-child(3) { border-bottom-width: 1px; border-left-width: 1px;  transform: translate(calc(-50% - var(--spread)), calc(-50% + var(--spread))); }
+.cursor__corner:nth-child(4) { border-bottom-width: 1px; border-right-width: 1px; transform: translate(calc(-50% + var(--spread)), calc(-50% + var(--spread))); }
+
+.cursor__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+/* Élément cliquable : la croix cède la place aux crochets qui visent */
+.cursor.is-link .cursor__frame {
+  --spread: 14px;
+}
+
+.cursor.is-link .cursor__corner {
+  opacity: 1;
+}
+
+.cursor.is-link .cursor__cross i {
+  opacity: 0.35;
+}
+
+.cursor.is-link .cursor__cross i:nth-child(1) { transform: scaleX(0.45); }
+.cursor.is-link .cursor__cross i:nth-child(2) { transform: scaleY(0.45); }
+
+/* Carte projet : les crochets s'élargissent et encadrent « Voir » */
+.cursor.is-view .cursor__frame {
+  --spread: 30px;
+}
+
+.cursor.is-view .cursor__corner {
+  opacity: 1;
+}
+
+.cursor.is-view .cursor__label {
+  opacity: 1;
+}
+
+.cursor.is-view .cursor__cross i {
+  opacity: 0;
+}
+
+.cursor.is-view .cursor__coords {
+  opacity: 0;
+}
+
+/* Pression : les crochets se resserrent, comme une prise */
+.cursor.is-pressed.is-link .cursor__frame { --spread: 9px; }
+.cursor.is-pressed.is-view .cursor__frame { --spread: 24px; }
+
+/* --- Navigation ---------------------------------------------------------
+   Cachée en haut de page (hero plein écran visible sans obstruction) ;
+   apparaît dès que l'utilisateur commence à scroller vers le bas. */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding: var(--sp-5) var(--container-pad);
+  background: var(--noir-absolu);
+  border-bottom: 1px solid var(--border-light);
+  transform: translateY(-100%);
+  transition: transform var(--dur-base) var(--ease-out), padding var(--dur-base) var(--ease-out);
+}
+
+.nav.is-scrolled {
+  transform: translateY(0);
+  padding-block: var(--sp-3);
+}
+
+/* Pages internes : pas de hero plein écran à préserver, la nav est
+   visible dès le chargement */
+.nav--page {
+  transform: translateY(0);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Le PNG source (1283×194) a de généreuses marges transparentes :
+   la hauteur compense pour que le wordmark visible fasse ~1rem de haut */
+.nav__logo-img {
+  height: 1.75rem;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.nav__divider {
+  width: 1px;
+  height: 14px;
+  background: var(--border-light);
+}
+
+.nav__links a {
+  position: relative;
+  color: var(--text);
+  padding-block: var(--sp-1);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--accent);
+}
+
+.nav__links a:hover::after,
+.nav__links a.is-active::after {
+  width: 100%;
+}
+
+.nav__bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav__bars span {
+  width: 1px;
+  height: 20px;
+  background: var(--blanc-40);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  z-index: calc(var(--z-nav) + 1);
+  cursor: pointer;
+}
+
+.nav__toggle span {
+  width: 24px;
+  height: 1px;
+  background: var(--text);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+/* --- Boutons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--noir-absolu);
+}
+
+.btn--solid {
+  background: var(--accent);
+  color: var(--noir-absolu);
+}
+
+.btn--solid:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn--ghost {
+  border-color: var(--border-light);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+/* --- Tag / pill ---------------------------------------------------------- */
+.tag {
+  display: inline-block;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  padding: var(--sp-6);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.card__number {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+  color: var(--accent);
+  margin-bottom: var(--sp-4);
+}
+
+/* --- Formulaires ------------------------------------------------------------- */
+.field {
+  margin-bottom: var(--sp-5);
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--border-light);
+  background: transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* --- Hero ------------------------------------------------------------------------ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--sp-9);
+  position: relative;
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: var(--sp-6);
+  left: var(--container-pad);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--text-muted);
+}
+
+/* --- Préloader (accueil) ---------------------------------------------------
+   Un bâtiment isométrique à trois volumes (socle / retrait / couronnement)
+   se dessine face par face au centre de l'écran (assets/js/preloader.js
+   pilote uniquement la durée) ; à la fin, la classe .is-loaded est posée sur
+   <body> et déclenche toute la séquence du hero. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--noir-absolu);
+  transition: transform var(--dur-slower) var(--ease-expo);
+}
+
+.preloader.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* Retour sur l'accueil dans la même session (assets/js/preloader.js) :
+   pas de préloader ni de séquence d'ouverture, le hero s'affiche tel quel */
+.is-instant .preloader {
+  display: none;
+}
+
+.is-instant .hero-arch__vline,
+.is-instant .hero-arch__hline,
+.is-instant .hero-arch__coords,
+.is-instant .hero-arch__viewport,
+.is-instant .hero-arch__curtain,
+.is-instant .hero-arch__line > span,
+.is-instant .hero-arch__footer,
+.is-instant .hero-arch__scroll,
+.is-instant .hero-arch__marquee {
+  transition: none !important;
+}
+
+.preloader__building {
+  width: clamp(20rem, 52vw, 46rem);
+  height: auto;
+  overflow: visible;
+}
+
+/* Perspective à deux points de fuite tracée trait par trait, comme à la
+   main : chaque path porte son délai (--d) et sa durée (--dur), assignés
+   dans l'ordre d'un dessin d'architecte (sol → volumes → bardages →
+   marquage au sol). pathLength="1" normalise le dash quel que soit la
+   longueur réelle du trait. */
+.preloader__building path {
+  fill: none;
+  stroke: var(--blanc-80);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-face var(--dur, 0.5s) var(--ease-out) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.preloader__label {
+  position: absolute;
+  right: var(--container-pad);
+  bottom: var(--sp-7);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- Hero architecture (accueil) -------------------------------------------
+   Séquence d'ouverture : plan qui se dessine, image révélée par un rideau,
+   titre géant contour/plein. Tout est gated derrière body.is-loaded, posé
+   par assets/js/preloader.js une fois le compteur terminé. */
+.hero-arch {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0 var(--container-pad) var(--sp-9);
+  background: var(--noir-absolu);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Lignes de plan qui se dessinent en fond */
+.hero-arch__blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-arch__vline,
+.hero-arch__hline {
+  position: absolute;
+  background: var(--blanc-14);
+}
+
+.hero-arch__vline {
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-slower) var(--ease-expo);
+}
+
+.hero-arch__vline:nth-child(1) { left: 25%; transition-delay: 0.3s; }
+.hero-arch__vline:nth-child(2) { left: 50%; transition-delay: 0.45s; }
+.hero-arch__vline:nth-child(3) { left: 75%; transition-delay: 0.6s; }
+
+.hero-arch__hline {
+  top: 28%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-expo) 0.5s;
+}
+
+.is-loaded .hero-arch__vline,
+.is-loaded .hero-arch__hline {
+  transform: scale(1);
+}
+
+/* Prisme 3D en fond du hero — les 3 angles de la même pièce forment un
+   triptyque concave (comme l'intérieur d'une pièce) ; le curseur fait
+   pivoter l'ensemble avec inertie (assets/js/hero-slider.js) */
+.hero-arch__viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  perspective: 1400px;
+  transform: scale(1.12);
+  opacity: 0;
+  transition: transform 2.4s var(--ease-out) 0.8s, opacity 1.1s var(--ease-out) 0.8s;
+}
+
+.is-loaded .hero-arch__viewport {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.hero-arch__stage {
+  /* Déborde en haut/bas : les bords qui s'éloignent en 3D rétrécissent
+     verticalement, la marge évite les coins noirs */
+  position: absolute;
+  inset: -6% 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-arch__bg {
+  flex: 0 0 50vw;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  filter: grayscale(1) contrast(1.08) brightness(0.55);
+  transition: filter 0.9s var(--ease-out);
+}
+
+/* Panneaux latéraux repliés vers l'intérieur : leur bord externe s'avance
+   vers le spectateur, l'axe de rotation est le bord partagé avec le centre */
+.hero-arch__bg[data-pos="left"] {
+  transform-origin: right center;
+  transform: rotateY(42deg);
+}
+
+.hero-arch__bg[data-pos="right"] {
+  transform-origin: left center;
+  transform: rotateY(-42deg);
+}
+
+/* Le panneau face au curseur est mis en lumière */
+.hero-arch__bg.is-active {
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+}
+
+/* Voile permanent : garantit la lisibilité du texte quelle que soit la photo */
+.hero-arch__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--noir-90) 0%, transparent 45%),
+    linear-gradient(180deg, var(--noir-70) 0%, transparent 30%);
+}
+
+/* Rideau noir qui remonte à l'ouverture, révélant la photo + le plan */
+.hero-arch__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--noir-absolu);
+  transform: scaleY(1);
+  transform-origin: bottom;
+  transition: transform var(--dur-slower) var(--ease-expo) 0.5s;
+}
+
+.is-loaded .hero-arch__curtain {
+  transform: scaleY(0);
+}
+
+/* Cote GPS — le détail signature */
+.hero-arch__coords {
+  position: absolute;
+  top: 30%;
+  right: var(--container-pad);
+  z-index: 4;
+  text-shadow: 0 2px 14px var(--noir-90);
+  writing-mode: vertical-rl;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out) 1.6s;
+}
+
+.is-loaded .hero-arch__coords {
+  opacity: 1;
+}
+
+.hero-arch__body {
+  position: relative;
+  z-index: 4;
+  max-width: 56rem;
+}
+
+/* Titre géant : GREY en contour, CONCRETE en plein — la typo devient le logo */
+.hero-arch__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* A-Space Demo est sensiblement plus large que Space Grotesk : le plafond
+     est calé pour que "CONCRETE." ne déborde jamais du cadre (mesuré à
+     56rem, la largeur max de .hero-arch__body) */
+  font-size: clamp(2.25rem, 8.5vw, 7.8rem);
+  line-height: 0.88;
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+.hero-arch__line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-arch__line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform var(--dur-slower) var(--ease-expo);
+}
+
+.is-loaded .hero-arch__line > span {
+  transform: translateY(0);
+}
+
+.is-loaded .hero-arch__line:nth-child(1) > span { transition-delay: 0.55s; }
+.is-loaded .hero-arch__line:nth-child(2) > span { transition-delay: 0.7s; }
+
+.hero-arch__outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-80);
+}
+
+.hero-arch__fill {
+  color: var(--text);
+}
+
+.hero-arch__dot {
+  color: var(--text-muted);
+}
+
+.hero-arch__footer {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-out) 1.5s, transform var(--dur-slow) var(--ease-out) 1.5s;
+}
+
+.is-loaded .hero-arch__footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-arch__tagline {
+  max-width: 34ch;
+  font-weight: 300;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--blanc-80);
+}
+
+.hero-arch__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+/* Remplissage au survol en "fenêtres" : cinq panneaux verticaux qui
+   s'ouvrent en cascade de gauche à droite, de plus en plus étroits —
+   le balayage s'accélère vers la droite, sans séparation visible */
+.hero-arch__cta-panes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+}
+
+.hero-arch__cta-panes span {
+  background: var(--blanc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-expo);
+}
+
+.hero-arch__cta-panes span:nth-child(1) { flex: 5; }
+.hero-arch__cta-panes span:nth-child(2) { flex: 4; transition-delay: 60ms; }
+.hero-arch__cta-panes span:nth-child(3) { flex: 3; transition-delay: 120ms; }
+.hero-arch__cta-panes span:nth-child(4) { flex: 2; transition-delay: 180ms; }
+.hero-arch__cta-panes span:nth-child(5) { flex: 1; transition-delay: 240ms; }
+
+.hero-arch__cta:hover {
+  color: var(--noir-absolu);
+}
+
+.hero-arch__cta:hover .hero-arch__cta-panes span {
+  transform: scaleX(1);
+}
+
+.hero-arch__arrow {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.hero-arch__cta:hover .hero-arch__arrow {
+  transform: translateX(5px);
+}
+
+/* Puce de scroll */
+.hero-arch__scroll {
+  position: absolute;
+  right: var(--container-pad);
+  bottom: var(--sp-6);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--blanc-80);
+  cursor: pointer;
+  text-shadow: 0 2px 14px var(--noir-90);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out) 2s;
+}
+
+.is-loaded .hero-arch__scroll {
+  opacity: 1;
+}
+
+.hero-arch__scroll-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.hero-arch__scroll-track {
+  width: 1px;
+  height: 40px;
+  background: var(--accent);
+  animation: scroll-cue 2s var(--ease-in-out) infinite;
+}
+
+/* Bande défilante des services, ancrée en bas du hero */
+.hero-arch__marquee {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--blanc-14);
+  padding-block: var(--sp-3);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out) 2.2s;
+}
+
+.is-loaded .hero-arch__marquee {
+  opacity: 1;
+}
+
+.hero-arch__marquee .marquee__track {
+  gap: var(--sp-8);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- Statement / manifeste (accueil) ---------------------------------------
+   Respiration après le hero : marque centrée + phrase d'ancrage + chiffres clés. */
+.statement {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--sp-6);
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* Dégradé premium : légère respiration lumineuse au centre, qui se noie
+     vers le noir profond sur les bords */
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-absolu) 65%);
+}
+
+.statement .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Spirale dorée en fond : les carrés de Fibonacci se tracent en séquence
+   (délais --d posés dans le HTML), puis la spirale s'enroule d'un trait */
+.statement__spirale {
+  position: absolute;
+  top: 50%;
+  right: -6vw;
+  width: clamp(24rem, 48vw, 44rem);
+  margin-top: clamp(-13.5rem, -15vw, -7.5rem);
+  pointer-events: none;
+}
+
+.statement__spirale svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Filigrane : la construction se devine derrière le manifeste sans jamais
+     concurrencer le texte (l'opacité du wrapper est pilotée par data-reveal) */
+  opacity: 0.35;
+}
+
+.statement__spirale rect,
+.statement__spirale path {
+  fill: none;
+  stroke: var(--blanc-14);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1s var(--ease-expo) var(--d, 0s);
+}
+
+.statement__spirale path {
+  stroke: var(--blanc-40);
+  stroke-width: 1.5;
+  transition: stroke-dashoffset 2.6s var(--ease-in-out) 1.2s;
+}
+
+.statement__spirale text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 2px;
+  fill: var(--blanc-40);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out) 2.6s;
+}
+
+.statement__spirale.is-visible rect,
+.statement__spirale.is-visible path {
+  stroke-dashoffset: 0;
+}
+
+.statement__spirale.is-visible text {
+  opacity: 1;
+}
+
+.statement__mark {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--sp-6) * -1);
+  margin-bottom: var(--sp-4);
+}
+
+.statement__mark-img {
+  width: clamp(15rem, 25vw, 22.5rem);
+  height: auto;
+  /* logo.png = traits noirs sur fond transparent ; on inverse pour du blanc sur fond sombre */
+  filter: invert(1);
+  /* Filigrane : la marque se devine plutôt qu'elle ne s'impose */
+  opacity: 0.18;
+}
+
+/* Panneau bordé : titre empilé à gauche, texte à droite, séparés par un filet */
+.statement__panel {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16rem) 1fr;
+  align-items: center;
+  gap: var(--sp-8);
+  padding-block: var(--sp-8);
+  border-block: 1px solid var(--border-light);
+}
+
+.statement__heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.statement__text {
+  max-width: 44rem;
+  padding-left: var(--sp-8);
+  border-left: 1px solid var(--border-light);
+  font-family: var(--font-subtitle);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--ls-normal);
+  color: var(--text);
+}
+
+/* --- Nos derniers projets (accueil) -----------------------------------------
+   Bandeau de cartes en défilé continu (assets/js/latest-slider.js) : avance
+   seul en boucle infinie, ralentit au survol, se laisse tirer à la souris.
+   Sans JS ou en motion réduite : simple bandeau à défilement manuel. */
+.latest {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-7);
+  padding-block: var(--sp-8);
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-absolu) 65%);
+}
+
+.latest__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  width: 100%;
+}
+
+.latest__heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.latest__more {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blanc-40);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.latest__more:hover {
+  color: var(--text);
+}
+
+.latest__slider {
+  /* Fallback sans JS : bandeau défilable à la main */
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.latest__slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Le JS prend la main : plus de scroll natif, le transform pilote tout */
+.latest__slider.is-flowing {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.latest__slider.is-dragging {
+  cursor: grabbing;
+}
+
+.latest__track {
+  display: flex;
+  gap: var(--sp-6);
+  width: max-content;
+  padding-inline: var(--container-pad);
+  will-change: transform;
+}
+
+.latest-card {
+  position: relative;
+  z-index: 0;
+  width: clamp(16rem, 24vw, 23rem);
+  flex-shrink: 0;
+  text-decoration: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Au survol, la carte s'avance au premier plan : élévation + zoom,
+   pendant que la photo révèle ses couleurs */
+.latest-card:hover {
+  z-index: 2;
+  transform: translateY(-0.75rem) scale(1.06);
+}
+
+.latest-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: var(--sp-4);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  /* Couche de composition dédiée : sans ça, le zoom GPU de l'image au survol
+     fait sauter le rognage des coins arrondis (bug Chrome/Safari connu) */
+  isolation: isolate;
+  transform: translateZ(0);
+  transition: box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.latest-card__media img {
+  border-radius: inherit;
+}
+
+.latest-card:hover .latest-card__media {
+  box-shadow: 0 2.5rem 4rem rgba(0, 0, 0, 0.55);
+}
+
+.latest-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05) brightness(0.85);
+  transition: transform var(--dur-slow) var(--ease-out), filter var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Au survol, la photo révèle ses couleurs (même langage que la grille Projets) */
+.latest-card:hover .latest-card__media img {
+  transform: scale(1.05);
+  filter: grayscale(0) contrast(1) brightness(1);
+}
+
+.latest-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc-40);
+}
+
+.latest-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.latest-card__place {
+  margin-top: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--blanc-40);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.latest-card:hover .latest-card__place {
+  color: var(--blanc-80);
+}
+
+/* --- Nos valeurs (accueil) --------------------------------------------------
+   Ambition / Vision / Mission, puis le chiffre clé. Icônes fournies dans
+   assets/images/valeurs/ (label déjà intégré au visuel, sauf Mission).
+   La colonne (dividers / bloc titre+icônes / divider / stat) est répartie
+   en space-between pour tenir sur un seul écran, quelle que soit sa hauteur. */
+.values {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-absolu) 65%);
+}
+
+.values .container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: var(--sp-8);
+}
+
+.values__divider {
+  height: 1px;
+  background: var(--border-light);
+}
+
+.values__heading {
+  margin-bottom: var(--sp-7);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+}
+
+.values__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hauteur fixe partagée : chaque icône a des proportions différentes
+   (carte, œil, losanges empilés), donc on aligne sur la hauteur plutôt
+   que la largeur pour qu'elles paraissent de même taille dans la rangée */
+.values__icon-frame {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(4.5rem, 6vw, 6rem);
+  margin-bottom: var(--sp-4);
+}
+
+.values__icon {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  /* Balayage "tracé technique" : l'icône se révèle de gauche à droite
+     plutôt que d'apparaître d'un bloc — écho du plan qui se dessine au hero.
+     Le survol (rotation) est une transition distincte, sans le délai d'entrée. */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s var(--ease-expo), transform 0.6s var(--ease-out);
+}
+
+.values__item.is-visible:nth-child(1) .values__icon { transition-delay: 0.1s, 0s; }
+.values__item.is-visible:nth-child(2) .values__icon { transition-delay: 0.3s, 0s; }
+.values__item.is-visible:nth-child(3) .values__icon { transition-delay: 0.5s, 0s; }
+
+.values__icon-frame:hover .values__icon {
+  transform: rotate(360deg);
+}
+
+.values__item.is-visible .values__icon {
+  clip-path: inset(0 0 0 0);
+}
+
+.values__label {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Lockup officiel "60 PROJETS" (cf. assets/images/60 projets.svg) recomposé
+   en texte A-Space pour que le compteur puisse s'animer au scroll */
+.values__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.values__stat-number {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 3rem + 7vw, 9rem);
+  line-height: 1;
+  color: var(--blanc);
+  /* Chiffres à chasse fixe : le nombre ne tremble pas pendant le comptage */
+  font-variant-numeric: tabular-nums;
+}
+
+.values__stat-label {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 0.7rem + 1vw, 1.6rem);
+  letter-spacing: 0.5em;
+  text-indent: 0.5em; /* compense le tracking du dernier caractère pour rester centré */
+  text-transform: uppercase;
+  color: var(--blanc);
+}
+
+.hero__scroll-cue::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: var(--accent);
+  animation: scroll-cue 2s var(--ease-in-out) infinite;
+}
+
+/* ==========================================================================
+   PAGES INTERNES — en-tête éditorial commun (titre géant outline/plein,
+   écho du hero de l'accueil)
+   ========================================================================== */
+
+.page-hero {
+  padding-top: clamp(8rem, 6rem + 8vh, 12rem);
+  padding-bottom: var(--sp-8);
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-profond) 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.page-hero__eyebrow::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.page-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 2rem + 5.5vw, 7rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+.page-hero__outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-80);
+}
+
+.page-hero__fill {
+  color: var(--text);
+}
+
+.page-hero__dot {
+  color: var(--text-muted);
+}
+
+.page-hero__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-7);
+  margin-top: var(--sp-7);
+}
+
+.page-hero__intro {
+  max-width: 34rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--blanc-80);
+}
+
+.page-hero__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  white-space: nowrap;
+}
+
+.page-hero__stat-number {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-hero__stat-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PAGE PROJETS — filtres + grille éditoriale du portfolio
+   ========================================================================== */
+
+.projects {
+  padding-block: var(--sp-8) var(--sp-10);
+}
+
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-8);
+}
+
+.projects__filters button {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.projects__filters button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: var(--blanc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-expo);
+}
+
+.projects__filters button:hover {
+  color: var(--text);
+}
+
+.projects__filters button.is-active {
+  color: var(--text);
+}
+
+.projects__filters button.is-active::after {
+  transform: scaleX(1);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-6);
+}
+
+.project-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.project-card--wide {
+  grid-column: 1 / -1;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.project-card--wide .project-card__media {
+  aspect-ratio: 21 / 9;
+}
+
+/* Image en absolu : sa taille naturelle ne participe plus au calcul des
+   rangées de la grille (sinon les pistes gonflent à la taille des photos) */
+.project-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* N&B comme le reste du site ; la couleur se révèle au survol et dans la fiche */
+  filter: grayscale(1) contrast(1.05);
+  transition: transform var(--dur-slower) var(--ease-out), filter var(--dur-slower) var(--ease-out);
+}
+
+.project-card:hover .project-card__media img {
+  transform: scale(1.05);
+  filter: grayscale(0) contrast(1);
+}
+
+/* Voile de lisibilité : le bas de l'image porte la légende */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--noir-90) 100%);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.project-card__caption {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--sp-6);
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+}
+
+.project-card__meta span {
+  color: var(--text-muted);
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.project-card__place {
+  margin-top: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--blanc-40);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.project-card:hover .project-card__place {
+  color: var(--blanc-80);
+}
+
+/* ==========================================================================
+   PAGE CONTACT — accès directs, formulaire de cadrage, carte N&B
+   ========================================================================== */
+
+.contact {
+  padding-block: var(--sp-8) 0;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: var(--sp-9);
+  padding-bottom: var(--sp-10);
+}
+
+/* --- Accès directs ----------------------------------------------------------- */
+
+.cinfo__item {
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+
+.cinfo__item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.cinfo__label {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cinfo__value,
+.cinfo__value a {
+  font-family: var(--font-subtitle);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cinfo__value a:hover {
+  color: var(--text-muted);
+}
+
+.cinfo__note {
+  margin-top: var(--sp-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  color: var(--blanc-40);
+}
+
+.cinfo__socials {
+  display: flex;
+  gap: var(--sp-5);
+}
+
+.cinfo__socials a {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blanc-80);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.cinfo__socials a:hover {
+  color: var(--text);
+}
+
+/* --- Formulaire de cadrage ------------------------------------------------------ */
+
+.cform__row--2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6);
+}
+
+.cform__field {
+  margin-bottom: var(--sp-6);
+}
+
+.cform__field label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cform__field input,
+.cform__field textarea {
+  width: 100%;
+  padding: var(--sp-3) 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 0;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.cform__field input::placeholder,
+.cform__field textarea::placeholder {
+  color: var(--blanc-40);
+}
+
+.cform__field input:focus,
+.cform__field textarea:focus {
+  outline: none;
+  border-color: var(--blanc);
+}
+
+.cform__field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+/* Champ requis manquant : la ligne s'épaissit et le label passe en blanc */
+.cform__field.is-invalid input,
+.cform__field.is-invalid textarea {
+  border-color: var(--blanc);
+  box-shadow: 0 1px 0 var(--blanc);
+}
+
+.cform__field.is-invalid label {
+  color: var(--text);
+}
+
+/* --- Puces (type de projet, budget) --- */
+
+.cform__chips {
+  margin-bottom: var(--sp-6);
+  padding: 0;
+  border: none;
+}
+
+.cform__chips legend {
+  margin-bottom: var(--sp-3);
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cform__chips legend em {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: var(--ls-normal);
+  color: var(--blanc-40);
+}
+
+.cform__chips label {
+  display: inline-block;
+  margin: 0 var(--sp-2) var(--sp-2) 0;
+  cursor: pointer;
+}
+
+.cform__chips input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cform__chips span {
+  display: inline-block;
+  padding: var(--sp-2) var(--sp-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+.cform__chips label:hover span {
+  border-color: var(--blanc-40);
+  color: var(--text);
+}
+
+.cform__chips input:checked + span {
+  background: var(--blanc);
+  border-color: var(--blanc);
+  color: var(--noir-absolu);
+}
+
+.cform__chips input:focus-visible + span {
+  outline: 2px solid var(--blanc-80);
+  outline-offset: 2px;
+}
+
+/* --- Mention, envoi, statut --- */
+
+.cform__mention {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--blanc-40);
+}
+
+.cform__submit {
+  cursor: pointer;
+}
+
+.cform__status {
+  margin-top: var(--sp-4);
+  min-height: 1.5em;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.cform__status.is-ok {
+  color: var(--text);
+}
+
+/* --- Carte N&B -------------------------------------------------------------------- */
+
+.cmap {
+  border-top: 1px solid var(--border);
+}
+
+.cmap iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 40vh, 26rem);
+  border: none;
+  /* Google Maps ramenée dans le monochrome du site : N&B inversé sombre */
+  filter: grayscale(1) invert(0.92) contrast(0.92) brightness(0.9);
+}
+
+/* --- Footer allégé (pages où le CTA serait redondant) --- */
+
+.footer--compact {
+  min-height: auto;
+}
+
+.footer--compact .footer__inner {
+  min-height: auto;
+  padding-top: var(--sp-9);
+}
+
+/* ==========================================================================
+   PAGE NOS SERVICES — départements en bandes alternées, méthode en
+   5 étapes, arguments
+   ========================================================================== */
+
+.dept {
+  padding-block: var(--sp-10);
+  border-top: 1px solid var(--border);
+}
+
+.dept:first-of-type {
+  border-top: none;
+}
+
+.dept--alt {
+  background: radial-gradient(120% 90% at 50% 50%, var(--surface) 0%, var(--noir-profond) 75%);
+}
+
+.dept__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+/* Alternance gauche/droite : l'image passe à gauche une section sur deux */
+.dept--alt .dept__body {
+  order: 2;
+}
+
+.dept--alt .dept__media {
+  order: 1;
+}
+
+.dept__number {
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-14);
+}
+
+.dept__icon-frame {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(3rem, 4vw, 4rem);
+  margin-bottom: var(--sp-5);
+}
+
+.dept__icon {
+  width: auto;
+  height: 100%;
+}
+
+.dept__title {
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.dept__text {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--blanc-80);
+}
+
+/* Liste de prestations façon nomenclature technique */
+.dept__list {
+  list-style: none;
+  margin-bottom: var(--sp-7);
+}
+
+.dept__list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-5);
+  padding-block: var(--sp-3);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+}
+
+.dept__list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.dept__list li span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dept__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.dept__link:hover {
+  color: var(--text);
+}
+
+.dept__link span {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.dept__link:hover span {
+  transform: translateX(5px);
+}
+
+.dept__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.dept__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Méthode : 5 étapes reliées par une ligne ------------------------------- */
+
+.method {
+  padding-block: var(--sp-10);
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-absolu) 70%);
+}
+
+.method__heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.method__intro {
+  max-width: 30rem;
+  margin: var(--sp-4) auto var(--sp-8);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.method__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--sp-5);
+}
+
+.method__step {
+  position: relative;
+  padding-top: var(--sp-5);
+}
+
+/* Ligne de jalon : un trait au-dessus de chaque étape, qui file jusqu'à
+   la suivante — lecture d'un phasage de chantier */
+.method__step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc(-1 * var(--sp-5));
+  height: 1px;
+  background: var(--border-light);
+}
+
+.method__step:last-child::before {
+  right: 0;
+}
+
+.method__step::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--blanc);
+}
+
+.method__step-number {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.method__step-title {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.method__step-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--blanc-40);
+}
+
+.method__cta {
+  margin-top: var(--sp-8);
+  text-align: center;
+}
+
+/* --- Pourquoi nous ------------------------------------------------------------ */
+
+.why {
+  padding-block: var(--sp-10);
+  border-top: 1px solid var(--border);
+}
+
+.why__heading {
+  margin-bottom: var(--sp-8);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-5);
+}
+
+.why__item {
+  padding: var(--sp-6);
+  border: 1px solid var(--border);
+  transition: border-color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+}
+
+.why__item:hover {
+  border-color: var(--border-light);
+  background: var(--blanc-08);
+}
+
+.why__index {
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--blanc-40);
+  font-variant-numeric: tabular-nums;
+}
+
+.why__title {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.why__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--blanc-40);
+}
+
+/* ==========================================================================
+   PAGE LE CABINET — manifeste, histoire + chiffres, piliers, équipe,
+   partenaires
+   ========================================================================== */
+
+/* --- Manifeste ------------------------------------------------------------- */
+
+.manifesto {
+  padding-block: clamp(6rem, 14vh, 11rem);
+  background: radial-gradient(100% 120% at 50% 100%, var(--surface) 0%, var(--noir-profond) 70%);
+  text-align: center;
+}
+
+.manifesto__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.manifesto__eyebrow::before,
+.manifesto__eyebrow::after {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.manifesto__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.2rem + 3.4vw, 4.4rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+.manifesto__fill {
+  color: var(--text);
+}
+
+.manifesto__outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-80);
+}
+
+/* --- Histoire + chiffres ------------------------------------------------------ */
+
+.story {
+  padding-block: var(--sp-10);
+  border-top: 1px solid var(--border);
+}
+
+.story__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.story__heading {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.story__body p {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--blanc-80);
+}
+
+.story__body p + p {
+  margin-top: var(--sp-5);
+}
+
+.story__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.story__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-6);
+  margin-top: var(--sp-9);
+  padding-top: var(--sp-7);
+  border-top: 1px solid var(--border);
+}
+
+.story__stat {
+  text-align: center;
+}
+
+.story__stat-number {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.story__stat-label {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- Piliers -------------------------------------------------------------------- */
+
+.pillars {
+  padding-block: var(--sp-10);
+  background: radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, var(--noir-absolu) 70%);
+}
+
+.pillars__heading {
+  margin-bottom: var(--sp-8);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.pillars__grid {
+  display: grid;
+  /* minmax(0, …) : autorise les colonnes à rétrécir sous la largeur
+     min-content du texte (sinon débordement horizontal vers 1024px) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-7) var(--sp-6);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+}
+
+.pillar:hover {
+  border-color: var(--border-light);
+  background: var(--blanc-08);
+}
+
+.pillar__number {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+}
+
+.pillar__icon-frame {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(3.5rem, 5vw, 5rem);
+  margin-bottom: var(--sp-5);
+}
+
+.pillar__icon {
+  width: auto;
+  height: 100%;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pillar:hover .pillar__icon {
+  transform: translateY(-4px);
+}
+
+.pillar__title {
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.pillar__text {
+  flex: 1;
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--blanc-40);
+}
+
+.pillar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+}
+
+.pillar__link span {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pillar:hover .pillar__link span {
+  transform: translateX(5px);
+}
+
+/* --- Équipe ----------------------------------------------------------------------- */
+
+.team {
+  padding-block: var(--sp-10);
+  border-top: 1px solid var(--border);
+}
+
+.team__heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.team__intro {
+  max-width: 30rem;
+  margin: var(--sp-4) auto var(--sp-8);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+}
+
+/* Carte cliquable (bouton) : élévation au survol, voile "Voir le profil",
+   clic = pop-up profil (assets/js/team-modal.js) */
+.team-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Spécificité renforcée : [data-reveal].is-visible (animations.css, importé
+   après) poserait sinon transform: translateY(0) et annulerait l'élévation */
+.team__grid .team-card:hover,
+.team__grid .team-card:focus-visible {
+  transform: translateY(-0.6rem) scale(1.03);
+}
+
+/* Placeholder portrait : monogramme en contour sur fond surface,
+   remplacé par les vraies photos (assets/images/equipe/) le moment venu */
+.team-card__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  margin-bottom: var(--sp-4);
+  background: linear-gradient(160deg, var(--surface) 0%, var(--noir-absolu) 100%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.team-card:hover .team-card__photo,
+.team-card:focus-visible .team-card__photo {
+  border-color: var(--border-light);
+  box-shadow: 0 2rem 3rem rgba(0, 0, 0, 0.5);
+}
+
+.team-card__mono {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3xl);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--blanc-14);
+  transition: -webkit-text-stroke-color var(--dur-base) var(--ease-out);
+}
+
+.team-card:hover .team-card__mono,
+.team-card:focus-visible .team-card__mono {
+  -webkit-text-stroke-color: var(--blanc-40);
+}
+
+.team-card__photo img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Voile qui glisse depuis le bas du portrait au survol */
+.team-card__cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+  background: linear-gradient(0deg, var(--noir-90) 0%, transparent 100%);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.team-card:hover .team-card__cta,
+.team-card:focus-visible .team-card__cta {
+  opacity: 1;
+  transform: none;
+}
+
+.team-card__name {
+  display: block;
+  font-family: var(--font-subtitle);
+  font-weight: 500;
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.team-card__role {
+  display: block;
+  margin-top: var(--sp-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- Partenaires --------------------------------------------------------------------- */
+
+.partners {
+  padding-block: var(--sp-9);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.partners__heading {
+  margin-inline: auto; /* p a un max-width global (62ch) : on le recentre */
+  margin-bottom: var(--sp-7);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Bandeau de logos en défilé continu (réutilise l'animation marquee du hero).
+   Les bords s'estompent pour que les logos entrent et sortent en fondu. */
+.partners__marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%);
+}
+
+.partners__marquee .marquee__track {
+  animation-duration: 26s;
+}
+
+/* Le défilé se met au pas au survol, le temps de lire un logo */
+.partners__marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.partners__logo-img {
+  height: clamp(1.7rem, 3vw, 2.25rem);
+  width: auto;
+  /* Espacement par marge (et non gap) : la boucle -50% reste sans couture */
+  margin-right: clamp(3.5rem, 8vw, 7rem);
+  /* Les logos livrés en couleur passent en blanc uniforme */
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.partners__logo-img:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   POP-UP FICHE PROJET — galerie + descriptif + commodités.
+   Ouverture orchestrée : voile, panneau, image en balayage, textes et
+   pictos en cascade (les délais ne jouent que dans l'état .is-open,
+   la fermeture est donc immédiate et sans à-coups)
+   ========================================================================== */
+
+.pmodal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+/* display:flex écraserait le style UA de [hidden] : on le rétablit,
+   sinon la pop-up fermée bloque tous les clics de la page */
+.pmodal[hidden] {
+  display: none;
+}
+
+.pmodal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--noir-90);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.pmodal.is-open .pmodal__backdrop {
+  opacity: 1;
+}
+
+.pmodal__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  width: min(72rem, 100%);
+  height: min(88vh, 56rem);
+  background: var(--noir-profond);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(48px) scale(0.98);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-expo);
+}
+
+.pmodal.is-open .pmodal__panel {
+  opacity: 1;
+  transform: none;
+}
+
+.pmodal__close {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  z-index: 3;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: var(--noir-70);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.pmodal__close span {
+  grid-area: 1 / 1;
+  width: 1.1rem;
+  height: 1.5px;
+  background: var(--blanc);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pmodal__close span:nth-child(1) { transform: rotate(45deg); }
+.pmodal__close span:nth-child(2) { transform: rotate(-45deg); }
+
+.pmodal__close:hover {
+  transform: rotate(90deg);
+}
+
+/* --- Galerie ---------------------------------------------------------------- */
+
+.pmodal__gallery {
+  position: relative;
+  overflow: hidden;
+  background: var(--noir-absolu);
+}
+
+.pmodal__media {
+  position: absolute;
+  inset: 0;
+  /* Balayage "tracé technique" à l'ouverture, comme les pictos des valeurs */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s var(--ease-expo);
+}
+
+.pmodal.is-open .pmodal__media {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.25s;
+}
+
+/* Deux couches empilées : la photo entrante (.is-over) balaie la photo en
+   place (.is-active) avec le même langage "tracé technique" que l'ouverture */
+.pmodal__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+/* La photo visible vit d'un zoom très lent (Ken Burns discret). La même
+   animation sur .is-over évite un redémarrage au moment où les classes
+   basculent en fin de balayage. */
+.pmodal__media img.is-active,
+.pmodal__media img.is-over {
+  opacity: 1;
+  animation: pmodal-kenburns 18s var(--ease-out) forwards;
+}
+
+.pmodal__media img.is-over {
+  z-index: 2;
+  transition: clip-path 0.85s var(--ease-expo);
+}
+
+/* États de départ du balayage, selon le sens du parcours */
+.pmodal__media img.sweep-ltr { clip-path: inset(0 100% 0 0); }
+.pmodal__media img.sweep-rtl { clip-path: inset(0 0 0 100%); }
+
+.pmodal__media img.is-in { clip-path: inset(0 0 0 0); }
+
+@keyframes pmodal-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmodal__media img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.pmodal__gallery-nav {
+  position: absolute;
+  z-index: 2;
+  left: var(--sp-5);
+  bottom: var(--sp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.pmodal.is-open .pmodal__gallery-nav {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.55s;
+}
+
+.pmodal__gallery-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--blanc);
+  background: var(--noir-70);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.pmodal__gallery-btn:hover {
+  background: var(--blanc);
+  color: var(--noir-absolu);
+}
+
+.pmodal__counter {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  color: var(--blanc-80);
+  text-shadow: 0 1px 8px var(--noir-90);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Infos ------------------------------------------------------------------ */
+
+.pmodal__info {
+  padding: var(--sp-7);
+  overflow-y: auto;
+}
+
+/* Cascade d'entrée du contenu texte */
+.pmodal__meta,
+.pmodal__title,
+.pmodal__desc,
+.pmodal__commodites {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-expo);
+}
+
+.pmodal.is-open .pmodal__meta { opacity: 1; transform: none; transition-delay: 0.35s; }
+.pmodal.is-open .pmodal__title { opacity: 1; transform: none; transition-delay: 0.42s; }
+.pmodal.is-open .pmodal__desc { opacity: 1; transform: none; transition-delay: 0.5s; }
+.pmodal.is-open .pmodal__commodites { opacity: 1; transform: none; transition-delay: 0.58s; }
+
+.pmodal__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pmodal__meta::before {
+  content: '';
+  flex-shrink: 0;
+  width: 2rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.pmodal__title {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.pmodal__desc p {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--blanc-80);
+}
+
+.pmodal__desc p + p {
+  margin-top: var(--sp-4);
+}
+
+/* --- Commodités --------------------------------------------------------------- */
+
+.pmodal__commodites {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.pmodal__commodites-title {
+  margin-bottom: var(--sp-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text);
+}
+
+.pmodal__commodites-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-6) var(--sp-4);
+}
+
+.pmodal__commodites-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  /* Cascade des pictos, à la suite du reste du contenu */
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.pmodal.is-open .pmodal__commodites-grid li { opacity: 1; transform: none; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(1) { transition-delay: 0.65s; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(2) { transition-delay: 0.72s; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(3) { transition-delay: 0.79s; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(4) { transition-delay: 0.86s; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(5) { transition-delay: 0.93s; }
+.pmodal.is-open .pmodal__commodites-grid li:nth-child(6) { transition-delay: 1s; }
+
+.pmodal__commodites-grid svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--blanc);
+}
+
+.pmodal__commodites-grid span {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- Pop-up profil équipe (assets/js/team-modal.js) -------------------------
+   Décliné de la fiche projet : même panneau, même balayage, plus compact. */
+.pmodal--team .pmodal__panel {
+  grid-template-columns: 1fr 1.35fr;
+  width: min(58rem, 100%);
+  height: min(80vh, 42rem);
+}
+
+/* Portrait placeholder : monogramme en contour, même écriture que les cartes */
+.tmodal__portrait {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--surface) 0%, var(--noir-absolu) 100%);
+}
+
+.tmodal__mono {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 8vw, 7rem);
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-14);
+}
+
+.tmodal__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Annule l'opacité 0 par défaut des couches de la galerie projet */
+  opacity: 1;
+}
+
+/* Le reset global img { display: block } écraserait l'attribut hidden :
+   sans photo, l'img vide afficherait une icône d'image cassée */
+.tmodal__portrait img[hidden],
+.tmodal__mono[hidden] {
+  display: none;
+}
+
+/* Expertises en tags + ligne contact, dans la cascade d'entrée du texte */
+.tmodal__skills,
+.tmodal__contact {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-expo);
+}
+
+.pmodal.is-open .tmodal__skills { opacity: 1; transform: none; transition-delay: 0.58s; }
+.pmodal.is-open .tmodal__contact { opacity: 1; transform: none; transition-delay: 0.66s; }
+
+.tmodal__skills {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.tmodal__skills-title {
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tmodal__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: 0;
+}
+
+.tmodal__tags li {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--blanc-80);
+}
+
+.tmodal__contact {
+  margin-top: var(--sp-6);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.tmodal__contact a {
+  color: var(--blanc-80);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-light);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.tmodal__contact a:hover {
+  color: var(--text);
+  border-color: var(--blanc-80);
+}
+
+/* ==========================================================================
+   FOOTER — section plein écran de clôture : invitation, plan du site,
+   wordmark géant en signature (écho du titre hero)
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: linear-gradient(180deg, var(--noir-absolu) 0%, var(--noir-profond) 100%);
+  overflow: hidden;
+}
+
+.footer__inner {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  padding-block: var(--sp-8) 0;
+}
+
+/* --- Invitation ----------------------------------------------------------- */
+
+.footer__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-5);
+}
+
+.footer__eyebrow::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.footer__cta-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-5);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.4rem + 4.5vw, 5.5rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+.footer__cta-text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+}
+
+.footer__cta-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blanc-80);
+  transition: color var(--dur-slow) var(--ease-out);
+}
+
+/* Au survol, le mot en contour se remplit : la promesse se concrétise */
+.footer__cta-link:hover .footer__cta-outline {
+  color: var(--text);
+}
+
+.footer__cta-fill {
+  color: var(--text);
+}
+
+.footer__cta-dot {
+  color: var(--text-muted);
+}
+
+.footer__cta-arrow {
+  font-size: 0.5em;
+  color: var(--text-muted);
+  transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.footer__cta-link:hover .footer__cta-arrow {
+  transform: translateX(0.6em);
+  color: var(--text);
+}
+
+/* --- Colonnes ------------------------------------------------------------- */
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: var(--sp-6);
+  padding-top: var(--sp-7);
+  border-top: 1px solid var(--border);
+}
+
+/* Lockup officiel (emblème + wordmark + tagline intégrée), fourni en blanc
+   sur fond transparent : assets/images/identite/logo-footer.png */
+.footer__brand-img {
+  width: clamp(15rem, 21vw, 19rem);
+  height: auto;
+}
+
+.footer__text {
+  margin-top: var(--sp-5);
+  max-width: 26rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--blanc-40);
+}
+
+.footer__col-title {
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.footer__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.footer__list a,
+.footer__address a,
+.footer__socials a {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  color: var(--blanc-80);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Soulignement architectural : un trait qui se trace de gauche à droite */
+.footer__list a::after,
+.footer__address a::after,
+.footer__socials a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: var(--blanc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-expo);
+}
+
+.footer__list a:hover,
+.footer__address a:hover,
+.footer__socials a:hover {
+  color: var(--text);
+}
+
+.footer__list a:hover::after,
+.footer__address a:hover::after,
+.footer__socials a:hover::after {
+  transform: scaleX(1);
+}
+
+.footer__address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--blanc-80);
+}
+
+.footer__socials {
+  margin-top: var(--sp-5);
+  display: flex;
+  gap: var(--sp-5);
+}
+
+.footer__socials a {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+/* --- Wordmark géant -------------------------------------------------------- */
+
+.footer__wordmark {
+  /* Tronqué à la base : le mot sort du cadre, comme un plan plus grand que la page.
+     Pleine largeur d'écran (sort du container) et taille en vw pour que le
+     wordmark entier tienne à toutes les résolutions. */
+  margin-inline: calc(50% - 50vw);
+  height: 0.62em;
+  overflow: hidden;
+  font-size: clamp(1.8rem, 7.5vw, 8.5rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer__wordmark span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--blanc-14);
+}
+
+/* --- Barre finale ----------------------------------------------------------- */
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--blanc-40);
+}
+
+.footer__coords {
+  color: var(--blanc-40);
+}
+
+.footer__legal {
+  color: var(--blanc-40);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__legal:hover {
+  color: var(--text);
+}

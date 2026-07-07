@@ -1,0 +1,78 @@
+/* ==========================================================================
+   GREY CONCRETE — Feuille de style principale
+   Ordre d'import : polices → tokens → typo → composants → animations → responsive → reset/layout
+   (les @import doivent précéder toute autre règle CSS, sinon le navigateur les ignore)
+   ========================================================================== */
+
+@import url('fonts.css');
+@import url('variables.css');
+@import url('typography.css');
+@import url('components.css');
+@import url('animations.css');
+@import url('responsive.css');
+
+/* Reset minimal */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Un scroll = une section : le hero et les blocs plein écran s'enchaînent
+     par à-coups plutôt qu'en défilement libre (voir scroll-snap-align sur
+     .hero-arch / .statement dans components.css) */
+  scroll-snap-type: y mandatory;
+}
+
+/* Pages internes (body.page-flow) : contenu long à défilement libre,
+   le snap section-par-section de l'accueil n'a pas de sens ici */
+html:has(body.page-flow) {
+  scroll-snap-type: none;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+/* Layout primitives */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: var(--sp-10);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.text-center { text-align: center; }
