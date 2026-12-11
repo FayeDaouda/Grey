@@ -1,0 +1,13 @@
+<!-- Ressources communes du <head> : polices préchargées, icônes, et les
+     versions linguistiques de la page (hreflang ; tools/construire.py les
+     rend absolues avec --domaine).
+     Modèle unique (voir partials/nav.html pour le principe). -->
+  <link rel="preload" href="{{R}}assets/fonts/a-space-demo/A-Space%20Bold%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{R}}assets/fonts/a-space-demo/A-Space%20Regular%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{R}}assets/fonts/roboto/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="{{R}}assets/images/identite/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="{{R}}assets/images/identite/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{R}}assets/images/identite/favicon/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="{{FR}}">
+  <link rel="alternate" hreflang="en" href="{{EN}}">
+  <link rel="alternate" hreflang="x-default" href="{{FR}}">

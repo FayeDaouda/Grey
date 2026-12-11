@@ -5,7 +5,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space_Thin Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space_Thin Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space_Thin Demo.otf') format('opentype');
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -13,7 +14,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Thin Italic Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Thin Italic Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Thin Italic Demo.otf') format('opentype');
   font-weight: 100;
   font-style: italic;
   font-display: swap;
@@ -21,7 +23,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Light Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Light Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Light Demo.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -29,7 +32,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Light Italic Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Light Italic Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Light Italic Demo.otf') format('opentype');
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -37,7 +41,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Regular Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Regular Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Regular Demo.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -45,7 +50,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Italic Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Italic Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Italic Demo.otf') format('opentype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -53,7 +59,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Bold Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Bold Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Bold Demo.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -61,7 +68,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Bold Italic Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Bold Italic Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Bold Italic Demo.otf') format('opentype');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -69,7 +77,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Black Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Black Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Black Demo.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -77,7 +86,8 @@
 
 @font-face {
   font-family: 'A-Space Demo';
-  src: url('../fonts/a-space-demo/A-Space Black Italic Demo.otf') format('opentype');
+  src: url('../fonts/a-space-demo/A-Space Black Italic Demo.woff2') format('woff2'),
+       url('../fonts/a-space-demo/A-Space Black Italic Demo.otf') format('opentype');
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -90,7 +100,8 @@
 
 @font-face {
   font-family: 'Avenir';
-  src: url('../fonts/Avenir/Avenir Light/Avenir Light.ttf') format('truetype');
+  src: url('../fonts/Avenir/Avenir Light/Avenir Light.woff2') format('woff2'),
+       url('../fonts/Avenir/Avenir Light/Avenir Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -98,7 +109,8 @@
 
 @font-face {
   font-family: 'Avenir';
-  src: url('../fonts/Avenir/Avenir Book/Avenir Book.ttf') format('truetype');
+  src: url('../fonts/Avenir/Avenir Book/Avenir Book.woff2') format('woff2'),
+       url('../fonts/Avenir/Avenir Book/Avenir Book.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -106,7 +118,8 @@
 
 @font-face {
   font-family: 'Avenir';
-  src: url('../fonts/Avenir/Avenir Regular/Avenir Regular.ttf') format('truetype');
+  src: url('../fonts/Avenir/Avenir Regular/Avenir Regular.woff2') format('woff2'),
+       url('../fonts/Avenir/Avenir Regular/Avenir Regular.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -114,7 +127,8 @@
 
 @font-face {
   font-family: 'Avenir';
-  src: url('../fonts/Avenir/Avenir Heavy/Avenir Heavy.ttf') format('truetype');
+  src: url('../fonts/Avenir/Avenir Heavy/Avenir Heavy.woff2') format('woff2'),
+       url('../fonts/Avenir/Avenir Heavy/Avenir Heavy.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -122,8 +136,34 @@
 
 @font-face {
   font-family: 'Avenir';
-  src: url('../fonts/Avenir/Avenir Black/Avenir Black.ttf') format('truetype');
+  src: url('../fonts/Avenir/Avenir Black/Avenir Black.woff2') format('woff2'),
+       url('../fonts/Avenir/Avenir Black/Avenir Black.ttf') format('truetype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
+}
+
+/* ==========================================================================
+   Roboto — corps de texte (police officielle), hébergée sur le site
+   Fichiers variables (graisses 300 à 700) découpés par jeu de caractères :
+   le navigateur ne télécharge latin-ext que si la page en contient.
+   Licence : Apache 2.0 / SIL OFL — libre d'usage commercial.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../fonts/roboto/roboto-latin-ext-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../fonts/roboto/roboto-latin-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

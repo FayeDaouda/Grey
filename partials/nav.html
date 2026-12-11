@@ -1,0 +1,57 @@
+<!-- Navigation principale — modèle unique, recopié dans chaque page par
+     tools/assembler.py. Ne pas modifier la nav dans les pages : modifier ici,
+     puis lancer : python3 tools/assembler.py
+     {{R}} = chemin vers la racine du site, {{A}} = accueil de la langue,
+     {{P}} = chemin vers pages/, {{FR}} / {{EN}} = la même page dans chaque langue.
+     Version anglaise : partials/en/nav.html (même structure, à garder en phase).
+     Option : « accueil » (nav transparente sur le hero, sans nav--page).
+     Le lien de la rubrique courante reçoit is-active + aria-current. -->
+  <nav class="nav{{sauf:accueil| nav--page}}">
+    <a href="{{A}}index.html" class="nav__logo">
+      <img src="{{R}}assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="{{P}}le-cabinet.html">Le cabinet</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}projets.html">Nos projets</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}services.html">Nos services</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}contact.html">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Nos départements</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="{{P}}developpement.html">Développement</a></li>
+        <li><a href="{{P}}conception.html">Conception</a></li>
+        <li><a href="{{P}}amenagements.html">Aménagements</a></li>
+        <li><a href="{{P}}methode.html">Notre méthode</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Appeler</a>
+        <a href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (nouvel onglet)</span></a>
+      </p>
+    </div>
+
+    <!-- Langue : la même page en français / en anglais (jetons {{FR}} {{EN}}) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="{{sauf:en|Langue du site}}{{si:en|Site language}}">
+        <a href="{{FR}}" hreflang="fr" lang="fr" aria-label="Français"{{si:fr| aria-current="true"}}>FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{EN}}" hreflang="en" lang="en" aria-label="English"{{si:en| aria-current="true"}}>EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+
+    <button class="nav__toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>

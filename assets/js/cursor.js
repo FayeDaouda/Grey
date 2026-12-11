@@ -4,6 +4,8 @@
    Désactivé sur écran tactile et si l'utilisateur préfère les animations
    réduites — dans ces cas le curseur natif reste intact. */
 
+import { t } from './i18n.js';
+
 export function initCursor() {
   const finePointer = globalThis.matchMedia('(pointer: fine)').matches;
   const reduced = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +21,7 @@ export function initCursor() {
     '<div class="cursor__frame">' +
       '<span class="cursor__corner"></span><span class="cursor__corner"></span>' +
       '<span class="cursor__corner"></span><span class="cursor__corner"></span>' +
-      '<span class="cursor__label">Voir</span>' +
+      `<span class="cursor__label">${t('Voir', 'View')}</span>` +
     '</div>' +
     '<div class="cursor__coords">X 0000 — Y 0000</div>';
   document.body.appendChild(root);

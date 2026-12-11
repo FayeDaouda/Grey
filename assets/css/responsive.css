@@ -2,43 +2,249 @@
    GREY CONCRETE — Responsive
    ========================================================================== */
 
+/* Barre finale du footer : les coordonnées GPS cèdent la place aux liens
+   légaux tant que la ligne est trop courte pour tout afficher */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .footer__coords {
+    display: none;
+  }
+}
+
 /* --- Tablette (≤ 1024px) --------------------------------------------------- */
-@media (max-width: 1024px) {
+/* Pied de page (≤ 900px) : la signature passe en tête, les trois colonnes
+   dessous. Au-dessus, les quatre colonnes du desktop tiennent encore. */
+@media (max-width: 900px) {
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-8) var(--sp-6);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-7) var(--sp-6);
   }
 
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .footer__col--brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    column-gap: var(--sp-5);
+  }
+
+  .footer__brand-img {
+    width: clamp(11rem, 19vw, 13rem);
+  }
+
 }
 
 @media (max-width: 1024px) and (min-width: 769px) {
-  .team__grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Menu horizontal sur tablette : liens sur une ligne, espacement resserré
+     (sinon « Le cabinet », « Nos projets »… passent sur deux lignes) */
+  .nav__links {
+    gap: var(--sp-4);
+  }
+
+  .nav__links a {
+    white-space: nowrap;
+  }
+
+  .nav__bars {
+    display: none;
+  }
+}
+
+/* --- Défilement intelligent sur écran tactile ------------------------------------
+   Mobile et tablette : un glissé = le bloc suivant, en snap CSS natif (le
+   doigt garde l'inertie du système). Ordinateur : assets/js/scroll-intelligent.js.
+   Chaque bloc de page se cale par son haut et ne peut pas être sauté ; un
+   bloc plus haut que l'écran se lit librement et reçoit un repère calé sur
+   son bas (initSnapEnds). Pages [data-scroll-libre] (textes légaux) : libre.
+   Sélecteur html:has(body.page-flow…) : plus spécifique que la règle qui
+   neutralise le snap des pages internes dans main.css. */
+@media (hover: none) and (pointer: coarse) {
+  html:has(body.page-flow:not([data-scroll-libre])) {
+    scroll-snap-type: y mandatory;
+  }
+
+  body.page-flow:not([data-scroll-libre]) > :is(header, section, footer),
+  body.page-flow:not([data-scroll-libre]) > main > :is(header, section, div, article),
+  body.page-flow:not([data-scroll-libre]) [data-stop] {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Cartes de la grille des projets : un arrêt par projet, mais un glissé
+     ample peut en passer plusieurs */
+  body.page-flow:not([data-scroll-libre]) [data-stops] > * {
+    scroll-snap-align: start;
   }
 }
 
 /* --- Mobile large (≤ 768px) -------------------------------------------------- */
 @media (max-width: 768px) {
+  /* Panneau plein écran. .nav n'a plus de transform : le panneau se cale
+     bien sur le viewport. top/left + vw/vh explicites conservés par
+     sécurité si un transform revenait un jour sur .nav. */
   .nav__links {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: var(--z-overlay);
     flex-direction: column;
     justify-content: center;
-    gap: var(--sp-7);
-    background: var(--noir-profond);
+    gap: var(--sp-5);
+    /* le bloc centré laisse la place des contacts calés en bas (.nav__contact) */
+    padding-block: 5rem 6.5rem;
+    background: rgba(26, 26, 24, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     transform: translateX(100%);
-    transition: transform var(--dur-base) var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-expo);
   }
 
   .nav__links.is-open {
     transform: translateX(0);
   }
 
+  /* Cascade : chaque lien entre en fondu + léger décalage, dans le sillage du panneau */
+  .nav__links a {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav__links.is-open a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav__links.is-open > a:nth-of-type(1) { transition-delay: 0.16s; }
+  .nav__links.is-open > a:nth-of-type(2) { transition-delay: 0.23s; }
+  .nav__links.is-open > a:nth-of-type(3) { transition-delay: 0.3s; }
+  .nav__links.is-open > a:nth-of-type(4) { transition-delay: 0.37s; }
+
+  /* Rubriques principales : un cran plus présentes que dans la barre */
+  .nav__links > a {
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-wider);
+    padding-block: var(--sp-2);
+  }
+
+  /* Second niveau : départements et méthode, plus discrets, sous un filet */
+  .nav__sub-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav__sub-title::before,
+  .nav__sub-title::after {
+    content: '';
+    width: var(--sp-6);
+    height: 1px;
+    background: var(--border-light);
+  }
+
+  .nav__sub {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 0 var(--sp-6);
+    margin-top: calc(-1 * var(--sp-4));
+    list-style: none;
+  }
+
+  .nav__sub a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  .nav__sub a.is-active {
+    color: var(--text);
+  }
+
+  .nav__sub a::after {
+    bottom: 10px;
+  }
+
+  /* Contacts directs, calés en bas de l'écran */
+  .nav__contact {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin-inline: var(--container-pad);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--border);
+  }
+
+  .nav__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--sp-3);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
+    color: var(--blanc-80);
+  }
+
+  .nav__contact a::after {
+    display: none;
+  }
+
+  .nav__links.is-open .nav__sub-title,
+  .nav__links.is-open .nav__sub a { transition-delay: 0.44s; }
+  .nav__links.is-open .nav__contact a { transition-delay: 0.52s; }
+
+  .nav__sub-title {
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .nav__links.is-open .nav__sub-title {
+    opacity: 1;
+  }
+
   .nav__toggle {
     display: flex;
+  }
+
+  /* Langue : juste avant le bouton du menu, zone tactile de 44 px.
+     Écarts resserrés : logo + langue + bouton tiennent dès 360 px */
+  .nav {
+    gap: var(--sp-2);
+  }
+
+  .nav__droite {
+    margin-left: auto;
+  }
+
+  .nav__logo-img {
+    height: clamp(1.45rem, 7.2vw, 1.75rem);
+  }
+
+  .nav__langues a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.35rem;
   }
 
   .nav__toggle.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -63,24 +269,24 @@
     flex-basis: 80vw;
   }
 
-  /* La spirale dorée du statement encombrerait le texte sur petit écran */
+  /* Spirale dorée : pivotée d'un quart de tour pour épouser l'écran en
+     hauteur, toujours en filigrane derrière le manifeste */
   .statement__spirale {
-    display: none;
+    --w: min(150vw, 92vh);
   }
 
-  /* Derniers projets : titre et lien empilés, titre resserré */
-  .latest__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-3);
+  .statement__spirale svg {
+    transform: rotate(90deg);
+    opacity: 0.22;
   }
 
-  .latest__heading {
-    font-size: var(--fs-lg);
-  }
-
+  /* "Concrete." déborde du cadre (masqué par .hero-arch__line overflow:hidden)
+     entre ~481 et 560px avec 12vw — plafond de départ relevé, facteur vw
+     abaissé pour rester sous la largeur disponible sur toute la tranche.
+     TODO : plafond remonté à la demande (titre plus imposant) — à vérifier
+     sur device réel entre 481 et 768px, "Concrete." ne doit pas être rogné. */
   .hero-arch__title {
-    font-size: clamp(2.1rem, 12vw, 3.9rem);
+    font-size: clamp(2.9rem, 9.5vw, 4.4rem);
   }
 
   .hero-arch__footer {
@@ -94,44 +300,177 @@
   }
 
   .preloader__building {
-    width: clamp(14rem, 78vw, 20rem);
+    width: clamp(14rem, 82vw, 22rem);
   }
 
-  .statement__panel {
-    grid-template-columns: 1fr;
-    gap: var(--sp-5);
+  /* Cartouche sur toute la largeur, au pied de la planche */
+  .preloader__cartouche {
+    left: calc(var(--marge) + 1rem);
+    right: calc(var(--marge) + 1rem);
+    bottom: calc(var(--marge) + 1.5rem);
+    min-width: 0;
+    letter-spacing: var(--ls-wide);
   }
 
+  .preloader__cartouche p:last-of-type {
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  /* Entrez dans notre univers : plein écran aussi sur téléphone, contenu
+     centré ; le texte passe à la taille courante pour rester lisible */
+  .statement {
+    padding-block: 5.5rem 6.5rem;
+  }
+
+  .statement__eyebrow {
+    margin-bottom: var(--sp-5);
+  }
+
+  /* Chaque ligne du titre tient sur une ligne, même sur 360 px */
   .statement__heading {
-    font-size: var(--fs-lg);
+    font-size: min(clamp(1.75rem, 0.8rem + 5.2vw, 3rem), 8vw);
   }
 
   .statement__text {
-    padding-left: 0;
-    padding-top: var(--sp-5);
-    border-left: none;
-    border-top: 1px solid var(--border-light);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
   }
 
-  .values .container {
-    min-height: auto;
-    gap: var(--sp-7);
-    padding-block: var(--sp-9);
+  /* Nos valeurs : une ligne chacune, icône à gauche et texte à droite —
+     trois colonnes de texte seraient illisibles sur mobile */
+  .values {
+    padding-block: 5.5rem var(--sp-7);
+  }
+
+  .values__head {
+    margin-bottom: var(--sp-6);
+  }
+
+  .values__heading {
+    font-size: min(var(--fs-xl), 8vw);
+    white-space: nowrap;
+  }
+
+  /* Le titre occupe toute la largeur : pas de resserrement des lettres,
+     seulement le passage du flou au net */
+  .js [data-snap-section]:not(.is-current) .values__heading {
+    letter-spacing: var(--ls-wider);
   }
 
   .values__grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-7);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 30rem;
+    margin-inline: auto;
   }
 
-  .grid-2, .grid-3, .grid-4 {
-    grid-template-columns: 1fr;
+  .values__item {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-5) 0;
+    text-align: left;
   }
 
+  /* Filets horizontaux entre les lignes : tracés de gauche à droite
+     (remplacent les filets verticaux de l'ordinateur) */
+  .values__item::before,
+  .values__item + .values__item::before,
+  .values__item:last-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+    background: var(--border);
+    transform-origin: left;
+    transition: transform 1.2s var(--ease-expo) calc(0.4s + var(--n) * 0.15s);
+  }
+
+  .values__item:last-child::after {
+    top: auto;
+    bottom: 0;
+    transition-delay: 0.85s;
+  }
+
+  .js [data-snap-section]:not(.is-current) .values__item::before,
+  .js [data-snap-section]:not(.is-current) .values__item + .values__item::before,
+  .js [data-snap-section]:not(.is-current) .values__item:last-child::after {
+    transform: scaleX(0);
+    transition: none;
+  }
+
+  .values__num {
+    display: none;
+  }
+
+  .values__icon-frame {
+    justify-content: center;
+    height: 2.75rem;
+    margin-bottom: 0;
+  }
+
+  .values__body {
+    align-items: flex-start;
+  }
+
+  .values__label {
+    font-size: var(--fs-sm);
+  }
+
+  .values__text {
+    max-width: none;
+    margin-top: var(--sp-1);
+    font-size: var(--fs-sm);
+    text-wrap: pretty; /* pas d'équilibrage : la colonne est déjà étroite */
+  }
+
+  /* Footer mobile aligné à gauche, comme le reste de l'accueil : logo et
+     signature en tête, Navigation et Départements côte à côte, contact
+     sur toute la largeur */
   .footer__grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-7);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7) var(--sp-5);
+  }
+
+  .footer__col--brand,
+  .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer__brand-img {
+    width: clamp(10.5rem, 46vw, 13rem);
+  }
+
+  .footer__tagline {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-xs);
+  }
+
+  .footer__col-title {
+    margin-bottom: var(--sp-3);
+  }
+
+  /* Le hero de page occupe l'écran entier sur mobile, contenu centré — un
+     "écran = une idée" plutôt qu'un bandeau compressé en haut de page.
+     padding-top existant (clearance de la nav fixe) reste intact : le
+     centrage flex joue seulement sur l'espace qui reste en dessous. */
+  .page-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  /* .page-hero__title (Le Cabinet / Nos projets / Nos services / Contact)
+     n'avait aucun plafond mobile, contrairement à .hero-arch__title — même
+     police "A-Space Demo" large, mêmes mots longs ("services.", "cabinet.",
+     9 caractères comme "Concrete." qui débordait avant sa propre correction).
+     Risque de débordement invisible identique, corrigé ici par précaution. */
+  .page-hero__title {
+    font-size: clamp(2.6rem, 9vw, 4rem);
   }
 
   .page-hero__row {
@@ -140,83 +479,22 @@
     gap: var(--sp-6);
   }
 
-  .projects__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card--wide .project-card__media {
-    aspect-ratio: 4 / 3;
-  }
-
-  /* Page Contact */
-  .contact__grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-7);
-  }
-
-  .cform__row--2 {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .cform__submit {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Page Nos services */
-  .dept__grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-6);
-  }
-
-  .dept__media,
-  .dept--alt .dept__media {
-    order: -1;
-    aspect-ratio: 16 / 10;
-  }
-
-  .method__steps {
-    grid-template-columns: 1fr;
-    gap: var(--sp-6);
-  }
-
-  .method__step::before {
-    right: 0;
+  /* Même traitement que le corps de texte de "Un cabinet, une ambition"
+     (Sec3) — cohérence de lecture d'un écran à l'autre */
+  .page-hero__intro {
+    font-size: var(--fs-sm);
   }
 
   .why__grid {
     grid-template-columns: 1fr;
   }
 
-  /* Page Le Cabinet */
-  .story__grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-6);
+  .partners__track {
+    --partner-gap: var(--sp-8);
   }
 
-  .story__media {
-    order: -1; /* la photo d'abord, le récit ensuite */
-    aspect-ratio: 16 / 10;
-  }
-
-  .story__stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-6) var(--sp-4);
-  }
-
-  .pillars__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .team__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-4);
-  }
-
-  .partners__logo-img {
+  .partner__logo {
     height: 1.5rem;
-    margin-right: var(--sp-8);
   }
 
   /* Pop-up projet : plein écran, galerie au-dessus des infos */
@@ -245,32 +523,89 @@
     padding: var(--sp-6) var(--sp-5) var(--sp-8);
   }
 
-  .pmodal__commodites-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer__inner {
-    padding-top: var(--sp-9);
+    padding-top: clamp(5.5rem, 12vh, 7rem);
     gap: var(--sp-7);
   }
 
+  /* .footer__cta-link a "flex: 1 1 26rem" pour se partager la largeur avec
+     .footer__stat sur la ligne desktop. En colonne (.footer__cta-row
+     ci-dessous), le même flex-basis s'appliquerait à la HAUTEUR : on
+     l'annule. Le texte passe au-dessus du bouton rond. */
   .footer__cta-link {
-    font-size: clamp(1.5rem, 7.2vw, 2.6rem);
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-5);
+    font-size: clamp(1.6rem, 0.6rem + 5.6vw, 2.6rem);
   }
 
-  .footer__cta-arrow {
-    display: none;
+  /* « Concevons votre projet. » ne tient pas sur une ligne d'iPhone : la
+     ligne peut se replier, et monte toujours d'un bloc depuis son masque */
+  .footer__cta-text .statement__ligne {
+    white-space: normal;
+  }
+
+  .footer__cta-outline {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .footer__cta-circle {
+    width: 3.5rem;
+    font-size: 1.15rem;
+  }
+
+  .footer__cta-text {
+    align-self: stretch;
+  }
+
+  /* Le texte prend toute la largeur ; dessous, bouton rond à gauche et
+     « 60 projets » épinglé à droite sur la même base */
+  .footer__cta-row {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer__stat {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .footer__stat-number {
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 3rem);
+  }
+
+  .footer__stat-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.4em;
   }
 
   .footer__bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--sp-3);
+    gap: var(--sp-2);
+    padding-block: var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom, 0px));
   }
 
-  .section {
-    padding-block: var(--sp-8);
+  .footer__legal-links {
+    flex-wrap: wrap;
+    column-gap: var(--sp-5);
+    row-gap: 0;
   }
+
+  .footer__top {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  /* Wordmark plus présent sur petit écran : il se fond plus bas */
+  .footer__wordmark {
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  }
+
 }
 
 /* --- Mobile (≤ 480px) ----------------------------------------------------------- */
@@ -279,12 +614,1828 @@
     --container-pad: 1.25rem;
   }
 
-  .btn {
+  /* "Concrete." déborde du cadre (masqué par .hero-arch__line overflow:hidden)
+     avec le clamp précédent sur les écrans ≤480px — plafond abaissé, vérifié
+     de 320 à 480px.
+     TODO : plafond remonté à la demande (titre plus imposant) — à revérifier
+     sur device réel de 320 à 480px, "Concrete." ne doit pas être rogné. */
+  .hero-arch__title {
+    font-size: clamp(1.75rem, 9.5vw, 2.75rem);
+  }
+
+  .page-hero__title {
+    font-size: clamp(2rem, 9.5vw, 2.9rem);
+  }
+}
+
+/* --- Pages département + Méthode ------------------------------------------------- */
+@media (max-width: 1024px) {
+  .dintro__grid,
+  .faq__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-7);
+  }
+
+  .dservices__item {
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  .dservices__body {
+    grid-column: 2;
+  }
+
+  .phase {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+    padding-block: var(--sp-8);
+  }
+
+  .phase__aside {
+    position: static;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+  }
+
+  .phase__duration {
+    margin-top: 0;
+    text-align: right;
+  }
+}
+
+@media (max-width: 768px) {
+  .dswitch {
+    gap: 0 var(--sp-5);
+    margin-top: var(--sp-6);
+  }
+
+  /* Triptyque : piste horizontale au doigt plutôt que trois vignettes minuscules */
+  .dcover {
+    padding-block: var(--sp-7) var(--sp-8);
+  }
+
+  .dcover__grid,
+  .dcover__grid--duo {
+    display: flex;
+    gap: var(--sp-4);
+    overflow-x: auto;
+    overflow-y: hidden; /* sinon la piste, un peu plus haute que son cadre, capte le glissé vertical et bloque la page */
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--container-pad));
+    padding-inline: var(--container-pad);
+  }
+
+  .dcover__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dcover__fig {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+  }
+
+  .dcover__grid:not(.dcover__grid--duo) .dcover__fig:nth-child(2),
+  .dcover__grid--duo .dcover__fig:nth-child(2) {
+    margin-top: 0;
+  }
+
+  .dhead {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-7);
+  }
+
+  .dintro,
+  .dservices,
+  .dprojects,
+  .phases,
+  .faq {
+    padding-block: var(--sp-9);
+  }
+
+  .dintro__facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: var(--sp-7);
+  }
+
+  .dintro__fact {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--sp-4);
+    padding-block: var(--sp-3);
+  }
+
+  .dintro__fact dt {
+    margin-bottom: 0;
+  }
+
+  .dservices__item {
+    grid-template-columns: 3rem 1fr;
+    gap: var(--sp-3) var(--sp-4);
+    padding: var(--sp-6) 0;
+  }
+
+  .dservices__num {
+    font-size: var(--fs-lg);
+  }
+
+  .dservices__body p {
+    font-size: var(--fs-sm);
+  }
+
+  .phase__cols {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .phase__num {
+    font-size: 4.5rem;
+  }
+
+  /* Titre long ("Aménagements") : la flèche passe sous le titre plutôt
+     que de le pousser hors de l'écran */
+  .dnext__link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    padding-block: var(--sp-9);
+  }
+
+  .dnext__title {
+    font-size: clamp(1.6rem, 8vw, 3rem);
+  }
+
+  .dnext__arrow {
+    width: 3.5rem;
+  }
+
+  .faq__item summary {
+    font-size: var(--fs-base);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mots longs en police display ("L'architecture", "Sécurisation") :
+     tailles plafonnées pour tenir de 320 à 768px */
+  .dintro__statement {
+    font-size: clamp(1.5rem, 7.5vw, 2.25rem);
+  }
+
+  .dintro__grid > *,
+  .dservices__item > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dservices__item {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .dservices__title {
+    font-size: var(--fs-md);
+  }
+
+  .dhead > * {
+    min-width: 0;
+  }
+
+  .dhead__title {
+    font-size: clamp(1.25rem, 6.5vw, 1.75rem);
+    letter-spacing: var(--ls-wide);
+  }
+
+  .phase__title {
+    font-size: clamp(1.75rem, 9vw, 2.25rem);
+  }
+}
+
+/* Très petits écrans (≤ 480 px) : titres en capitales espacées ramenés à
+   la largeur disponible — mesuré sans débordement de 320 à 480 px.
+   hyphens: auto coupe proprement les mots trop longs en français
+   ("Commercia-lisation") ; overflow-wrap reste en dernier recours. */
+@media (max-width: 480px) {
+  .why__heading {
+    font-size: clamp(1.25rem, 6.5vw, 1.75rem);
+    letter-spacing: var(--ls-wide);
+  }
+
+  .dservices__title {
+    letter-spacing: 0.02em;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .dnext__title {
+    font-size: clamp(1.4rem, 7.5vw, 3rem);
+  }
+}
+
+/* --- Pages légales ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .legal__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7);
+  }
+
+  .legal__toc {
+    position: static;
+  }
+
+  .legal__toc ol {
+    columns: 2;
+    column-gap: var(--sp-6);
+  }
+
+  .legal__toc li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 600px) {
+  .legal__toc ol {
+    columns: 1;
+  }
+
+  .legal__dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2);
+  }
+}
+
+/* --- Carte de contact : l'encart passe sous la carte plutôt que de la masquer -- */
+@media (max-width: 600px) {
+  .cmap {
+    height: auto;
+  }
+
+  .cmap__img {
+    height: 16rem;
+  }
+
+  .cmap__pin {
+    top: 8rem;
+  }
+
+  .cmap__card {
+    position: static;
+    padding: var(--sp-6) var(--container-pad);
+    background: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cmap__credit {
+    top: calc(16rem - 1.5rem);
+    bottom: auto;
+    /* à gauche : le coin droit est occupé par le bouton WhatsApp flottant */
+    right: auto;
+    left: var(--sp-3);
+  }
+}
+
+/* --- Accueil : Entrez dans notre univers + Nos valeurs sur écrans bas
+   (portables 1280×720, 1366×768, petits téléphones) : chaque section doit
+   tenir dans un écran, on resserre les respirations plutôt que le texte.
+   La puce « Nos valeurs » s'efface : la place manque et le snap guide déjà. */
+@media (max-height: 800px) {
+  .statement {
+    padding-bottom: clamp(var(--sp-5), 5vh, var(--sp-7));
+  }
+
+  .statement__scroll {
+    display: none;
+  }
+
+  .statement__eyebrow {
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .statement__filet {
+    height: 2rem;
+    margin-block: var(--sp-4);
+  }
+
+  .statement__cta {
+    margin-top: var(--sp-5);
+  }
+}
+
+@media (max-height: 700px) {
+  .statement {
+    padding-top: 4.75rem;
+  }
+
+  .statement__seal {
+    display: none;
+  }
+
+  .values {
+    padding-block: 4.75rem var(--sp-6);
+  }
+
+  .values__head {
+    margin-bottom: var(--sp-5);
+  }
+
+  .values__item {
+    padding-block: var(--sp-4);
+  }
+}
+
+/* --- Accueil : Nos métiers -------------------------------------------------
+   Mobile et petite tablette : les panneaux deviennent un carrousel à glisser
+   au doigt (aimanté carte par carte), texte toujours visible, compteur et
+   barre de progression dessous (assets/js/swipe-carousel.js). */
+@media (max-width: 900px) {
+  .trades {
+    padding-block: 5.25rem var(--sp-6);
+  }
+
+  .trades__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+  }
+
+  .trades__heading {
+    font-size: var(--fs-xl);
+  }
+
+  .statement__eyebrow--gauche {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* Petits téléphones : le filet ferait passer le sur-titre à la ligne */
+  @media (max-width: 480px) {
+    .statement__eyebrow--gauche > span::after {
+      display: none;
+    }
+  }
+
+  .trades__more {
+    padding-bottom: 0;
+  }
+
+  .trades__grid {
+    position: relative; /* repère des offsetLeft (assets/js/swipe-carousel.js) */
+    height: auto;
+    gap: var(--sp-4);
+    margin-inline: calc(var(--container-pad) * -1);
+    padding-inline: var(--container-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-pad);
+    scrollbar-width: none;
+  }
+
+  .trades__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trade,
+  .trade:hover,
+  .trade:focus-visible {
+    flex: 0 0 78%;
+  }
+
+  .trade {
+    height: clamp(16rem, 48vh, 30rem);
+    padding: var(--sp-5);
+    scroll-snap-align: start;
+  }
+
+  .trade__badge {
+    top: var(--sp-5);
+    left: var(--sp-5);
+    gap: var(--sp-3);
+  }
+
+  .trade__icon {
+    height: 1.75rem;
+  }
+
+  .trade__num {
+    padding-left: var(--sp-3);
+  }
+
+  /* La carte au centre de l'attention s'éclaire, comme au survol */
+  .trade.is-active .trade__media img {
+    filter: grayscale(0.2) brightness(0.62) contrast(1.05);
+    transform: scale(1.02);
+  }
+
+  /* Le mot le plus long (« Développement ») tient dans la carte */
+  .trade__title {
+    font-size: clamp(0.95rem, 0.35rem + 2.6vw, 1.35rem);
+  }
+
+  .trade__link {
+    font-size: 0.6875rem;
+    letter-spacing: var(--ls-wide);
+  }
+
+  .trade__more {
+    grid-template-rows: 1fr;
+  }
+
+  .trade__more-inner {
+    opacity: 1;
+  }
+
+  .trade__text {
+    margin: var(--sp-3) 0 var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+
+  .swipe-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-top: var(--sp-5);
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-wider);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swipe-progress__count [data-swipe-current] {
+    color: var(--text);
+  }
+
+  .swipe-progress__bar {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    overflow: hidden;
+    background: var(--border-light);
+  }
+
+  .swipe-progress__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--blanc-80);
+    transform: scaleX(var(--p, 0.3333));
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .trades__partners {
+    margin-top: var(--sp-6);
+  }
+}
+
+/* Petite tablette : deux cartes et demie visibles */
+@media (min-width: 601px) and (max-width: 900px) {
+  .trade,
+  .trade:hover,
+  .trade:focus-visible {
+    flex-basis: 44%;
+  }
+}
+
+/* --- Accueil : Nos derniers projets ------------------------------------------
+   Mobile et petite tablette : plus de défilé automatique — un carrousel à
+   glisser au doigt, carte par carte, comme Nos métiers. La carte en cours
+   (.is-active, assets/js/swipe-carousel.js) passe du plan à la photo. */
+@media (max-width: 900px) {
+  .latest {
+    gap: var(--sp-5);
+    padding-block: 5.25rem var(--sp-6);
+  }
+
+  .latest__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .latest__heading {
+    font-size: var(--fs-xl);
+  }
+
+  /* Le carrousel garde de la place sous la carte pour « Voir le projet » */
+  .latest-card__cta {
+    position: static;
+  }
+
+  .latest__head .latest__more {
+    padding-bottom: 0;
+  }
+
+  .latest__slider {
+    position: relative; /* repère des offsetLeft (assets/js/swipe-carousel.js) */
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-pad);
+  }
+
+  .latest__track {
+    gap: var(--sp-4);
+  }
+
+  .latest-card {
+    width: min(72vw, 30vh);
+    scroll-snap-align: start;
+  }
+
+  /* Dans une piste qui défile, une carte qui s'élève serait rognée */
+  .latest-card:is(:hover, :focus-visible, .is-inview, .is-active) {
+    transform: none;
+  }
+
+  .latest-card__meta {
+    font-size: 0.6875rem;
+    letter-spacing: var(--ls-wide);
+  }
+
+  .latest-card__title {
+    font-size: clamp(1.05rem, 0.6rem + 2.4vw, 1.35rem);
+  }
+
+  .latest__progress {
+    display: block;
+  }
+
+  .latest__progress .swipe-progress {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .latest-card {
+    width: min(40vw, 30vh);
+  }
+}
+
+/* Écrans bas : la section (titre, panneaux, partenaires) tient en un écran */
+@media (min-width: 901px) and (max-height: 820px) {
+  /* Footer d'accueil : tient dans l'écran d'un portable 13" */
+  .footer__inner {
+    padding-top: 4.75rem;
+    gap: var(--sp-5);
+  }
+
+  .footer__cta-link {
+    font-size: clamp(1.6rem, 0.6rem + 2.4vw, 3rem);
+  }
+
+  .footer__grid {
+    padding-top: var(--sp-5);
+  }
+
+  .footer__list {
+    gap: var(--sp-2);
+  }
+
+  .footer__col-title {
+    margin-bottom: var(--sp-4);
+  }
+
+  .footer__bottom {
+    padding-block: var(--sp-4);
+  }
+
+  .trades {
+    padding-block: 4.75rem var(--sp-5);
+  }
+
+  .trades__heading {
+    font-size: var(--fs-xl);
+  }
+
+  .trades__head {
+    margin-bottom: var(--sp-5);
+  }
+
+  .trades__grid {
+    height: clamp(17rem, 47vh, 30rem);
+  }
+
+  .trades__partners {
+    margin-top: var(--sp-5);
+  }
+
+  .trades__partners .partners__heading {
+    margin-bottom: var(--sp-3);
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  /* Derniers projets : cartes carrées et sans sur-titre pour tenir en un écran */
+  .latest {
+    gap: var(--sp-4);
+    padding-block: 4.75rem var(--sp-5);
+  }
+
+  .latest__head .statement__eyebrow {
+    display: none;
+  }
+
+  .latest-card {
+    width: min(72vw, 36vh);
+  }
+
+  .latest-card__media {
+    aspect-ratio: 1;
+  }
+
+  .trades {
+    padding-block: 4.75rem var(--sp-5);
+  }
+
+  .trades__head {
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
+  }
+
+  .trade {
+    height: clamp(15rem, 44vh, 30rem);
+  }
+
+  .swipe-progress {
+    margin-top: var(--sp-4);
+  }
+
+  .trades__partners {
+    margin-top: var(--sp-5);
+  }
+
+  .trades__partners .partners__heading {
+    display: none;
+  }
+}
+
+/* --- Zones tactiles (mobile et écrans tactiles) -------------------------------
+   Cible de 44 px minimum pour tout lien ou bouton isolé. Les liens pris dans
+   un paragraphe (FAQ, mentions légales) en sont exemptés, comme le veut la
+   norme. Deux méthodes, sans changer l'apparence :
+   - liens isolés : zone invisible de 44 px centrée sur le texte (::before) ;
+   - listes empilées (pied de page) : vraie hauteur de 44 px par ligne. */
+@media (max-width: 768px), (pointer: coarse) {
+  .latest__more,
+  .dept__link,
+  .cmap__link,
+  .pproj__pager-link,
+  .pproj__crumbs a,
+  .footer__legal {
+    position: relative;
+  }
+
+  .latest__more::before,
+  .dept__link::before,
+  .cmap__link::before,
+  .pproj__pager-link::before,
+  .pproj__crumbs a::before,
+  .footer__legal::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    right: -0.5rem;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  .footer__list,
+  .footer__address {
+    gap: 0;
+  }
+
+  .footer__list a,
+  .footer__address a,
+  .footer__socials a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer__socials {
+    margin-top: var(--sp-3);
+  }
+
+  /* Le trait de survol reste collé au texte, pas au bas de la zone */
+  .footer__list a::after,
+  .footer__address a::after,
+  .footer__socials a::after {
+    bottom: 11px;
+  }
+
+  .dswitch a {
+    padding-block: 0.85rem;
+  }
+}
+
+/* --- Petite tablette (601 à 768 px) ---------------------------------------------
+   Jusqu'ici la mise en page mobile y était simplement étirée : une colonne
+   de projets, pied de page centré, textes de téléphone. On rend la largeur
+   disponible : deux colonnes, textes à taille normale, carrousels resserrés. */
+@media (min-width: 601px) and (max-width: 768px) {
+  .page-hero__intro,
+  .statement__text,
+  .dservices__body p {
+    font-size: var(--fs-base);
+  }
+
+  /* Pied de page : logo en tête, puis trois colonnes */
+  .footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__col:last-child {
+    grid-column: auto;
+  }
+}
+
+/* --- Le Cabinet : ouverture (≤ 900px) ------------------------------------------
+   Une seule colonne : la photo passe en fond plein écran, assombrie et fondue
+   vers le bas, le texte se pose dessus en pied d'écran. */
+@media (max-width: 900px) {
+  .cab-hero {
+    align-items: flex-end;
+    padding-block: 6rem clamp(var(--sp-7), 7vh, var(--sp-9));
+  }
+
+  .cab-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cab-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .cab-hero__media::before,
+  .cab-hero__caption {
+    display: none;
+  }
+
+  .cab-hero__frame {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+  }
+
+  .cab-hero__frame img {
+    object-position: 50% 30%;
+    opacity: 0.45;
+  }
+
+  .cab-hero__title {
+    font-size: min(clamp(2.6rem, 1rem + 9vw, 5rem), 11vh);
+  }
+
+  .cab-hero__intro {
+    font-size: var(--fs-sm);
+  }
+
+  /* Trois colonnes égales, numéro au-dessus du libellé : tient sur une
+     ligne même sur 360 px */
+  .cab-hero__metiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .cab-hero__metiers li {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  /* Le pied d'écran est occupé par les métiers : pas de bouton de défilement */
+  .cab-hero__scroll {
+    display: none;
+  }
+}
+
+/* Mobile court (iPhone SE…) : marges resserrées */
+@media (max-width: 900px) and (max-height: 700px) {
+  .cab-hero {
+    padding-bottom: var(--sp-6);
+  }
+
+  .cab-hero__filet {
+    margin-block: var(--sp-4);
+  }
+
+  .cab-hero__metiers {
+    margin-top: var(--sp-5);
+  }
+}
+
+/* --- Nos services : ouverture (≤ 900px) ------------------------------------------
+   Une colonne : le texte, puis le triptyque en bandeau sous lui. Panneaux
+   égaux (pas d'ouverture au toucher, le tap descend vers le département),
+   libellés verticaux conservés. */
+@media (max-width: 900px) {
+  .sv-hero {
+    align-items: flex-end;
+    padding-block: 6.5rem clamp(var(--sp-6), 5vh, var(--sp-8));
+  }
+
+  .sv-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--sp-6), 4vh, var(--sp-8));
+  }
+
+  .sv-hero__title {
+    font-size: min(clamp(2.6rem, 1rem + 8.4vw, 5rem), 11vh);
+  }
+
+  .sv-hero__filet {
+    margin-block: clamp(var(--sp-4), 3vh, var(--sp-6));
+  }
+
+  .sv-hero__intro {
+    font-size: var(--fs-sm);
+  }
+
+  .sv-hero__faits {
+    margin-top: clamp(var(--sp-5), 3.5vh, var(--sp-7));
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .sv-hero__fait-n {
+    font-size: 1.75rem;
+  }
+
+  .sv-hero__triptyque {
+    height: clamp(9.5rem, 26vh, 17rem);
+  }
+
+  .sv-hero__panneau.is-ouvert {
+    flex-grow: 1;
+  }
+
+  .sv-hero__panneau img {
+    filter: grayscale(0.4) contrast(1) brightness(0.72);
+  }
+
+  .sv-hero__panneau::before,
+  .sv-hero__panneau-promesse {
+    display: none;
+  }
+
+  .sv-hero__panneau-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+  }
+
+  .sv-hero__scroll {
+    display: none;
+  }
+}
+
+/* Mobile court : le filet disparaît, l'intro et le triptyque se resserrent */
+@media (max-width: 900px) and (max-height: 700px) {
+  .sv-hero {
+    padding-block: 5.5rem var(--sp-4);
+  }
+
+  .sv-hero__eyebrow {
+    margin-bottom: var(--sp-3);
+  }
+
+  .sv-hero__filet {
+    display: none;
+  }
+
+  /* Bandeau plus bas : le nom seul, sans numéro, tient en entier */
+  .sv-hero__triptyque {
+    height: 8.5rem;
+  }
+
+  .sv-hero__panneau-num {
+    display: none;
+  }
+
+  .sv-hero__panneau-texte {
+    padding: var(--sp-3);
+  }
+
+  .sv-hero__intro {
+    margin-top: var(--sp-4);
+  }
+
+  .sv-hero__faits {
+    margin-top: var(--sp-4);
+  }
+}
+
+/* --- Contact : cadrage (≤ 900px) -------------------------------------------------
+   Une colonne : le titre, le formulaire, puis « Et ensuite » et les accès
+   directs (la colonne de gauche s'efface au profit de ses blocs). */
+@media (max-width: 900px) {
+  .ct-cadrage {
+    padding-block: var(--sp-9);
+  }
+
+  .ct-cadrage__grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .ct-cadrage__cote {
+    display: contents;
+  }
+
+  .ct-cadrage__tete { order: 1; }
+  #formulaire { order: 2; }
+  .ct-cadrage__suite { order: 3; }
+  .ct-cadrage__acces { order: 4; }
+
+  .ct-cadrage__titre {
+    font-size: clamp(1.75rem, 1rem + 4vw, 2.75rem);
+  }
+
+  .ct-cadrage__intro {
+    font-size: var(--fs-sm);
+  }
+
+  .cform__etape-tete {
+    margin-bottom: var(--sp-5);
+  }
+}
+
+@media (max-width: 600px) {
+  .cform__row--2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cform__row--2 .cform__field {
+    margin-bottom: var(--sp-6);
+  }
+
+  .cform__row:last-child .cform__field:last-child {
+    margin-bottom: 0;
+  }
+
+  .cform__submit {
     width: 100%;
     justify-content: center;
   }
 
-  .hero-arch__title {
-    font-size: clamp(1.75rem, 10.5vw, 2.8rem);
+  .cform__chips label > span {
+    padding-inline: var(--sp-4);
+  }
+
+  .ct-acces__lien {
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: var(--sp-3);
+  }
+}
+
+/* --- Contact : ouverture (≤ 900px) ----------------------------------------------
+   Une colonne : le texte et ses deux accès, puis la photo en bandeau avec
+   l'horloge posée dans son coin bas gauche. */
+@media (max-width: 900px) {
+  .ct-hero {
+    align-items: flex-end;
+    padding-block: 6rem clamp(var(--sp-5), 4vh, var(--sp-8));
+  }
+
+  .ct-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--sp-6), 4vh, var(--sp-9));
+  }
+
+  .ct-hero__title {
+    font-size: min(clamp(2.4rem, 1rem + 7.6vw, 5rem), 11vh);
+  }
+
+  .ct-hero__filet {
+    margin-block: clamp(var(--sp-4), 3vh, var(--sp-6));
+  }
+
+  .ct-hero__intro {
+    font-size: var(--fs-sm);
+  }
+
+  .ct-hero__actions {
+    margin-top: clamp(var(--sp-5), 3.5vh, var(--sp-7));
+    gap: var(--sp-3) var(--sp-6);
+  }
+
+  .ct-hero__aside {
+    display: block;
+  }
+
+  .ct-hero__media {
+    width: 100%;
+  }
+
+  .ct-hero__media::before {
+    display: none;
+  }
+
+  .ct-hero__frame {
+    height: clamp(13rem, 30vh, 24rem);
+  }
+
+  .ct-hero__frame img {
+    object-position: 50% 35%;
+    filter: grayscale(0.6) contrast(1) brightness(0.7);
+  }
+
+  .ct-hero__horloge {
+    right: auto;
+    left: var(--sp-4);
+    bottom: calc(var(--sp-4) + 0.6875rem * 1.4 + var(--sp-4)); /* au-dessus de la légende */
+    width: auto;
+    min-width: 0;
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .ct-hero__heure {
+    margin-block: var(--sp-2) var(--sp-3);
+    font-size: 1.75rem;
+  }
+
+  .ct-hero__statut {
+    padding-top: var(--sp-3);
+    font-size: 0.75rem;
+  }
+
+  .ct-hero__legende {
+    font-size: 0.625rem;
+  }
+
+  .ct-hero__scroll {
+    display: none;
+  }
+}
+
+/* Photo étroite (ordinateur serré) : la légende garde le seul nom du projet */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .ct-hero__coords {
+    display: none;
+  }
+}
+
+/* Petits mobiles : idem, et le bouton prend toute la largeur */
+@media (max-width: 420px) {
+  .ct-hero__coords {
+    display: none;
+  }
+
+  .ct-hero__cta {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Mobile court : le filet disparaît, le bandeau se resserre */
+@media (max-width: 900px) and (max-height: 700px) {
+  .ct-hero {
+    padding-block: 6.5rem var(--sp-4); /* la nav mobile mesure ~5,8rem */
+  }
+
+  .ct-hero__eyebrow {
+    margin-bottom: var(--sp-3);
+  }
+
+  .ct-hero__filet {
+    display: none;
+  }
+
+  .ct-hero__intro {
+    margin-top: var(--sp-4);
+  }
+
+  .ct-hero__frame {
+    height: 13rem;
+  }
+}
+
+/* --- Nos services : Pourquoi Grey Concrete (≤ 900px) ----------------------------
+   Numéro et titre sur une ligne, texte dessous. */
+@media (max-width: 900px) {
+  .sv-pourquoi {
+    display: block;
+    min-height: 0;
+    padding-block: var(--sp-9);
+  }
+
+  .sv-pourquoi__titre-section {
+    font-size: clamp(1.9rem, 1rem + 5.4vw, 3rem);
+  }
+
+  .sv-pourquoi__ligne {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    row-gap: var(--sp-3);
+    padding-block: var(--sp-6);
+  }
+
+  .sv-pourquoi__titre {
+    font-size: clamp(1.15rem, 0.9rem + 1.6vw, 1.5rem);
+  }
+
+  .sv-pourquoi__texte {
+    grid-column: 2;
+    justify-self: start;
+    font-size: var(--fs-sm);
+  }
+}
+
+/* --- Nos services : la méthode (≤ 900px) ----------------------------------------
+   Frise verticale : la ligne descend le long des étapes au fil du défilement
+   (--p, assets/js/services-methode.js) et allume chacune en l'atteignant. */
+@media (max-width: 900px) {
+  .sv-methode {
+    display: block;
+    min-height: 0;
+    padding-block: var(--sp-9);
+  }
+
+  .sv-methode__tete {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .sv-methode__titre {
+    font-size: clamp(1.9rem, 1rem + 5.4vw, 3rem);
+  }
+
+  .sv-methode__intro {
+    justify-self: start;
+    font-size: var(--fs-sm);
+  }
+
+  .sv-methode__etapes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7);
+    margin-top: var(--sp-8);
+    padding-top: 0;
+    padding-left: 2.25rem;
+  }
+
+  .sv-methode__etapes::before,
+  .sv-methode__etapes::after {
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.3rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .sv-methode__etapes::after {
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
+    transition: none;
+  }
+
+  .sv-etape {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr); /* titres alignés, quel que soit le numéro */
+    column-gap: var(--sp-4);
+    align-items: baseline;
+  }
+
+  .sv-etape__point {
+    top: 0.45rem;
+    left: -2.25rem;
+  }
+
+  .sv-etape__num {
+    grid-row: span 2;
+    margin-bottom: 0;
+    font-size: 2.25rem;
+  }
+
+  .sv-etape__texte {
+    grid-column: 2;
+    max-width: none;
+  }
+
+  /* Pas de minutage de scène sur mobile : l'étape s'allume quand la ligne
+     l'atteint (.is-atteinte) */
+  .sv-etape__point,
+  .sv-etape__num,
+  .sv-etape__titre,
+  .sv-etape__texte {
+    transition-delay: 0s;
+  }
+
+  .js .sv-etape:not(.is-atteinte) .sv-etape__point {
+    background: var(--noir-profond);
+    border-color: var(--blanc-40);
+  }
+
+  .js .sv-etape:not(.is-atteinte) .sv-etape__num,
+  .js .sv-etape:not(.is-atteinte) .sv-etape__titre,
+  .js .sv-etape:not(.is-atteinte) .sv-etape__texte {
+    opacity: 0.2;
+  }
+}
+
+/* --- Nos services : les trois départements (≤ 900px) ---------------------------
+   Plus de visuel fixe : chaque département porte sa photo, en pile. */
+@media (max-width: 900px) {
+  .sv-depts {
+    padding-block: 0;
+  }
+
+  .sv-depts__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .sv-depts__visuel {
+    display: none;
+  }
+
+  .sv-dept {
+    display: block;
+    min-height: 0;
+    padding-block: var(--sp-8);
+    scroll-margin-top: 3.5rem; /* arrivée depuis le triptyque : pas sous la nav */
+  }
+
+  .sv-dept__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 var(--sp-6);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .sv-dept__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05) brightness(0.85);
+  }
+
+  .sv-dept__titre {
+    font-size: clamp(1.35rem, 6.2vw, 2rem);
+    letter-spacing: var(--ls-normal);
+  }
+
+  .sv-dept__texte {
+    font-size: var(--fs-sm);
+  }
+
+  .sv-dept__liste li {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* --- Nos projets : ouverture (≤ 900px) ------------------------------------------
+   Comme Le Cabinet : une colonne, le défilement passe en fond plein écran,
+   assombri et fondu vers le bas ; le texte et l'index se posent dessus en
+   pied d'écran. Compteur et légende s'effacent (la grille suit juste après). */
+@media (max-width: 900px) {
+  .pj-hero {
+    align-items: flex-end;
+    padding-block: 6rem clamp(var(--sp-7), 7vh, var(--sp-9));
+  }
+
+  .pj-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pj-hero__aside {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .pj-hero__stat,
+  .pj-hero__caption,
+  .pj-hero__media::before {
+    display: none;
+  }
+
+  .pj-hero__media,
+  .pj-hero__frame {
+    height: 100%;
+  }
+
+  .pj-hero__frame {
+    aspect-ratio: auto;
+    max-height: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+  }
+
+  .pj-hero__frame img {
+    object-position: 50% 35%;
+    opacity: 0.45;
+  }
+
+  .pj-hero__title {
+    font-size: min(clamp(2.6rem, 1rem + 9vw, 5rem), 11vh);
+  }
+
+  .pj-hero__intro {
+    font-size: var(--fs-sm);
+  }
+
+  .pj-hero__index-lien {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    padding-block: 0.85rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .pj-hero__index-fleche {
+    display: none;
+  }
+
+  /* Le pied d'écran est occupé par l'index : pas de bouton de défilement */
+  .pj-hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  .pj-hero {
+    padding-bottom: var(--sp-6);
+  }
+
+  .pj-hero__intro {
+    margin-top: var(--sp-4);
+  }
+
+  .pj-hero__index {
+    margin-top: var(--sp-5);
+  }
+
+  .pj-hero__index-lien {
+    padding-block: 0.6rem;
+  }
+}
+
+/* --- Nos projets : grille et filtres (≤ 900px) ---------------------------------
+   Tablette : deux colonnes égales, cartes pleine largeur conservées.
+   Téléphone : une colonne ; les filtres défilent à l'horizontale sur une
+   seule ligne (bord à bord), le total s'efface. */
+@media (max-width: 900px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-8) var(--sp-5);
+  }
+
+  .project-card,
+  .project-card--ample {
+    grid-column: span 1;
+  }
+
+  .project-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .project-card__media {
+    height: clamp(15rem, 46vw, 24rem);
+  }
+
+  .project-card--wide .project-card__media {
+    height: clamp(17rem, 56vw, 30rem);
+  }
+
+  .project-card__title {
+    font-size: clamp(1.15rem, 0.8rem + 1.4vw, 1.5rem);
+  }
+
+  .project-card--wide .project-card__title {
+    font-size: clamp(1.35rem, 0.8rem + 2.6vw, 2rem);
+  }
+
+  .project-card__caption {
+    padding-right: 3.25rem;
+  }
+
+  .project-card__caption::after {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .project-card__media,
+  .project-card--wide .project-card__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-card__title,
+  .project-card--wide .project-card__title {
+    font-size: clamp(1.25rem, 6.4vw, 1.6rem);
+  }
+
+  .projects__barre {
+    margin-inline: calc(-1 * var(--container-pad));
+    padding-inline: 0;
+  }
+
+  .projects__total {
+    display: none;
+  }
+
+  /* Une ligne qui défile bord à bord ; la barre de défilement est masquée */
+  .projects__filters {
+    gap: var(--sp-6);
+    padding-inline: var(--container-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--container-pad), #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--container-pad), #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .projects__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects__filters::after {
+    content: '';
+    flex: 0 0 1px; /* marge de fin dans la zone qui défile */
+  }
+}
+
+/* Cible tactile : la zone du bouton grandit, le trait reste collé au texte */
+@media (max-width: 768px), (pointer: coarse) {
+  .projects__filters button {
+    padding-block: 0.85rem;
+  }
+
+  .projects__filters button::after {
+    bottom: 0.5rem;
+  }
+
+  .projects__indicateur {
+    bottom: 0.5rem;
+  }
+
+  .projects__barre {
+    padding-block: 0;
+  }
+}
+
+/* --- Le Cabinet : Notre vision (mobile) ------------------------------------------ */
+@media (max-width: 768px) {
+  /* Sur téléphone, la phrase passe sur quatre lignes en plus grand :
+     « Concevoir / l'espace, / concrétiser / la valeur. » */
+  .cab-vision__texte {
+    font-size: min(10vw, 3.25rem, 8vh);
+    line-height: 1.05;
+  }
+
+  .cab-vision__texte .statement__ligne {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .cab-vision__concret {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .cab-vision__trame span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* --- Le Cabinet : Notre histoire (≤ 900px) ---------------------------------------
+   Une colonne : la photo devient un bandeau (tablette) puis disparaît
+   (téléphone, déjà vue en ouverture) ; chiffres en grille 2 × 2. */
+@media (max-width: 900px) {
+  .cab-story {
+    align-items: flex-start;
+    padding-block: 6rem var(--sp-7);
+  }
+
+  .cab-story__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-6);
+  }
+
+  .cab-story__frame {
+    width: 100%;
+    height: 24vh;
+    aspect-ratio: auto;
+  }
+
+  .cab-story__frame img {
+    object-position: 50% 60%;
+  }
+
+  .cab-story__caption {
+    display: none;
+  }
+
+  .cab-story__title {
+    font-size: min(9vw, 3rem);
+  }
+
+  .cab-story__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--sp-5);
+  }
+
+  .cab-story__stat:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .cab-story__stat:nth-child(3)::before {
+    display: none;
+  }
+
+  .cab-story__stat dd {
+    font-size: min(2.5rem, 9vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .cab-story {
+    padding-block: 5.5rem var(--sp-5);
+  }
+
+  .cab-story__inner {
+    row-gap: var(--sp-5);
+  }
+
+  .cab-story__stats {
+    row-gap: var(--sp-4);
+  }
+
+  .cab-story__media {
+    display: none;
+  }
+
+  .cab-story__lead {
+    font-size: var(--fs-base);
+  }
+
+  .cab-story__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .cab-story__cols p + p {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .cab-story__stat {
+    padding-inline: var(--sp-4) 0;
+  }
+
+  .cab-story__stat dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Tablette : assez de largeur pour garder les quatre chiffres sur une ligne */
+@media (min-width: 601px) and (max-width: 900px) {
+  .cab-story__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cab-story__stat:nth-child(3) {
+    padding-left: var(--sp-5);
+  }
+
+  .cab-story__stat:nth-child(3)::before {
+    display: block;
+  }
+
+  .cab-story__stat dd {
+    font-size: min(2.25rem, 4.6vw);
+  }
+}
+
+/* --- Le Cabinet : Trois piliers (≤ 900px) ------------------------------------------
+   La chaîne passe à la verticale : le rail descend le long du bord gauche,
+   chaque pilier sur son nœud, du foncier (en haut) à la remise des clés. */
+@media (max-width: 900px) {
+  .cab-pillars {
+    align-items: flex-start;
+    padding-block: 6rem var(--sp-6);
+  }
+
+  .cab-pillars__title {
+    font-size: min(8.4vw, 3rem);
+  }
+
+  /* « Une chaîne de valeur. » se replie sur deux lignes plutôt que de
+     sortir de l'écran */
+  .cab-pillars__title .statement__ligne {
+    white-space: normal;
+  }
+
+  .cab-pillars__chaine {
+    display: block;
+    margin-top: var(--sp-6);
+  }
+
+  .cab-pillars__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cab-pillars__borne--debut {
+    margin-bottom: var(--sp-2);
+  }
+
+  .cab-pillars__borne--fin {
+    margin: var(--sp-2) 0 0;
+  }
+
+  .cab-pillar::before {
+    right: auto;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+    transform-origin: top;
+  }
+
+  .cab-pillar__link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--sp-4);
+    align-items: center;
+    padding: var(--sp-4) 0 var(--sp-4) var(--sp-6);
+  }
+
+  .cab-pillar__link::after {
+    display: none;
+  }
+
+  .cab-pillar__noeud {
+    top: var(--sp-5);
+    translate: -50% 0;
+  }
+
+  /* Icône à gauche du titre, numéro masqué (l'ordre se lit sur le rail) */
+  .cab-pillar__top {
+    justify-content: center;
+    width: 2rem;
+    margin-bottom: 0;
+  }
+
+  .cab-pillar__icon {
+    height: 1.9rem;
+  }
+
+  .cab-pillar__num {
+    display: none;
+  }
+
+  .cab-pillar__title {
+    font-size: 1.05rem;
+  }
+
+  .cab-pillar__text {
+    grid-column: 1 / -1;
+    max-width: 46ch;
+    margin-top: var(--sp-2);
+  }
+
+  /* « Découvrir » réduit à sa flèche, au bout de la ligne du titre */
+  .cab-pillar__more {
+    grid-column: 3;
+    grid-row: 1;
+    padding-top: 0;
+    font-size: 0;
+  }
+
+  .cab-pillar__more span {
+    font-size: 1rem;
+    color: var(--text);
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .cab-pillar__text {
+    font-size: 0.8125rem;
+  }
+}
+
+/* --- Le Cabinet : L'équipe (≤ 900px) ----------------------------------------------
+   Piste au doigt : un portrait et demi à l'écran, le portrait calé est net
+   et en couleur (.is-active, swipe-carousel.js), compteur dessous. */
+@media (max-width: 900px) {
+  .cab-team {
+    align-items: flex-start;
+    padding-block: 6rem var(--sp-6);
+  }
+
+  .cab-team__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .cab-team__title {
+    font-size: min(8.4vw, 3rem);
+  }
+
+  .cab-team__grid {
+    display: flex;
+    gap: var(--sp-4);
+    margin-top: var(--sp-6);
+    margin-inline: calc(-1 * var(--container-pad));
+    padding-inline: var(--container-pad);
+    scroll-padding-inline: var(--container-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cab-team__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cab-member {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+
+  .cab-member__photo {
+    max-height: 48vh;
+  }
+
+  .cab-member__card {
+    opacity: 0.5;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  .cab-member.is-active .cab-member__card {
+    opacity: 1;
+  }
+
+  .cab-member.is-active .cab-member__photo img {
+    filter: grayscale(0) contrast(1);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .cab-member {
+    flex-basis: 40%;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .cab-member__photo {
+    max-height: 40vh;
+  }
+
+  .cab-team__intro {
+    display: none;
+  }
+}
+
+/* --- Le Cabinet : Un projet en tête (≤ 900px) --------------------------------------
+   Libellé des partenaires au-dessus du défilé ; la question et le compteur
+   restent côte à côte, l'invitation sur deux lignes en dessous. */
+@media (max-width: 900px) {
+  .cab-final {
+    padding-block: 6rem var(--sp-7);
+  }
+
+  .cab-final__partners {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  /* Texte au-dessus, bouton rond dessous (comme le footer mobile) */
+  .cab-final__link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-5);
+    font-size: clamp(1.6rem, 0.6rem + 5.6vw, 2.6rem);
+  }
+
+  .cab-final__link .footer__cta-circle {
+    width: 3.5rem;
+  }
+
+  /* Le compteur du footer est épinglé en absolu sur mobile : ici il reste
+     dans sa ligne, à côté de la question */
+  .cab-final__stat {
+    position: static;
   }
 }

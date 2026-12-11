@@ -25,7 +25,13 @@
   --bg-deep: var(--noir-absolu);
   --surface: #232321;
   --text: var(--blanc);
-  --text-muted: var(--gris-medium);
+  /* Textes secondaires : niveaux relevés pour l'accessibilité (WCAG AA ≥ 4,5:1
+     sur --bg, --bg-deep et --surface). --gris-medium reste la couleur
+     officielle du logo ; --blanc-40 est réservé au décor (filets, contours). */
+  --text-muted: #949494;            /* sur-titres, libellés — 5,2 à 6,4:1 */
+  /* Alerte (erreurs de formulaire) : rouge doux, contraste 6,4:1 sur le fond */
+  --error: #ff8a80;
+  --text-subtle: rgba(255, 255, 255, 0.58); /* métadonnées, légendes — 6,2 à 6,8:1 */
   --accent: var(--gris-medium);
   --border: var(--blanc-08);
   --border-light: var(--blanc-14);

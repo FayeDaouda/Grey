@@ -9,24 +9,26 @@ export function initReveal() {
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-  );
+  const onEntries = (entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  };
+  const observer = new IntersectionObserver(onEntries, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  /* Sections plein écran : l'écran entier est la scène (l'entrée y est déjà
+     calée sur .is-current) — sans marge basse, sinon un élément posé tout en
+     bas (bandeau des partenaires sur mobile) n'apparaît jamais */
+  const snapObserver = new IntersectionObserver(onEntries, { threshold: 0.15 });
 
   items.forEach((item, i) => {
     const group = item.closest('[data-reveal-group]');
     if (group) {
       item.style.setProperty('--reveal-index', i % 8);
     }
-    observer.observe(item);
+    (item.closest('[data-snap-section]') ? snapObserver : observer).observe(item);
   });
 }
 
@@ -160,8 +162,21 @@ export function initParallax() {
 
 export function initScrollCue() {
   document.querySelectorAll('[data-scroll-cue]').forEach((cue) => {
+    // Vers le bloc suivant (calé sur son haut), à défaut un écran plus bas
     cue.addEventListener('click', () => {
-      globalThis.scrollBy({ top: globalThis.innerHeight, behavior: 'smooth' });
+      const next = cue.closest('section, header')?.nextElementSibling;
+      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else globalThis.scrollBy({ top: globalThis.innerHeight, behavior: 'smooth' });
+    });
+  });
+
+  // « Haut de page » (pied de page) : remontée douce, puis le clavier
+  // reprend au début du contenu
+  document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const reduce = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      globalThis.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      document.querySelector('main')?.focus({ preventScroll: true });
     });
   });
 }
@@ -175,6 +190,9 @@ export function initSmoothAnchors() {
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Cible focalisable (ex. <main tabindex="-1"> du lien « Aller au
+      // contenu ») : le clavier reprend à partir d'elle
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
     });
   });
 }

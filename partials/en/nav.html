@@ -1,0 +1,52 @@
+<!-- Main navigation, English version — kept in step with partials/nav.html
+     (same structure, same tokens). Copied into every English page by
+     tools/assembler.py: edit here, then run python3 tools/assembler.py. -->
+  <nav class="nav{{sauf:accueil| nav--page}}">
+    <a href="{{A}}index.html" class="nav__logo">
+      <img src="{{R}}assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="{{P}}le-cabinet.html">The firm</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}projets.html">Projects</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}services.html">Services</a>
+      <span class="nav__divider"></span>
+      <a href="{{P}}contact.html">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Our departments</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="{{P}}developpement.html">Development</a></li>
+        <li><a href="{{P}}conception.html">Architecture</a></li>
+        <li><a href="{{P}}amenagements.html">Interiors</a></li>
+        <li><a href="{{P}}methode.html">Our approach</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Call</a>
+        <a href="https://wa.me/221770000000?text=Hello%20Grey%20Concrete%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (new tab)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (new tab)</span></a>
+      </p>
+    </div>
+
+    <!-- Langue : la même page en français / en anglais (jetons {{FR}} {{EN}}) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="{{sauf:en|Langue du site}}{{si:en|Site language}}">
+        <a href="{{FR}}" hreflang="fr" lang="fr" aria-label="Français"{{si:fr| aria-current="true"}}>FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{EN}}" hreflang="en" lang="en" aria-label="English"{{si:en| aria-current="true"}}>EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>

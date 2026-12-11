@@ -20,16 +20,19 @@
 
 html {
   scroll-behavior: smooth;
-  /* Un scroll = une section : le hero et les blocs plein écran s'enchaînent
-     par à-coups plutôt qu'en défilement libre (voir scroll-snap-align sur
-     .hero-arch / .statement dans components.css) */
-  scroll-snap-type: y mandatory;
 }
 
-/* Pages internes (body.page-flow) : contenu long à défilement libre,
-   le snap section-par-section de l'accueil n'a pas de sens ici */
-html:has(body.page-flow) {
-  scroll-snap-type: none;
+/* Un geste = une section. Sur écran tactile, snap CSS natif (accueil ici ;
+   pages internes dans responsive.css). Sur ordinateur, pas de snap CSS : il
+   recalerait chaque pas de la glissade de assets/js/scroll-intelligent.js. */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  html:has(body.page-flow) {
+    scroll-snap-type: none;
+  }
 }
 
 body {
@@ -58,21 +61,20 @@ button, input, textarea, select {
   padding-inline: var(--container-pad);
 }
 
-.section {
-  padding-block: var(--sp-10);
+
+/* Repère de fin de section trop haute (assets/js/scroll-snap.js, initSnapEnds) :
+   point d'arrêt du défilement calé sur le bas de l'écran */
+.snap-relatif {
+  position: relative;
 }
 
-.grid {
-  display: grid;
-  gap: var(--grid-gap);
+.snap-fin {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: end;
+  scroll-snap-stop: always; /* un glissé ample ne doit pas sauter la fin de la section */
+  pointer-events: none;
 }
-
-.grid-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-.flex { display: flex; }
-.flex-center { display: flex; align-items: center; justify-content: center; }
-.flex-between { display: flex; align-items: center; justify-content: space-between; }
-
-.text-center { text-align: center; }

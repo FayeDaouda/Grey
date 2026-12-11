@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- JS disponible : active les animations d'apparition. Filet de sécurité :
+       si les modules ne démarrent pas en 6 s (window.gcPret, posé par main.js),
+       .js est retiré et tout le contenu s'affiche sans animation. -->
+  <script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.gcPret)h.classList.remove('js')},6000)})(document.documentElement)</script>
+
+  <!-- @inclure:tete -->
+  <link rel="preload" href="../../assets/fonts/a-space-demo/A-Space%20Bold%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/a-space-demo/A-Space%20Regular%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/images/identite/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/images/identite/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/images/identite/favicon/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="../../pages/developpement.html">
+  <link rel="alternate" hreflang="en" href="developpement.html">
+  <link rel="alternate" hreflang="x-default" href="../../pages/developpement.html">
+  <!-- @/inclure -->
+
+  <title>Real estate development — Grey Concrete</title>
+  <meta name="description" content="Grey Concrete Department I: land sourcing, feasibility, financial structuring, construction management and sales of property developments in Dakar and on the Petite Côte.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Grey Concrete">
+  <meta property="og:title" content="Real estate development — Grey Concrete">
+  <meta property="og:description" content="Grey Concrete Department I: land sourcing, feasibility, financial structuring, construction management and sales of property developments in Dakar and on the Petite Côte.">
+  <meta property="og:image" content="../../assets/images/projets/tour-corniche-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body class="page-flow" data-nav-section="services.html">
+  <a class="skip-link" href="#contenu">Skip to content</a>
+
+  <!-- @inclure:nav -->
+  <nav class="nav nav--page">
+    <a href="../index.html" class="nav__logo">
+      <img src="../../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="le-cabinet.html">The firm</a>
+      <span class="nav__divider"></span>
+      <a href="projets.html">Projects</a>
+      <span class="nav__divider"></span>
+      <a href="services.html" class="is-active" aria-current="page">Services</a>
+      <span class="nav__divider"></span>
+      <a href="contact.html">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Our departments</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="developpement.html">Development</a></li>
+        <li><a href="conception.html">Architecture</a></li>
+        <li><a href="amenagements.html">Interiors</a></li>
+        <li><a href="methode.html">Our approach</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Call</a>
+        <a href="https://wa.me/221770000000?text=Hello%20Grey%20Concrete%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (new tab)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (new tab)</span></a>
+      </p>
+    </div>
+
+    <!-- Langue : la même page en français / en anglais (jetons ../../pages/developpement.html developpement.html) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="Site language">
+        <a href="../../pages/developpement.html" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="developpement.html" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <!-- @/inclure -->
+
+  <main id="contenu" tabindex="-1">
+
+  <header class="page-hero">
+    <div class="container">
+      <p class="page-hero__eyebrow" data-reveal>Department I — Real estate development</p>
+
+      <h1 class="page-hero__title" data-reveal>
+        <span class="page-hero__outline">Building</span>
+        <span class="page-hero__fill">value<span class="page-hero__dot">.</span></span>
+      </h1>
+
+      <div class="page-hero__row" data-reveal>
+        <p class="page-hero__intro">
+          We source the land, structure the investment and carry every development through to the handover of the keys. A building is first and foremost an asset: profitable on completion, built to last, right for its neighbourhood.
+        </p>
+        <p class="page-hero__stat">
+          <span class="page-hero__stat-number">05</span>
+          <span class="page-hero__stat-label">Services</span>
+        </p>
+      </div>
+
+      <nav class="dswitch" aria-label="Departments" data-reveal>
+        <a href="developpement.html" aria-current="page"><span>01</span>Development</a>
+        <a href="conception.html"><span>02</span>Architecture</a>
+        <a href="amenagements.html"><span>03</span>Interiors</a>
+        <a href="methode.html"><span>—</span>Approach</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Triptyque d'ouverture -->
+  <section class="dcover" aria-label="Department visuals">
+    <div class="container">
+      <div class="dcover__grid" data-reveal-group>
+        <figure class="dcover__fig" data-reveal data-parallax>
+          <img src="../../assets/images/projets/residence-almadies-1.jpg" alt="Résidence Almadies — residential tower with timber balconies" loading="eager">
+          <figcaption class="dcover__cap"><span>Fig. 01</span><span>Résidence Almadies</span></figcaption>
+        </figure>
+        <figure class="dcover__fig" data-reveal data-parallax>
+          <img src="../../assets/images/projets/tour-corniche-3.jpg" alt="Tour Corniche Ouest — white façade facing the Atlantic" loading="lazy">
+          <figcaption class="dcover__cap"><span>Fig. 02</span><span>Tour Corniche Ouest</span></figcaption>
+        </figure>
+        <figure class="dcover__fig" data-reveal data-parallax>
+          <img src="../../assets/images/projets/immeuble-sacre-coeur-2.jpg" alt="Immeuble Sacré-Cœur — faceted façade" loading="lazy">
+          <figcaption class="dcover__cap"><span>Fig. 03</span><span>Immeuble Sacré-Cœur</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approche -->
+  <section class="dintro">
+    <div class="container">
+      <div class="dintro__grid">
+        <div data-reveal>
+          <p class="dhead__eyebrow">Our philosophy</p>
+          <h2 class="dintro__statement">
+            <span class="dintro__fill">Every square metre</span>
+            <span class="dintro__outline">must keep its promise.</span>
+          </h2>
+        </div>
+
+        <div class="dintro__body" data-reveal>
+          <p>
+            A property development is won before the first spade goes into the ground. We start with the numbers and the law: what the land allows, what the market expects, what the development will return. Only once these foundations are in place does architecture take over.
+          </p>
+          <p>
+            Because design and interiors are handled in-house, our financial projections rest on real plans, not ratios. The gap between the budget promised and the budget delivered narrows accordingly.
+          </p>
+
+          <dl class="dintro__facts">
+          <div class="dintro__fact">
+            <dt>Programmes</dt>
+            <dd>Residential, office, mixed-use</dd>
+          </div>
+          <div class="dintro__fact">
+            <dt>Area</dt>
+            <dd>Dakar &amp; Petite Côte</dd>
+          </div>
+          <div class="dintro__fact">
+            <dt>For whom</dt>
+            <dd>Landowners, investors, institutions</dd>
+          </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prestations -->
+  <section class="dservices">
+    <div class="container">
+      <div class="dhead" data-reveal>
+        <div>
+          <p class="dhead__eyebrow">Services</p>
+          <h2 class="dhead__title">From land to keys</h2>
+        </div>
+        <p class="dhead__aside">Five areas of expertise in sequence, one team at the helm. You can entrust us with the entire development or a single stage.</p>
+      </div>
+
+      <!-- TODO : prestations et descriptifs à valider avec le cabinet -->
+      <ol class="dservices__list">
+        <li class="dservices__item" data-reveal>
+          <span class="dservices__num" aria-hidden="true">01</span>
+          <h3 class="dservices__title">Land sourcing &amp; acquisition</h3>
+          <div class="dservices__body">
+            <p>The best project starts with the right plot. We identify opportunities, verify their legal status and secure the acquisition before any commitment.</p>
+            <ul class="dservices__tags" aria-label="In detail"><li>Land search</li><li>Title deed audit</li><li>Due diligence</li></ul>
+          </div>
+        </li>
+        <li class="dservices__item" data-reveal>
+          <span class="dservices__num" aria-hidden="true">02</span>
+          <h3 class="dservices__title">Feasibility studies &amp; programming</h3>
+          <div class="dservices__body">
+            <p>Before the first line, the numbers: buildable capacity, market expectations, sale prices. We settle on the programme that makes the development viable.</p>
+            <ul class="dservices__tags" aria-label="In detail"><li>Market study</li><li>Programming</li><li>Developer's appraisal</li></ul>
+          </div>
+        </li>
+        <li class="dservices__item" data-reveal>
+          <span class="dservices__num" aria-hidden="true">03</span>
+          <h3 class="dservices__title">Legal &amp; financial structuring</h3>
+          <div class="dservices__body">
+            <p>Project company, financing plan, relationships with banks and partners: we build a sound structure that every investor can follow.</p>
+            <ul class="dservices__tags" aria-label="In detail"><li>Structuring</li><li>Financing plan</li><li>Partnerships</li></ul>
+          </div>
+        </li>
+        <li class="dservices__item" data-reveal>
+          <span class="dservices__num" aria-hidden="true">04</span>
+          <h3 class="dservices__title">Construction management</h3>
+          <div class="dservices__body">
+            <p>We represent the client before the contractors and hold firm on the three commitments that matter: cost, time, quality.</p>
+            <ul class="dservices__tags" aria-label="In detail"><li>Development management</li><li>Cost control</li><li>Scheduling</li></ul>
+          </div>
+        </li>
+        <li class="dservices__item" data-reveal>
+          <span class="dservices__num" aria-hidden="true">05</span>
+          <h3 class="dservices__title">Sales &amp; handover</h3>
+          <div class="dservices__body">
+            <p>Positioning, price list, sales materials, buyer support: a development is complete only when every unit has found its owner.</p>
+            <ul class="dservices__tags" aria-label="In detail"><li>Sales strategy</li><li>Off-plan sales</li><li>Key handover</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <section class="why">
+    <div class="container">
+      <h2 class="why__heading" data-reveal>Our commitments</h2>
+
+      <div class="why__grid" data-reveal-group>
+        <div class="why__item" data-reveal>
+          <p class="why__index">01</p>
+          <h3 class="why__title">Measured returns</h3>
+          <p class="why__text">
+            Every development is modelled before it is launched: you know the projected appraisal before committing a single franc.
+          </p>
+        </div>
+        <div class="why__item" data-reveal>
+          <p class="why__index">02</p>
+          <h3 class="why__title">Legal certainty</h3>
+          <p class="why__text">
+            Titles, permits, contracts: every step is checked by our advisers before signature. No grey areas.
+          </p>
+        </div>
+        <div class="why__item" data-reveal>
+          <p class="why__index">03</p>
+          <h3 class="why__title">Full transparency</h3>
+          <p class="why__text">
+            Regular financial reporting, open development accounts, documented decisions. You stay in control.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets du département : cartes générées depuis donnees/projets.json (tools/assembler.py) -->
+  <section class="dprojects">
+    <div class="container">
+      <div class="dhead" data-reveal>
+        <div>
+          <p class="dhead__eyebrow">Selected work</p>
+          <h2 class="dhead__title">The department's developments</h2>
+        </div>
+        <p class="dhead__aside">Hover over a project to reveal its line drawing; click to explore it.</p>
+      </div>
+
+      <div class="projects__grid">
+        <!-- @projets:departement developpement -->
+        <a href="projets/residence-almadies.html" class="project-card project-card--wide" data-reveal>
+          <figure class="project-card__media">
+            <img src="../../assets/images/projets/residence-almadies-1.jpg" alt="Résidence Almadies — residential tower with timber balconies" loading="lazy">
+            <img class="project-card__wireframe" src="../../assets/images/projets/residence-almadies/filaire.jpg" alt="" aria-hidden="true" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>01</span> Real estate development</p>
+            <h3 class="project-card__title">Résidence Almadies</h3>
+            <p class="project-card__place">Almadies, Dakar — 2026</p>
+          </div>
+        </a>
+        <a href="projets/tour-corniche.html" class="project-card project-card--ample" data-reveal>
+          <figure class="project-card__media">
+            <img src="../../assets/images/projets/tour-corniche-1.jpg" alt="Tour Corniche Ouest — sculpted balconies facing the Atlantic" loading="lazy">
+            <img class="project-card__wireframe" src="../../assets/images/projets/tour-corniche/filaire.jpg" alt="" aria-hidden="true" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>02</span> Real estate development</p>
+            <h3 class="project-card__title">Tour Corniche Ouest</h3>
+            <p class="project-card__place">Corniche Ouest, Dakar — 2026</p>
+          </div>
+        </a>
+        <a href="projets/immeuble-sacre-coeur.html" class="project-card" data-reveal>
+          <figure class="project-card__media">
+            <img src="../../assets/images/projets/immeuble-sacre-coeur-1.jpg" alt="Immeuble Sacré-Cœur — faceted façade with zigzag balconies" loading="lazy">
+            <img class="project-card__wireframe" src="../../assets/images/projets/immeuble-sacre-coeur/filaire.jpg" alt="" aria-hidden="true" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>03</span> Real estate development</p>
+            <h3 class="project-card__title">Immeuble Sacré-Cœur</h3>
+            <p class="project-card__place">Sacré-Cœur 3, Dakar — 2025</p>
+          </div>
+        </a>
+        <a href="projets/immeuble-point-e.html" class="project-card project-card--wide" data-reveal>
+          <figure class="project-card__media">
+            <img src="../../assets/images/projets/immeuble-point-e-1.jpg" alt="Immeuble Point E — corner building with timber loggias" loading="lazy">
+            <img class="project-card__wireframe" src="../../assets/images/projets/immeuble-point-e/filaire.jpg" alt="" aria-hidden="true" loading="lazy">
+          </figure>
+          <div class="project-card__caption">
+            <p class="project-card__meta"><span>04</span> Real estate development</p>
+            <h3 class="project-card__title">Immeuble Point E</h3>
+            <p class="project-card__place">Point E, Dakar — 2024</p>
+          </div>
+        </a>
+        <!-- @/projets -->
+      </div>
+
+      <div class="dprojects__more" data-reveal>
+        <a href="projets.html" class="dept__link">View all projects <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Suite du parcours -->
+  <section class="dnext">
+    <div class="container">
+      <a href="conception.html" class="dnext__link" data-reveal>
+        <span>
+          <span class="dnext__label">Next department — II</span>
+          <span class="dnext__title">
+            <span class="dnext__outline">Architectural</span>
+            <span>design</span>
+          </span>
+        </span>
+        <span class="dnext__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- @inclure:footer -->
+  <footer class="footer">
+    <div class="footer__inner container">
+
+      <!-- Invitation : le footer est la dernière chance de convertir la visite en conversation -->
+      <div class="footer__cta">
+        <p class="statement__eyebrow statement__eyebrow--gauche footer__eyebrow" data-reveal><span>Have a project in mind?</span></p>
+        <div class="footer__cta-row">
+          <a href="contact.html" class="footer__cta-link" data-reveal="fade">
+            <span class="footer__cta-text">
+              <span class="statement__ligne"><span class="footer__cta-outline">Together</span></span>
+              <span class="statement__ligne"><span class="footer__cta-fill">Let's design your project<span class="footer__cta-dot">.</span></span></span>
+            </span>
+            <span class="footer__cta-circle" aria-hidden="true"><span>→</span></span>
+          </a>
+          <div class="footer__stat" data-reveal>
+            <p class="footer__stat-number" data-count-to="60">0</p>
+            <p class="footer__stat-label">Projects</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__grid" data-reveal>
+        <div class="footer__col footer__col--brand">
+          <img src="../../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
+          <p class="footer__tagline">Real estate development, architecture and interior design in Dakar — from the first sketch to the handover of the keys.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Site map">
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="le-cabinet.html">The firm</a></li>
+            <li><a href="projets.html">Projects</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="methode.html">Our approach</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Our departments">
+          <p class="footer__col-title">Departments</p>
+          <ul class="footer__list">
+            <li><a href="developpement.html">Development</a></li>
+            <li><a href="conception.html">Architecture</a></li>
+            <li><a href="amenagements.html">Interiors</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Contact</p>
+          <!-- TODO : email et téléphone à confirmer avec le cabinet -->
+          <address class="footer__address">
+            <p>Dakar, Senegal</p>
+            <p><a href="mailto:contact@greyconcrete.group">contact@greyconcrete.group</a></p>
+            <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </address>
+          <div class="footer__socials">
+            <!-- TODO : URL de la page LinkedIn à renseigner (lien masqué ci-dessous) -->
+            <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer" aria-label="Grey Concrete on Instagram (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <!-- LinkedIn masqué tant que l'URL de la page n'est pas connue :
+            <a href="URL_LINKEDIN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="7.6" y1="10.2" x2="7.6" y2="17"/><circle cx="7.6" cy="6.8" r="1" fill="currentColor" stroke="none"/><path d="M11.4 17v-4.3c0-1.6 1.2-2.6 2.6-2.6s2.4 1 2.4 2.6V17"/><line x1="11.4" y1="10.2" x2="11.4" y2="17"/></svg>LinkedIn</a> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature : le wordmark géant en contour, qui se fond vers le bas ;
+           un reflet de lumière le traverse de temps en temps -->
+      <div class="footer__wordmark" aria-hidden="true" data-reveal="fade">
+        <span>Greyconcrete</span>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Grey Concrete — All rights reserved</p>
+        <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Senegal</p>
+        <nav class="footer__legal-links" aria-label="Legal information">
+          <a href="mentions-legales.html" class="footer__legal">Legal notice</a>
+          <a href="confidentialite.html" class="footer__legal">Privacy</a>
+          <button type="button" class="footer__legal footer__top" data-scroll-top>Back to top <span aria-hidden="true">↑</span></button>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant (assets/js/whatsapp.js) : apparaît après le
+       premier écran, s'efface au bas du pied de page.
+       TODO : remplacer 221770000000 par le vrai numéro WhatsApp du cabinet
+       (indicatif + numéro, sans « + » ni espaces) — ici et sur contact.html. -->
+  <a class="wa" href="https://wa.me/221770000000?text=Hello%20Grey%20Concrete%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Message Grey Concrete on WhatsApp (new tab)">
+    <span class="wa__label" aria-hidden="true">Message us on WhatsApp</span>
+    <span class="wa__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+  </a>
+  <!-- @/inclure -->
+
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

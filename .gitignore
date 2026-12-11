@@ -3,3 +3,23 @@
 
 # Fichiers bruts lourds (originaux des rendus, assets écartés) — hors du site
 sources/
+
+# Environnement Python des outils (tools/)
+.venv-outils/
+tuiles-osm/
+
+# Version publiée, générée par tools/construire.py
+dist/
+
+# Documents internes du cabinet : ne jamais publier (dépôt public)
+BESOIN DU SITE GREY/
+GREY CONCRETE LOGO.pdf
+*.xlsx
+*.docx
+icones site grey/
+
+# Cache Python des outils
+__pycache__/
+
+# Images d'inspiration téléchargées (hors site, droits de tiers)
+Architectural Models_*.jpeg

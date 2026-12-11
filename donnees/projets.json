@@ -1,0 +1,657 @@
+{
+  "_lisez-moi": [
+    "Source unique des projets : pages projet (pages/projets/<slug>.html), cartes de la page Projets, des pages département et de l'accueil.",
+    "Après modification : python3 tools/assembler.py (régénère tout).",
+    "Ordre du tableau = ordre d'affichage. Images : chemins depuis assets/images/ ; la première sert de vignette et d'aperçu de partage.",
+    "departement : developpement | conception | amenagements.",
+    "statut : livre | chantier | etude | commercialisation, ou null tant qu'il n'est pas connu (aucune étiquette ; le build le signale).",
+    "annee : année de livraison (livré) ou de livraison prévue (chantier, commercialisation).",
+    "alt : description de la première image pour les lecteurs d'écran. filaire : tracé révélé au survol des cartes (facultatif).",
+    "visuels_a_venir : true = les images sont des visuels d'ambiance en attendant les photos du projet (étiquette « Visuels à venir » sur la carte et la galerie). Retirer la ligne quand les vraies photos sont en place.",
+    "accueil : présent = le projet figure dans « Nos derniers projets » (image et filaire propres à l'accueil).",
+    "commodites : [icône, libellé] ; icônes disponibles dans tools/projets.py (ICONES).",
+    "en : textes anglais (lieu, alt, description, commodites = libellés seuls, dans le même ordre ; titre seulement s'il contient un nom commun à traduire).",
+    "TODO : textes, photos et commodités placeholder — à valider avec le cabinet."
+  ],
+  "projets": [
+    {
+      "slug": "residence-almadies",
+      "titre": "Résidence Almadies",
+      "departement": "developpement",
+      "lieu": "Almadies, Dakar",
+      "annee": "2026",
+      "statut": null,
+      "alt": "Résidence Almadies — tour résidentielle aux balcons de bois",
+      "description": [
+        "Une tour résidentielle de huit niveaux où les balcons filants alternent béton clair et sous-faces de bois, dessinant une façade en strates qui protège du soleil autant qu'elle signe le bâtiment dans le ciel des Almadies.",
+        "Le rez-de-chaussée s'efface derrière un socle planté qui isole les résidents de la rue sans les couper du quartier."
+      ],
+      "en": {
+        "lieu": "Almadies, Dakar",
+        "alt": "Résidence Almadies — residential tower with timber balconies",
+        "description": [
+          "An eight-storey residential tower where continuous balconies alternate pale concrete with timber soffits, creating a layered façade that shades the interiors as much as it marks the building on the Almadies skyline.",
+          "The ground floor recedes behind a planted plinth that shields residents from the street without cutting them off from the neighbourhood."
+        ],
+        "commodites": [
+          "Underground parking",
+          "24/7 security",
+          "Lifts",
+          "Gym",
+          "Private borehole",
+          "Backup generator"
+        ]
+      },
+      "images": [
+        "projets/residence-almadies-1.jpg",
+        "projets/residence-almadies-2.jpg",
+        "projets/residence-almadies-3.jpg"
+      ],
+      "filaire": "projets/residence-almadies/filaire.jpg",
+      "commodites": [
+        [
+          "parking",
+          "Parking sous-sol"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "ascenseur",
+          "Ascenseurs"
+        ],
+        [
+          "sport",
+          "Salle de sport"
+        ],
+        [
+          "eau",
+          "Forage autonome"
+        ],
+        [
+          "energie",
+          "Groupe électrogène"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/residence-almadies-3.jpg",
+        "filaire": "projets/residence-almadies/filaire-accueil.jpg"
+      }
+    },
+    {
+      "slug": "tour-corniche",
+      "titre": "Tour Corniche Ouest",
+      "departement": "developpement",
+      "lieu": "Corniche Ouest, Dakar",
+      "annee": "2026",
+      "statut": null,
+      "alt": "Tour Corniche Ouest — balcons sculptés face à l'Atlantique",
+      "description": [
+        "Face à l'Atlantique, la tour empile des plateaux dont les balcons sculptés se décalent d'un niveau à l'autre, brisant la répétition de la façade et offrant à chaque appartement une orientation propre.",
+        "Le blanc de l'enveloppe capte la lumière changeante de la corniche du matin au crépuscule ; les retraits creusés abritent les terrasses du vent dominant."
+      ],
+      "en": {
+        "lieu": "Corniche Ouest, Dakar",
+        "alt": "Tour Corniche Ouest — sculpted balconies facing the Atlantic",
+        "description": [
+          "Facing the Atlantic, the tower stacks floor plates whose sculpted balconies shift from one level to the next, breaking the repetition of the façade and giving each apartment its own orientation.",
+          "The white envelope catches the changing light of the corniche from morning to dusk; deep recesses shelter the terraces from the prevailing wind."
+        ],
+        "commodites": [
+          "Underground parking",
+          "24/7 security",
+          "Lifts",
+          "Shared swimming pool",
+          "Private borehole",
+          "Backup generator"
+        ]
+      },
+      "images": [
+        "projets/tour-corniche-1.jpg",
+        "projets/tour-corniche-2.jpg",
+        "projets/tour-corniche-3.jpg",
+        "projets/tour-corniche-4.jpg",
+        "projets/tour-corniche-5.jpg"
+      ],
+      "filaire": "projets/tour-corniche/filaire.jpg",
+      "commodites": [
+        [
+          "parking",
+          "Parking sous-sol"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "ascenseur",
+          "Ascenseurs"
+        ],
+        [
+          "piscine",
+          "Piscine commune"
+        ],
+        [
+          "eau",
+          "Forage autonome"
+        ],
+        [
+          "energie",
+          "Groupe électrogène"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/tour-corniche-1.jpg",
+        "filaire": "projets/tour-corniche/filaire.jpg"
+      }
+    },
+    {
+      "slug": "villa-ngor",
+      "titre": "Villa Ngor",
+      "departement": "conception",
+      "lieu": "Ngor, Dakar",
+      "annee": "2025",
+      "statut": null,
+      "alt": "Villa Ngor — villa en falaise avec piscine à débordement",
+      "description": [
+        "Posée sur la falaise, la villa s'étire en terrasses successives jusqu'à la piscine à débordement qui prolonge l'horizon. Les volumes en pierre et enduit clair cadrent l'océan depuis chaque pièce de vie.",
+        "Les débords de toiture et les retraits creusés dans la masse ménagent des ombres profondes, refuges naturels contre la lumière dure de la presqu'île."
+      ],
+      "en": {
+        "lieu": "Ngor, Dakar",
+        "alt": "Villa Ngor — clifftop villa with infinity pool",
+        "description": [
+          "Set on the cliff, the villa unfolds in a series of terraces down to the infinity pool that extends the horizon. Volumes in stone and pale render frame the ocean from every living space.",
+          "Roof overhangs and recesses carved into the mass create deep shade, natural refuges from the harsh light of the peninsula."
+        ],
+        "commodites": [
+          "Infinity pool",
+          "Landscaped garden",
+          "Double garage",
+          "24/7 security",
+          "Private borehole",
+          "Home automation"
+        ]
+      },
+      "images": [
+        "projets/villa-ngor-1.jpg",
+        "projets/villa-ngor-2.jpg"
+      ],
+      "filaire": "projets/villa-ngor/filaire.jpg",
+      "commodites": [
+        [
+          "piscine",
+          "Piscine à débordement"
+        ],
+        [
+          "jardin",
+          "Jardin paysager"
+        ],
+        [
+          "parking",
+          "Garage double"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "eau",
+          "Forage autonome"
+        ],
+        [
+          "connect",
+          "Domotique"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/villa-ngor-1.jpg",
+        "filaire": "projets/villa-ngor/filaire.jpg"
+      }
+    },
+    {
+      "slug": "immeuble-sacre-coeur",
+      "titre": "Immeuble Sacré-Cœur",
+      "departement": "developpement",
+      "lieu": "Sacré-Cœur 3, Dakar",
+      "annee": "2025",
+      "statut": null,
+      "alt": "Immeuble Sacré-Cœur — façade facettée aux balcons en zigzag",
+      "description": [
+        "Une résidence de dix niveaux dont les balcons en zigzag facettent la façade comme un origami de béton blanc : chaque pli oriente les vues et protège l'intimité des logements voisins.",
+        "La trame se resserre vers le couronnement pour affiner la silhouette ; en pied d'immeuble, un jardin filtrant tient la rue à distance."
+      ],
+      "en": {
+        "lieu": "Sacré-Cœur 3, Dakar",
+        "alt": "Immeuble Sacré-Cœur — faceted façade with zigzag balconies",
+        "description": [
+          "A ten-storey residence whose zigzag balconies facet the façade like white-concrete origami: each fold directs the views and protects the privacy of neighbouring homes.",
+          "The grid tightens towards the top to refine the silhouette; at the foot of the building, a screening garden keeps the street at a distance."
+        ],
+        "commodites": [
+          "Underground parking",
+          "Lifts",
+          "24/7 security",
+          "Gym",
+          "Fibre broadband",
+          "Backup generator"
+        ]
+      },
+      "images": [
+        "projets/immeuble-sacre-coeur-1.jpg",
+        "projets/immeuble-sacre-coeur-2.jpg"
+      ],
+      "filaire": "projets/immeuble-sacre-coeur/filaire.jpg",
+      "commodites": [
+        [
+          "parking",
+          "Parking sous-sol"
+        ],
+        [
+          "ascenseur",
+          "Ascenseurs"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "sport",
+          "Salle de sport"
+        ],
+        [
+          "connect",
+          "Fibre optique"
+        ],
+        [
+          "energie",
+          "Groupe électrogène"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/immeuble-sacre-coeur-1.jpg",
+        "filaire": "projets/immeuble-sacre-coeur/filaire.jpg"
+      }
+    },
+    {
+      "slug": "villa-saly",
+      "titre": "Villa Saly",
+      "departement": "conception",
+      "lieu": "Saly, Petite Côte",
+      "annee": "2025",
+      "statut": null,
+      "alt": "Villa Saly — villa de vacances entre murs enduits et boiseries",
+      "description": [
+        "Une villa de vacances composée comme une succession de cadres : murs enduits, boiseries chaudes et pierre naturelle se relaient pour guider le regard du portail jusqu'au jardin.",
+        "Les pièces de vie s'ouvrent en angle sur la terrasse et le bassin, effaçant la limite entre dedans et dehors aux heures douces de la journée."
+      ],
+      "en": {
+        "lieu": "Saly, Petite Côte",
+        "alt": "Villa Saly — holiday villa of rendered walls and timberwork",
+        "description": [
+          "A holiday villa composed as a sequence of frames: rendered walls, warm timberwork and natural stone take turns to lead the eye from the gate to the garden.",
+          "The living spaces open at the corner onto the terrace and pool, blurring the line between inside and out in the gentler hours of the day."
+        ],
+        "commodites": [
+          "Private pool",
+          "Landscaped garden",
+          "Double garage",
+          "24/7 security",
+          "Air conditioning",
+          "Home automation"
+        ]
+      },
+      "images": [
+        "projets/villa-saly-1.jpg",
+        "projets/villa-saly-2.jpg",
+        "projets/villa-saly-3.jpg",
+        "projets/villa-saly-4.jpg"
+      ],
+      "filaire": "projets/villa-saly/filaire.jpg",
+      "commodites": [
+        [
+          "piscine",
+          "Piscine privée"
+        ],
+        [
+          "jardin",
+          "Jardin paysager"
+        ],
+        [
+          "parking",
+          "Garage double"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "clim",
+          "Climatisation"
+        ],
+        [
+          "connect",
+          "Domotique"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/villa-saly-1.jpg",
+        "filaire": "projets/villa-saly/filaire.jpg"
+      }
+    },
+    {
+      "slug": "villas-ngaparou",
+      "titre": "Villas jumelées Ngaparou",
+      "departement": "conception",
+      "lieu": "Ngaparou, Petite Côte",
+      "annee": "2024",
+      "statut": null,
+      "alt": "Villas jumelées Ngaparou — deux villas sœurs au jardin privatif",
+      "description": [
+        "Deux villas sœurs partagent une même écriture — socle blanc, attique en bois sombre, garages creusés dans la masse — tout en préservant l'intimité de chacune par un jeu de murs pleins décalés.",
+        "Le plan en peigne dégage pour chaque maison un jardin propre, planté d'essences locales à faible arrosage."
+      ],
+      "en": {
+        "titre": "Ngaparou Twin Villas",
+        "lieu": "Ngaparou, Petite Côte",
+        "alt": "Ngaparou Twin Villas — two sister villas, each with a private garden",
+        "description": [
+          "Two sister villas share the same architectural language — white base, dark-timber attic storey, garages carved into the mass — while offset solid walls preserve the privacy of each.",
+          "The comb-shaped plan gives each house its own garden, planted with low-water local species."
+        ],
+        "commodites": [
+          "Private garden",
+          "Attached garage",
+          "Gated residence",
+          "Private borehole",
+          "Solar panels",
+          "Air conditioning"
+        ]
+      },
+      "images": [
+        "projets/villas-ngaparou-1.jpg",
+        "projets/villas-ngaparou-2.jpg",
+        "projets/villas-ngaparou-3.jpg",
+        "projets/villas-ngaparou-4.jpg"
+      ],
+      "filaire": "projets/villas-ngaparou/filaire.jpg",
+      "commodites": [
+        [
+          "jardin",
+          "Jardin privatif"
+        ],
+        [
+          "parking",
+          "Garage attenant"
+        ],
+        [
+          "securite",
+          "Résidence gardée"
+        ],
+        [
+          "eau",
+          "Forage autonome"
+        ],
+        [
+          "energie",
+          "Panneaux solaires"
+        ],
+        [
+          "clim",
+          "Climatisation"
+        ]
+      ]
+    },
+    {
+      "slug": "immeuble-point-e",
+      "titre": "Immeuble Point E",
+      "departement": "developpement",
+      "lieu": "Point E, Dakar",
+      "annee": "2024",
+      "statut": null,
+      "alt": "Immeuble Point E — immeuble d'angle aux loggias de bois",
+      "description": [
+        "Un immeuble résidentiel de six niveaux qui recompose l'angle de rue : les loggias en bois s'encastrent dans une enveloppe blanche épurée et s'ouvrent sur les deux façades à la fois.",
+        "Le dernier niveau se retire pour offrir une terrasse commune plantée, tandis que le rez-de-chaussée accueille commerces et hall traversant."
+      ],
+      "en": {
+        "lieu": "Point E, Dakar",
+        "alt": "Immeuble Point E — corner building with timber loggias",
+        "description": [
+          "A six-storey residential building that reshapes the street corner: timber loggias are set into a clean white envelope and open onto both façades at once.",
+          "The top floor steps back to make room for a planted shared terrace, while the ground floor houses shops and a through lobby."
+        ],
+        "commodites": [
+          "Underground parking",
+          "Lifts",
+          "Backup generator",
+          "24/7 security",
+          "Fibre broadband",
+          "Concierge service"
+        ]
+      },
+      "images": [
+        "projets/immeuble-point-e-1.jpg",
+        "projets/immeuble-point-e-2.jpg",
+        "projets/immeuble-point-e-3.jpg",
+        "projets/immeuble-point-e-4.jpg"
+      ],
+      "filaire": "projets/immeuble-point-e/filaire.jpg",
+      "commodites": [
+        [
+          "parking",
+          "Parking sous-sol"
+        ],
+        [
+          "ascenseur",
+          "Ascenseurs"
+        ],
+        [
+          "energie",
+          "Groupe électrogène"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "connect",
+          "Fibre optique"
+        ],
+        [
+          "accueil",
+          "Conciergerie"
+        ]
+      ],
+      "accueil": {
+        "image": "projets/immeuble-point-e-1.jpg",
+        "filaire": "projets/immeuble-point-e/filaire.jpg"
+      }
+    },
+    {
+      "slug": "villa-fann-hock",
+      "titre": "Villa Fann Hock",
+      "departement": "conception",
+      "lieu": "Fann Hock, Dakar",
+      "annee": "2024",
+      "statut": null,
+      "alt": "Villa Fann Hock — étage en porte-à-faux habillé de bois",
+      "description": [
+        "Deux volumes horizontaux glissés l'un sur l'autre : un socle minéral fermé sur la rue, un étage en porte-à-faux habillé de bois qui s'ouvre sur le jardin. La nuit, les sous-faces rétroéclairées font flotter la villa au-dessus de son patio.",
+        "Les circulations traversantes captent la brise et distribuent des pièces toutes prolongées d'une terrasse ombragée."
+      ],
+      "en": {
+        "lieu": "Fann Hock, Dakar",
+        "alt": "Villa Fann Hock — timber-clad cantilevered upper floor",
+        "description": [
+          "Two horizontal volumes slid one over the other: a mineral base closed to the street, and a timber-clad cantilevered upper floor opening onto the garden. At night, backlit soffits make the villa seem to float above its patio.",
+          "Through-circulation catches the breeze and serves rooms that each extend onto a shaded terrace."
+        ],
+        "commodites": [
+          "Outdoor pool",
+          "Landscaped garden",
+          "Double garage",
+          "24/7 security",
+          "Private borehole",
+          "Air conditioning"
+        ]
+      },
+      "images": [
+        "projets/villa-fann-hock-1.jpg",
+        "projets/villa-fann-hock-2.jpg",
+        "projets/villa-fann-hock-3.jpg"
+      ],
+      "filaire": "projets/villa-fann-hock/filaire.jpg",
+      "commodites": [
+        [
+          "piscine",
+          "Bassin extérieur"
+        ],
+        [
+          "jardin",
+          "Jardin paysager"
+        ],
+        [
+          "parking",
+          "Garage double"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "eau",
+          "Forage autonome"
+        ],
+        [
+          "clim",
+          "Climatisation"
+        ]
+      ]
+    },
+    {
+      "slug": "penthouse-mermoz",
+      "titre": "Penthouse Mermoz",
+      "departement": "amenagements",
+      "lieu": "Mermoz, Dakar",
+      "annee": "2024",
+      "statut": null,
+      "visuels_a_venir": true,
+      "alt": "Penthouse Mermoz — aménagement intérieur",
+      "description": [
+        "Au dernier étage d'un immeuble des années 70, un plateau de 280 m² entièrement redessiné : enfilade de volumes libres, matériaux bruts adoucis par le chêne clair et la pierre de Rufisque.",
+        "Le mobilier, dessiné sur mesure par le studio, prolonge l'architecture jusque dans le détail des poignées."
+      ],
+      "en": {
+        "lieu": "Mermoz, Dakar",
+        "alt": "Penthouse Mermoz — interior design",
+        "description": [
+          "On the top floor of a 1970s building, a 280 m² floor plate entirely redesigned: a sequence of open volumes, with raw materials softened by light oak and Rufisque stone.",
+          "The furniture, custom-designed by the studio, carries the architecture right down to the door handles."
+        ],
+        "commodites": [
+          "Private lift",
+          "Central air conditioning",
+          "Home automation",
+          "Gym",
+          "24/7 security",
+          "Private parking"
+        ]
+      },
+      "images": [
+        "hero/hero-droite.jpg",
+        "hero/hero-centre.jpg"
+      ],
+      "filaire": null,
+      "commodites": [
+        [
+          "ascenseur",
+          "Ascenseur privatif"
+        ],
+        [
+          "clim",
+          "Climatisation centralisée"
+        ],
+        [
+          "connect",
+          "Domotique"
+        ],
+        [
+          "sport",
+          "Salle de sport"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "parking",
+          "Parking privé"
+        ]
+      ]
+    },
+    {
+      "slug": "siege-plateau",
+      "titre": "Siège social Plateau",
+      "departement": "amenagements",
+      "lieu": "Plateau, Dakar",
+      "annee": "2022",
+      "statut": null,
+      "visuels_a_venir": true,
+      "alt": "Siège social Plateau — aménagement intérieur",
+      "description": [
+        "1 200 m² de bureaux pour un groupe panafricain : un paysage de travail ouvert, ponctué de volumes acoustiques en textile et de salles de réunion vitrées.",
+        "La matérialité — béton poli, métal thermolaqué, essences locales — affirme une identité sobre et durable."
+      ],
+      "en": {
+        "titre": "Plateau Headquarters",
+        "lieu": "Plateau, Dakar",
+        "alt": "Plateau Headquarters — interior design",
+        "description": [
+          "1,200 m² of offices for a pan-African group: an open workscape punctuated by textile acoustic volumes and glazed meeting rooms.",
+          "The materials — polished concrete, powder-coated metal, local timbers — express a restrained, enduring identity."
+        ],
+        "commodites": [
+          "Reception & concierge",
+          "Fibre broadband",
+          "Central air conditioning",
+          "24/7 security",
+          "Underground parking",
+          "Backup generator"
+        ]
+      },
+      "images": [
+        "hero/hero-gauche.jpg",
+        "hero/hero-fond.jpg"
+      ],
+      "filaire": null,
+      "commodites": [
+        [
+          "accueil",
+          "Accueil & conciergerie"
+        ],
+        [
+          "connect",
+          "Fibre optique"
+        ],
+        [
+          "clim",
+          "Climatisation centralisée"
+        ],
+        [
+          "securite",
+          "Sécurité 24/7"
+        ],
+        [
+          "parking",
+          "Parking sous-sol"
+        ],
+        [
+          "energie",
+          "Groupe électrogène"
+        ]
+      ]
+    }
+  ]
+}

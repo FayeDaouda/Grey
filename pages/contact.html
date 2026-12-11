@@ -2,197 +2,316 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- JS disponible : active les animations d'apparition. Filet de sécurité :
+       si les modules ne démarrent pas en 6 s (window.gcPret, posé par main.js),
+       .js est retiré et tout le contenu s'affiche sans animation. -->
+  <script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.gcPret)h.classList.remove('js')},6000)})(document.documentElement)</script>
+
+  <!-- @inclure:tete -->
+  <link rel="preload" href="../assets/fonts/a-space-demo/A-Space%20Bold%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/a-space-demo/A-Space%20Regular%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/roboto/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../assets/images/identite/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../assets/images/identite/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/images/identite/favicon/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="contact.html">
+  <link rel="alternate" hreflang="en" href="../en/pages/contact.html">
+  <link rel="alternate" hreflang="x-default" href="contact.html">
+  <!-- @/inclure -->
+
   <title>Contact — Grey Concrete</title>
   <meta name="description" content="Contactez Grey Concrete à Dakar — un terrain, un programme, une idée : formulaire de cadrage, téléphone, email.">
 
-  <!-- Google Fonts : Space Grotesk (titres) · Poppins (sous-titres) · Roboto (corps de texte) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Grey Concrete">
+  <meta property="og:title" content="Contact — Grey Concrete">
+  <meta property="og:description" content="Contactez Grey Concrete à Dakar — un terrain, un programme, une idée : formulaire de cadrage, téléphone, email.">
+  <meta property="og:image" content="../assets/images/partage/contact.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
 
   <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="page-flow">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
+  <!-- @inclure:nav -->
   <nav class="nav nav--page">
     <a href="../index.html" class="nav__logo">
       <img src="../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
     </a>
 
     <div class="nav__links">
-      <a href="../index.html">Accueil</a>
-      <span class="nav__divider"></span>
-      <a href="le-cabinet.html">À propos</a>
+      <a href="le-cabinet.html">Le cabinet</a>
       <span class="nav__divider"></span>
       <a href="projets.html">Nos projets</a>
       <span class="nav__divider"></span>
       <a href="services.html">Nos services</a>
       <span class="nav__divider"></span>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="is-active" aria-current="page">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Nos départements</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="developpement.html">Développement</a></li>
+        <li><a href="conception.html">Conception</a></li>
+        <li><a href="amenagements.html">Aménagements</a></li>
+        <li><a href="methode.html">Notre méthode</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Appeler</a>
+        <a href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (nouvel onglet)</span></a>
+      </p>
     </div>
 
-    <span class="nav__bars" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </span>
+    <!-- Langue : la même page en français / en anglais (jetons contact.html ../en/pages/contact.html) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="Langue du site">
+        <a href="contact.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="../en/pages/contact.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
 
     <button class="nav__toggle" aria-label="Ouvrir le menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
+  <!-- @/inclure -->
 
-  <header class="page-hero">
-    <div class="container">
-      <p class="page-hero__eyebrow" data-reveal>Contact — Dakar, Sénégal</p>
+  <!-- Ouverture : même grammaire que les autres pages (titre masqué, filet,
+       intro). Deux accès directs sous l'intro ; à droite, une réalisation
+       au crépuscule et l'heure de Dakar en direct, avec l'état du cabinet
+       (assets/js/contact-hero.js). Sans JS, la carte affiche les horaires. -->
+  <header class="page-hero ct-hero">
+    <div class="container ct-hero__inner">
+      <div class="ct-hero__body">
+        <p class="statement__eyebrow statement__eyebrow--gauche ct-hero__eyebrow"><span>Contact — Dakar, Sénégal</span></p>
 
-      <h1 class="page-hero__title" data-reveal>
-        <span class="page-hero__outline">Parlons</span>
-        <span class="page-hero__fill">en<span class="page-hero__dot">.</span></span>
-      </h1>
+        <h1 class="ct-hero__title">
+          <span class="statement__ligne"><span class="page-hero__outline">Parlons</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">ensemble<span class="page-hero__dot">.</span></span></span>
+        </h1>
 
-      <div class="page-hero__row" data-reveal>
-        <p class="page-hero__intro">
-          Un terrain, un programme, une idée encore floue — dites-nous où
+        <span class="ct-hero__filet" aria-hidden="true"></span>
+
+        <p class="ct-hero__intro">
+          Un terrain, un programme, une idée encore floue : dites-nous où
           vous en êtes, nous prenons le relais. Réponse sous 48 h ouvrées.
         </p>
-      </div>
-    </div>
-  </header>
 
-  <main class="contact">
-    <div class="container">
-      <div class="contact__grid">
-
-        <!-- Accès directs -->
-        <aside class="cinfo" data-reveal>
-          <!-- TODO : coordonnées à confirmer avec le cabinet -->
-          <div class="cinfo__item">
-            <p class="cinfo__label">Cabinet</p>
-            <p class="cinfo__value">Dakar, Sénégal</p>
-            <p class="cinfo__note">14.6928° N — 17.4467° W</p>
-          </div>
-
-          <div class="cinfo__item">
-            <p class="cinfo__label">Téléphone</p>
-            <p class="cinfo__value"><a href="tel:+221770000000">+221 77 000 00 00</a></p>
-          </div>
-
-          <div class="cinfo__item">
-            <p class="cinfo__label">Email</p>
-            <p class="cinfo__value"><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
-          </div>
-
-          <div class="cinfo__item">
-            <p class="cinfo__label">Horaires</p>
-            <p class="cinfo__value">Lundi — Vendredi · 9h — 18h</p>
-            <p class="cinfo__note">Samedi sur rendez-vous</p>
-          </div>
-
-          <div class="cinfo__item">
-            <p class="cinfo__label">Réseaux</p>
-            <!-- TODO : URLs des réseaux à renseigner -->
-            <div class="cinfo__socials">
-              <a href="#" rel="noopener">Instagram</a>
-              <a href="#" rel="noopener">LinkedIn</a>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Formulaire de cadrage -->
-        <form class="cform" data-contact-form novalidate data-reveal>
-          <div class="cform__row cform__row--2">
-            <div class="cform__field">
-              <label for="cf-nom">Nom complet *</label>
-              <input type="text" id="cf-nom" name="nom" autocomplete="name" required>
-            </div>
-            <div class="cform__field">
-              <label for="cf-email">Email *</label>
-              <input type="email" id="cf-email" name="email" autocomplete="email" required>
-            </div>
-          </div>
-
-          <div class="cform__row cform__row--2">
-            <div class="cform__field">
-              <label for="cf-tel">Téléphone</label>
-              <input type="tel" id="cf-tel" name="telephone" autocomplete="tel">
-            </div>
-            <div class="cform__field">
-              <label for="cf-lieu">Localisation du projet</label>
-              <input type="text" id="cf-lieu" name="localisation" placeholder="Quartier, ville…">
-            </div>
-          </div>
-
-          <fieldset class="cform__chips">
-            <legend>Type de projet</legend>
-            <label><input type="radio" name="type" value="Développement immobilier"><span>Développement</span></label>
-            <label><input type="radio" name="type" value="Conception architecturale"><span>Conception</span></label>
-            <label><input type="radio" name="type" value="Aménagements intérieurs"><span>Aménagements</span></label>
-            <label><input type="radio" name="type" value="À définir ensemble"><span>Je ne sais pas encore</span></label>
-          </fieldset>
-
-          <fieldset class="cform__chips">
-            <legend>Budget indicatif <em>(optionnel)</em></legend>
-            <label><input type="radio" name="budget" value="Moins de 50 M FCFA"><span>&lt; 50 M</span></label>
-            <label><input type="radio" name="budget" value="50 à 200 M FCFA"><span>50 — 200 M</span></label>
-            <label><input type="radio" name="budget" value="200 M à 1 Md FCFA"><span>200 M — 1 Md</span></label>
-            <label><input type="radio" name="budget" value="Plus de 1 Md FCFA"><span>&gt; 1 Md</span></label>
-            <label><input type="radio" name="budget" value="À discuter"><span>À discuter</span></label>
-          </fieldset>
-
-          <div class="cform__field">
-            <label for="cf-message">Votre projet *</label>
-            <textarea id="cf-message" name="message" rows="5" required
-              placeholder="Le site, le programme envisagé, vos échéances…"></textarea>
-          </div>
-
-          <p class="cform__mention">* Champs requis. Vos informations restent confidentielles et ne servent qu'à vous répondre.</p>
-
-          <button type="submit" class="hero-arch__cta cform__submit">
+        <div class="ct-hero__actions">
+          <a href="#formulaire" class="hero-arch__cta ct-hero__cta">
             <span class="hero-arch__cta-panes" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
             </span>
-            Envoyer la demande <span class="hero-arch__arrow">→</span>
-          </button>
+            Décrire mon projet <span class="hero-arch__arrow" aria-hidden="true">↓</span>
+          </a>
+          <!-- TODO : numéro WhatsApp à confirmer (comme le pied de page) -->
+          <a href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." class="ct-hero__wa" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <span class="ct-hero__wa-texte">Écrire sur WhatsApp</span><span class="sr-only"> (nouvel onglet)</span>
+          </a>
+        </div>
+      </div>
 
-          <p class="cform__status" role="status" aria-live="polite"></p>
-        </form>
+      <div class="ct-hero__aside">
+        <figure class="ct-hero__media">
+          <span class="ct-hero__frame">
+            <img src="../assets/images/projets/residence-almadies-3.jpg" alt="La Résidence Almadies au crépuscule, fenêtres allumées" width="1280" height="1600" fetchpriority="high" decoding="async">
+          </span>
+          <figcaption class="ct-hero__legende">
+            <span>Résidence Almadies — Dakar</span>
+            <span class="ct-hero__coords">14.6928° N — 17.4467° W</span>
+          </figcaption>
+        </figure>
 
+        <!-- Heure de Dakar et état du cabinet ; contenu par défaut = horaires -->
+        <div class="ct-hero__horloge" data-horloge>
+          <p class="ct-hero__horloge-label" data-horloge-label>Horaires du cabinet</p>
+          <p class="ct-hero__heure" data-horloge-heure>9 h — 18 h</p>
+          <p class="ct-hero__statut"><span class="ct-hero__voyant" aria-hidden="true"></span><span data-horloge-statut>Du lundi au vendredi · samedi sur rendez-vous</span></p>
+        </div>
       </div>
     </div>
 
-    <!-- Carte N&B : Google Maps passée dans le monochrome du site -->
+    <button class="statement__scroll ct-hero__scroll" type="button" data-scroll-cue aria-label="Défiler vers le formulaire">
+      <span class="statement__scroll-label">Votre projet</span>
+      <span class="statement__scroll-track"></span>
+    </button>
+  </header>
+
+  <main id="contenu" tabindex="-1" class="contact">
+    <!-- Cadrage : à gauche (collée pendant la saisie sur ordinateur) la
+         promesse, la suite donnée à la demande et les accès directs ; à
+         droite le formulaire en trois temps, dont chaque numéro se remplit
+         quand l'étape est complète (assets/js/contact-form.js). Sur mobile :
+         titre, formulaire, puis la suite et les accès directs. -->
+    <section class="ct-cadrage" aria-labelledby="ct-cadrage-titre">
+      <div class="container ct-cadrage__grille">
+        <div class="ct-cadrage__cote">
+          <div class="ct-cadrage__tete" data-reveal>
+            <p class="statement__eyebrow statement__eyebrow--gauche"><span>Formulaire de cadrage</span></p>
+            <h2 id="ct-cadrage-titre" class="ct-cadrage__titre">
+              <span class="page-hero__outline">Votre projet,</span>
+              <span class="page-hero__fill">en quelques lignes<span class="page-hero__dot">.</span></span>
+            </h2>
+            <p class="ct-cadrage__intro">
+              Trois minutes suffisent. Plus vous nous en dites, plus notre
+              premier échange sera précis ; rien n'est définitif à ce stade.
+            </p>
+          </div>
+
+          <!-- TODO : déroulé à valider avec le cabinet -->
+          <div class="ct-cadrage__suite" data-reveal>
+            <p class="ct-cadrage__sous-titre">Et ensuite</p>
+            <ol class="ct-suite">
+              <li class="ct-suite__etape"><span class="ct-suite__num">01</span><span class="ct-suite__texte">Nous étudions votre demande et ses contraintes.</span></li>
+              <li class="ct-suite__etape"><span class="ct-suite__num">02</span><span class="ct-suite__texte">Nous revenons vers vous sous 48 h ouvrées.</span></li>
+              <li class="ct-suite__etape"><span class="ct-suite__num">03</span><span class="ct-suite__texte">Premier rendez-vous, au cabinet ou sur votre terrain.</span></li>
+            </ol>
+          </div>
+
+          <!-- Accès directs. TODO : téléphone et WhatsApp à confirmer ;
+               LinkedIn à ajouter quand l'URL de la page sera connue. -->
+          <div class="ct-cadrage__acces" data-reveal>
+            <p class="ct-cadrage__sous-titre">Ou directement</p>
+            <ul class="ct-acces">
+              <li><a class="ct-acces__lien" href="tel:+221770000000"><span class="ct-acces__label">Téléphone</span><span class="ct-acces__valeur">+221 77 000 00 00</span><span class="ct-acces__fleche" aria-hidden="true">→</span></a></li>
+              <li><a class="ct-acces__lien" href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer"><span class="ct-acces__label">WhatsApp</span><span class="ct-acces__valeur">Écrire au cabinet<span class="sr-only"> (nouvel onglet)</span></span><span class="ct-acces__fleche" aria-hidden="true">↗</span></a></li>
+              <li><a class="ct-acces__lien" href="mailto:contact@greyconcrete.group"><span class="ct-acces__label">Email</span><span class="ct-acces__valeur">contact@greyconcrete.group</span><span class="ct-acces__fleche" aria-hidden="true">→</span></a></li>
+              <li><a class="ct-acces__lien" href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer"><span class="ct-acces__label">Instagram</span><span class="ct-acces__valeur">@grey_concrete_group<span class="sr-only"> (nouvel onglet)</span></span><span class="ct-acces__fleche" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="ct-acces__horaires">Lundi — vendredi, 9 h — 18 h · samedi sur rendez-vous</p>
+          </div>
+        </div>
+
+        <!-- action/method : repli sans JS (ou avant le chargement du module) —
+             sans eux, le navigateur ferait un GET sur contact.html et les
+             données saisies finiraient dans l'URL. Le JS intercepte l'envoi
+             et construit un mailto propre (assets/js/contact-form.js). -->
+        <form id="formulaire" class="cform" action="mailto:contact@greyconcrete.group" method="post" enctype="text/plain" data-contact-form novalidate data-reveal>
+          <fieldset class="cform__etape" data-etape>
+            <legend class="cform__etape-tete"><span class="cform__etape-num" aria-hidden="true">01</span><span class="cform__etape-nom">Vous</span><span class="sr-only" data-etape-etat></span></legend>
+            <div class="cform__field">
+              <label for="cf-nom">Nom complet <span class="cform__requis" aria-hidden="true">*</span></label>
+              <input type="text" id="cf-nom" name="nom" autocomplete="name" required>
+            </div>
+            <div class="cform__row cform__row--2">
+              <div class="cform__field">
+                <label for="cf-email">Email <span class="cform__requis" aria-hidden="true">*</span></label>
+                <input type="email" id="cf-email" name="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="cform__field">
+                <label for="cf-tel">Téléphone <span class="cform__option">optionnel</span></label>
+                <input type="tel" id="cf-tel" name="telephone" autocomplete="tel" placeholder="+221 …">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="cform__etape" data-etape>
+            <legend class="cform__etape-tete"><span class="cform__etape-num" aria-hidden="true">02</span><span class="cform__etape-nom">Votre projet</span><span class="sr-only" data-etape-etat></span></legend>
+
+            <fieldset class="cform__chips">
+              <legend>Type de projet</legend>
+              <div class="cform__chips-liste">
+                <label><input type="radio" name="type" value="Développement immobilier"><span>Développement</span></label>
+                <label><input type="radio" name="type" value="Conception architecturale"><span>Conception</span></label>
+                <label><input type="radio" name="type" value="Aménagements intérieurs"><span>Aménagements</span></label>
+                <label><input type="radio" name="type" value="À définir ensemble"><span>Je ne sais pas encore</span></label>
+              </div>
+            </fieldset>
+
+            <div class="cform__field">
+              <label for="cf-lieu">Localisation <span class="cform__option">optionnel</span></label>
+              <input type="text" id="cf-lieu" name="localisation" autocomplete="address-level2" placeholder="Quartier, ville…">
+            </div>
+
+            <fieldset class="cform__chips">
+              <legend>Budget indicatif <span class="cform__option">optionnel · en FCFA</span></legend>
+              <div class="cform__chips-liste">
+                <label><input type="radio" name="budget" value="Moins de 50 M FCFA"><span>&lt; 50 M</span></label>
+                <label><input type="radio" name="budget" value="50 à 200 M FCFA"><span>50 — 200 M</span></label>
+                <label><input type="radio" name="budget" value="200 M à 1 Md FCFA"><span>200 M — 1 Md</span></label>
+                <label><input type="radio" name="budget" value="Plus de 1 Md FCFA"><span>&gt; 1 Md</span></label>
+                <label><input type="radio" name="budget" value="À discuter"><span>À discuter</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="cform__etape" data-etape>
+            <legend class="cform__etape-tete"><span class="cform__etape-num" aria-hidden="true">03</span><span class="cform__etape-nom">En quelques mots</span><span class="sr-only" data-etape-etat></span></legend>
+            <div class="cform__field">
+              <label for="cf-message">Votre projet <span class="cform__requis" aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" rows="4" required
+                placeholder="Le terrain, le programme envisagé, vos échéances…"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="cform__envoi">
+            <button type="submit" class="hero-arch__cta cform__submit">
+              <span class="hero-arch__cta-panes" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </span>
+              Envoyer la demande <span class="hero-arch__arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="cform__mention"><span aria-hidden="true">*</span> Champs requis. Vos informations restent confidentielles et ne servent qu'à vous répondre — <a href="confidentialite.html">politique de confidentialité</a>.</p>
+          </div>
+
+          <p class="cform__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Carte statique (fond © OpenStreetMap, rendu nuit par tools/generer-carte.py) :
+         aucun service tiers chargé, aucun cookie. L'itinéraire s'ouvre dans
+         l'application de cartes du visiteur. -->
     <div class="cmap" data-reveal>
-      <!-- TODO : remplacer la requête par l'adresse exacte du cabinet -->
-      <iframe
-        src="https://www.google.com/maps?q=Dakar%2C%20S%C3%A9n%C3%A9gal&z=13&output=embed"
-        title="Grey Concrete — Dakar, Sénégal"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen></iframe>
+      <img class="cmap__img" src="../assets/images/contact/carte-dakar.jpg" alt="Plan de Dakar, Sénégal" width="2400" height="900" loading="lazy" decoding="async">
+      <span class="cmap__pin" aria-hidden="true"></span>
+      <div class="cmap__card">
+        <p class="cmap__eyebrow">Nous trouver</p>
+        <p class="cmap__city">Dakar, Sénégal</p>
+        <!-- TODO : remplacer la requête par l'adresse exacte du cabinet -->
+        <a class="cmap__link" href="https://www.google.com/maps/search/?api=1&amp;query=Dakar%2C%20S%C3%A9n%C3%A9gal" target="_blank" rel="noopener noreferrer">Itinéraire <span aria-hidden="true">→</span><span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+      </div>
+      <small class="cmap__credit">© contributeurs OpenStreetMap</small>
     </div>
   </main>
 
   <!-- Footer allégé : pas de CTA « Concevons ensemble » (on y est déjà) -->
+  <!-- @inclure:footer compact -->
   <footer class="footer footer--compact">
     <div class="footer__inner container">
 
       <div class="footer__grid" data-reveal>
         <div class="footer__col footer__col--brand">
           <img src="../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
-          <p class="footer__text">
-            Cabinet de développement immobilier, d'architecture et
-            d'aménagement intérieur. Nous dessinons l'héritage d'un
-            continent en émergence.
-          </p>
+          <p class="footer__tagline">Développement immobilier, architecture et aménagement intérieur à Dakar — du premier trait à la remise des clés.</p>
         </div>
 
         <nav class="footer__col" aria-label="Plan du site">
           <p class="footer__col-title">Navigation</p>
           <ul class="footer__list">
             <li><a href="../index.html">Accueil</a></li>
-            <li><a href="le-cabinet.html">À propos</a></li>
+            <li><a href="le-cabinet.html">Le cabinet</a></li>
             <li><a href="projets.html">Nos projets</a></li>
             <li><a href="services.html">Nos services</a></li>
+            <li><a href="methode.html">Notre méthode</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
@@ -203,7 +322,6 @@
             <li><a href="developpement.html">Développement</a></li>
             <li><a href="conception.html">Conception</a></li>
             <li><a href="amenagements.html">Aménagements</a></li>
-            <li><a href="methode.html">Notre méthode</a></li>
           </ul>
         </nav>
 
@@ -212,29 +330,46 @@
           <!-- TODO : email et téléphone à confirmer avec le cabinet -->
           <address class="footer__address">
             <p>Dakar, Sénégal</p>
-            <p><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+            <p><a href="mailto:contact@greyconcrete.group">contact@greyconcrete.group</a></p>
             <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
           </address>
           <div class="footer__socials">
-            <!-- TODO : URLs des réseaux à renseigner -->
-            <a href="#" rel="noopener">Instagram</a>
-            <a href="#" rel="noopener">LinkedIn</a>
+            <!-- TODO : URL de la page LinkedIn à renseigner (lien masqué ci-dessous) -->
+            <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grey Concrete (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <!-- LinkedIn masqué tant que l'URL de la page n'est pas connue :
+            <a href="URL_LINKEDIN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="7.6" y1="10.2" x2="7.6" y2="17"/><circle cx="7.6" cy="6.8" r="1" fill="currentColor" stroke="none"/><path d="M11.4 17v-4.3c0-1.6 1.2-2.6 2.6-2.6s2.4 1 2.4 2.6V17"/><line x1="11.4" y1="10.2" x2="11.4" y2="17"/></svg>LinkedIn</a> -->
           </div>
         </div>
       </div>
 
-      <div class="footer__wordmark" aria-hidden="true">
+      <!-- Signature : le wordmark géant en contour, qui se fond vers le bas ;
+           un reflet de lumière le traverse de temps en temps -->
+      <div class="footer__wordmark" aria-hidden="true" data-reveal="fade">
         <span>Greyconcrete</span>
       </div>
 
       <div class="footer__bottom">
         <p>© 2026 Grey Concrete — Tous droits réservés</p>
         <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
-        <a href="contact.html" class="footer__legal">Mentions légales</a>
+        <nav class="footer__legal-links" aria-label="Informations légales">
+          <a href="mentions-legales.html" class="footer__legal">Mentions légales</a>
+          <a href="confidentialite.html" class="footer__legal">Confidentialité</a>
+          <button type="button" class="footer__legal footer__top" data-scroll-top>Haut de page <span aria-hidden="true">↑</span></button>
+        </nav>
       </div>
 
     </div>
   </footer>
+
+  <!-- Bouton WhatsApp flottant (assets/js/whatsapp.js) : apparaît après le
+       premier écran, s'efface au bas du pied de page.
+       TODO : remplacer 221770000000 par le vrai numéro WhatsApp du cabinet
+       (indicatif + numéro, sans « + » ni espaces) — ici et sur contact.html. -->
+  <a class="wa" href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer" aria-label="Écrire à Grey Concrete sur WhatsApp (nouvel onglet)">
+    <span class="wa__label" aria-hidden="true">Écrire sur WhatsApp</span>
+    <span class="wa__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+  </a>
+  <!-- @/inclure -->
 
   <script type="module" src="../assets/js/main.js"></script>
 </body>

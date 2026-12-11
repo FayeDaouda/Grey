@@ -2,8 +2,11 @@
    GREY CONCRETE — Animations & transitions
    ========================================================================== */
 
-/* --- Reveal au scroll (piloté par assets/js/animations.js via IntersectionObserver) */
-[data-reveal] {
+/* --- Reveal au scroll (piloté par assets/js/animations.js via IntersectionObserver)
+   Le masquage n'existe que si JS tourne (<html class="js">, posé par le
+   script en ligne du <head>) : sans JS, ou si les modules plantent (le
+   script en ligne retire alors .js après 6 s), tout le contenu reste visible. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity var(--dur-slow) var(--ease-out),
@@ -23,11 +26,56 @@
   transition-delay: calc(var(--reveal-index, 0) * 90ms);
 }
 
+/* --- Enchaînement des sections de l'accueil ---------------------------------
+   Profondeur : pendant le glissement d'une section à l'autre, le contenu de
+   celle qui part prend du retard sur son fond, recule et s'éteint ; celle qui
+   arrive monte par-dessus avec le même effet, inversé. --d / --ad sont posés
+   par assets/js/scroll-snap.js (initSectionDepth) : 0 = section à l'écran. */
+.js [data-snap-section] {
+  overflow: clip;
+}
+
+.js [data-snap-section] > .container,
+.js .hero-arch__body,
+.js .latest__slider,
+.js .footer__inner {
+  translate: 0 calc(var(--d, 0) * -26vh);
+  scale: calc(1 - var(--ad, 0) * 0.06);
+  opacity: calc(1 - var(--ad, 0) * 0.9);
+}
+
+/* Repères posés hors du contenu (bouton « Nos valeurs », coordonnées et
+   bandeau du hero) : ils s'effacent dès le début du glissement plutôt que de croiser
+   le contenu qui recule. filter: opacity() se cumule avec leur propre
+   opacity d'apparition au lieu de l'écraser. */
+.js .hero-arch__scroll,
+.js .hero-arch__coords,
+.js .hero-arch__marquee,
+.js .statement__scroll {
+  filter: opacity(max(0, calc(1 - var(--ad, 0) * 4)));
+}
+
+/* Les photos du hero glissent plus lentement que la page : on s'enfonce
+   dans l'image en la quittant */
+.js .hero-arch__viewport {
+  translate: 0 calc(var(--d, 0) * -40vh);
+}
+
+/* Sens du défilement : en remontant (.defile-haut sur <html>), titres et
+   blocs entrent par le haut, comme s'ils redescendaient à leur place */
+.js.defile-haut [data-snap-section]:not(.is-current) .statement__ligne > span {
+  transform: translateY(-110%);
+}
+
+.js.defile-haut [data-snap-section]:not(.is-current) [data-reveal] {
+  transform: translateY(-24px) !important;
+}
+
 /* Sections plein écran (scroll-snap) : le contenu reste caché tant que la
    section n'est pas réellement à l'écran (.is-current, posée par
    assets/js/scroll-snap.js), même si l'IntersectionObserver générique l'a
    techniquement "vu" pendant la transition entre deux sections. */
-[data-snap-section]:not(.is-current) [data-reveal] {
+.js [data-snap-section]:not(.is-current) [data-reveal] {
   opacity: 0 !important;
   transform: translateY(24px) !important;
   transition: none !important;
@@ -46,34 +94,289 @@
   transition: none !important;
 }
 
-[data-snap-section]:not(.is-current) .statement__spirale text {
-  opacity: 0 !important;
-  transition: none !important;
+/* « Entrez dans notre univers » : les lignes du titre attendent sous leur
+   masque et le filet reste replié tant que la section n'est pas à l'écran.
+   Idem pour les scènes hors accueil ([data-scene]). */
+.js [data-scene]:not(.is-current) .statement__ligne > span,
+.js [data-snap-section]:not(.is-current) .statement__ligne > span {
+  transform: translateY(110%);
+  transition: none;
 }
 
-/* --- Images des départements (Nos services) --------------------------------
-   Révélation en balayage "tracé technique" plutôt qu'en fondu : le rideau
-   s'ouvre depuis le côté du texte vers l'extérieur (sens alterné selon
-   la section).
-   Le clip est posé sur l'<img>, pas sur la <figure> observée : un élément
-   entièrement rogné n'intersecte jamais pour l'IntersectionObserver, le
-   reveal ne se déclencherait donc jamais. */
-.dept__media[data-reveal] {
-  opacity: 1;
-  transform: none;
+.js [data-snap-section]:not(.is-current) .statement__filet {
+  transform: scaleY(0);
+  transition: none;
 }
 
-.dept__media[data-reveal] img {
+.js [data-snap-section]:not(.is-current) .statement__seal {
+  transform: rotate(-120deg) scale(0.6);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .statement__eyebrow > span::before,
+.js [data-scene]:not(.is-current) .statement__eyebrow > span::after,
+.js [data-snap-section]:not(.is-current) .statement__eyebrow > span::before,
+.js [data-snap-section]:not(.is-current) .statement__eyebrow > span::after {
+  transform: scaleX(0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .statement__mot {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.35em);
+  transition: none;
+}
+
+/* Notre vision (Le Cabinet) : trame repliée, béton pas encore coulé */
+.js [data-scene]:not(.is-current) .cab-vision__trame span:nth-child(-n + 3) {
+  transform: scaleY(0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-vision__trame span:nth-child(4) {
+  transform: scaleX(0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-vision__concret::after {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.1s var(--ease-expo);
+  transition: none;
 }
 
-.dept--alt .dept__media[data-reveal] img {
-  clip-path: inset(0 0 0 100%);
+.js [data-scene]:not(.is-current) .cab-vision__concret::before {
+  left: 0;
+  opacity: 1;
+  transition: none;
 }
 
-.dept__media[data-reveal].is-visible img {
-  clip-path: inset(0 0 0 0);
+/* Notre histoire (Le Cabinet) : photo derrière son rideau, récit et
+   chiffres en attente, filets repliés */
+.js [data-scene]:not(.is-current) .cab-story__frame {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-story__frame img {
+  scale: 1.25;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-story__caption,
+.js [data-scene]:not(.is-current) .cab-story__lead,
+.js [data-scene]:not(.is-current) .cab-story__cols p,
+.js [data-scene]:not(.is-current) .cab-story__stat {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-story__stat::before {
+  transform: scaleY(0);
+  transition: none;
+}
+
+/* Trois piliers (Le Cabinet) : rail replié, nœuds éteints, contenu en attente */
+.js [data-scene]:not(.is-current) .cab-pillar::before {
+  transform: scaleX(0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-pillar__noeud {
+  scale: 0;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-pillar__icon {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-pillar__top,
+.js [data-scene]:not(.is-current) .cab-pillar__title,
+.js [data-scene]:not(.is-current) .cab-pillar__text,
+.js [data-scene]:not(.is-current) .cab-pillar__more,
+.js [data-scene]:not(.is-current) .cab-pillars__borne {
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition: none;
+}
+
+/* L'équipe (Le Cabinet) : portraits derrière leur rideau, légendes en attente */
+.js [data-scene]:not(.is-current) .cab-member__photo {
+  clip-path: inset(100% 0 0 0);
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-member__photo img {
+  scale: 1.2;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-member__plus {
+  scale: 0;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-member__meta,
+.js [data-scene]:not(.is-current) .cab-team__intro {
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition: none;
+}
+
+/* Un projet en tête (Le Cabinet) : le fond attend un peu en retrait */
+.js [data-scene]:not(.is-current) .cab-final__fond img {
+  scale: 1.12;
+  opacity: 0;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-final__stat {
+  opacity: 0;
+  transition: none;
+}
+
+.cab-final__stat {
+  transition: opacity 1s var(--ease-out) 0.6s;
+}
+
+/* Bouton rond : se pose après les lignes, comme dans le footer */
+.js [data-scene]:not(.is-current) .cab-final__link .footer__cta-circle {
+  scale: 0;
+  transition: none;
+}
+
+.js [data-scene]:not(.is-current) .cab-vision__eyebrow,
+.js [data-scene]:not(.is-current) .cab-vision__scroll {
+  opacity: 0;
+  transition: none;
+}
+
+.cab-vision__eyebrow,
+.cab-vision__scroll {
+  transition: opacity 1s var(--ease-out) 0.1s;
+}
+
+.cab-vision__scroll {
+  transition-delay: 2.6s;
+}
+
+/* Footer : « Ensemble / Concevons votre projet. » monte ligne à ligne, puis
+   le bouton rond se pose. Calé sur data-reveal du lien, pour jouer aussi
+   hors de l'accueil (pages intérieures, CTA final du Cabinet). */
+.js .footer__cta-link[data-reveal]:not(.is-visible) .statement__ligne > span,
+.js [data-snap-section]:not(.is-current) .footer__cta-link .statement__ligne > span {
+  transform: translateY(110%);
+  transition: none;
+}
+
+.js .footer__cta-link[data-reveal]:not(.is-visible) .footer__cta-circle,
+.js [data-snap-section]:not(.is-current) .footer__cta-circle {
+  scale: 0;
+  transition: none;
+}
+
+/* Filets du sur-titre hors sections snap : ils s'étirent à l'apparition */
+.js .statement__eyebrow[data-reveal]:not(.is-visible) > span::before,
+.js .statement__eyebrow[data-reveal]:not(.is-visible) > span::after {
+  transform: scaleX(0);
+  transition: none;
+}
+
+/* Wordmark : il remonte lentement de sous la ligne d'horizon */
+.js .footer__wordmark[data-reveal]:not(.is-visible) span,
+.js [data-snap-section]:not(.is-current) .footer__wordmark span {
+  translate: 0 45%;
+  transition: none;
+}
+
+/* Nos valeurs : état de départ de la séquence d'entrée */
+.js [data-snap-section]:not(.is-current) .values__heading {
+  letter-spacing: 0.5em;
+  opacity: 0;
+  filter: blur(10px);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .values__item + .values__item::before {
+  transform: scaleY(0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .values__num {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .values__label {
+  clip-path: inset(100% 0 -0.2em 0);
+  transform: translateY(0.6em);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .values__text {
+  opacity: 0;
+  filter: blur(6px);
+  transition: none;
+}
+
+/* Nos métiers : les panneaux se dévoilent en rideau (bas → haut), l'image
+   se pose depuis un léger zoom, puis icône, numéro, filet et titre arrivent */
+.js [data-snap-section]:not(.is-current) .trade {
+  clip-path: inset(100% 0 0 0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .trade__media img {
+  scale: 1.25;
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .trade__badge {
+  opacity: 0;
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .trade__icon {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .trade__rule {
+  transform: scaleX(0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) .trade__title {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: none;
+}
+
+/* Nos derniers projets : chaque plan se trace de gauche à droite, puis
+   sa légende monte */
+.js [data-snap-section]:not(.is-current) .latest-card__media {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+.js [data-snap-section]:not(.is-current) :is(.latest-card__meta, .latest-card__title, .latest-card__place) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: none;
+}
+
+@keyframes statement-respire {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.045; }
+}
+
+/* 0 → 22 % : la lumière traverse ; le reste du cycle, elle attend hors champ */
+@keyframes statement-reflet {
+  0%        { background-position: 150% 0; }
+  22%, 100% { background-position: -50% 0; }
 }
 
 /* --- Keyframes ----------------------------------------------------------- */
@@ -82,11 +385,6 @@
   40%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
   60%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
 }
 
 @keyframes draw-face {
@@ -114,9 +412,489 @@
   animation: marquee 30s linear infinite;
 }
 
-/* --- Page transition (fade au chargement) --------------------------------- */
-body {
-  animation: fade-in var(--dur-slow) var(--ease-out);
+/* --- En-tête des pages internes : entrée en CSS pur ------------------------
+   Le titre et l'intro (élément LCP) n'attendent plus le chargement des
+   modules JS : ils entrent dès le premier rendu, en cascade. Départ à
+   opacity .01 et non 0, pour que Chrome les compte comme candidats LCP. */
+.js .page-hero [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: hero-rise 0.9s var(--ease-out) both;
+}
+
+.js .page-hero [data-reveal]:nth-child(2) { animation-delay: 0.08s; }
+.js .page-hero [data-reveal]:nth-child(3) { animation-delay: 0.16s; }
+.js .page-hero [data-reveal]:nth-child(4) { animation-delay: 0.24s; }
+
+/* Le Cabinet : ouverture orchestrée au chargement. Les états finaux sont
+   ceux du CSS de base ; fill-mode both tient l'état de départ pendant le
+   délai. Sans JS (.js absent), tout est simplement affiché. */
+.js .cab-hero .statement__ligne > span {
+  animation: cab-ligne 1.2s var(--ease-expo) 0.25s both;
+}
+
+.js .cab-hero .statement__ligne + .statement__ligne > span {
+  animation-delay: 0.4s;
+}
+
+.js .cab-hero__eyebrow {
+  animation: cab-fondu 0.9s var(--ease-out) 0.1s both;
+}
+
+.js .cab-hero__eyebrow > span::after {
+  animation: cab-trait 1s var(--ease-expo) 0.5s both;
+}
+
+.js .cab-hero__filet {
+  animation: cab-trait 1s var(--ease-expo) 0.85s both;
+}
+
+.js .cab-hero__intro {
+  animation: cab-flou 1.1s var(--ease-out) 0.95s both;
+}
+
+.js .cab-hero__metiers {
+  animation: cab-fondu 0.9s var(--ease-out) 1.2s both;
+}
+
+.js .cab-hero__metiers li {
+  animation: cab-monte 0.8s var(--ease-out) both;
+}
+
+.js .cab-hero__metiers li:nth-child(1) { animation-delay: 1.3s; }
+.js .cab-hero__metiers li:nth-child(2) { animation-delay: 1.4s; }
+.js .cab-hero__metiers li:nth-child(3) { animation-delay: 1.5s; }
+
+/* Le rideau de la photo se lève, l'image se pose en dézoomant */
+.js .cab-hero__frame {
+  animation: cab-rideau 1.4s var(--ease-expo) 0.2s both;
+}
+
+.js .cab-hero__frame img {
+  animation: cab-pose 2.2s var(--ease-expo) 0.2s both;
+}
+
+.js .cab-hero__media::before {
+  animation: cab-fondu 1.2s var(--ease-out) 1.1s both;
+}
+
+.js .cab-hero__caption {
+  animation: cab-fondu 0.9s var(--ease-out) 1.4s both;
+}
+
+.js .cab-hero__scroll {
+  animation: cab-fondu 0.9s var(--ease-out) 1.8s both;
+}
+
+/* Nos services : même ouverture ; les trois panneaux se lèvent l'un après
+   l'autre, leur image se pose avec fill-mode backwards (le suivi du curseur
+   reprend ensuite la main). */
+.js .sv-hero .statement__ligne > span {
+  animation: cab-ligne 1.2s var(--ease-expo) 0.25s both;
+}
+
+.js .sv-hero .statement__ligne + .statement__ligne > span {
+  animation-delay: 0.4s;
+}
+
+.js .sv-hero__eyebrow {
+  animation: cab-fondu 0.9s var(--ease-out) 0.1s both;
+}
+
+.js .sv-hero__eyebrow > span::after {
+  animation: cab-trait 1s var(--ease-expo) 0.5s both;
+}
+
+.js .sv-hero__filet {
+  animation: cab-trait 1s var(--ease-expo) 0.85s both;
+}
+
+.js .sv-hero__intro {
+  animation: cab-flou 1.1s var(--ease-out) 0.95s both;
+}
+
+.js .sv-hero__faits {
+  animation: cab-fondu 0.9s var(--ease-out) 1.2s both;
+}
+
+.js .sv-hero__faits li {
+  animation: cab-monte 0.8s var(--ease-out) both;
+}
+
+.js .sv-hero__faits li:nth-child(1) { animation-delay: 1.3s; }
+.js .sv-hero__faits li:nth-child(2) { animation-delay: 1.4s; }
+.js .sv-hero__faits li:nth-child(3) { animation-delay: 1.5s; }
+
+.js .sv-hero__panneau {
+  animation: cab-rideau 1.3s var(--ease-expo) both;
+}
+
+.js .sv-hero__panneau img {
+  animation: cab-pose 2.2s var(--ease-expo) backwards;
+}
+
+.js .sv-hero__panneau:nth-child(1),
+.js .sv-hero__panneau:nth-child(1) img { animation-delay: 0.2s; }
+.js .sv-hero__panneau:nth-child(2),
+.js .sv-hero__panneau:nth-child(2) img { animation-delay: 0.35s; }
+.js .sv-hero__panneau:nth-child(3),
+.js .sv-hero__panneau:nth-child(3) img { animation-delay: 0.5s; }
+
+.js .sv-hero__panneau-texte {
+  animation: cab-fondu 0.9s var(--ease-out) 1.3s both;
+}
+
+.js .sv-hero__scroll {
+  animation: cab-fondu 0.9s var(--ease-out) 1.8s both;
+}
+
+/* Contact : même ouverture ; le cadre se lève par un rideau, l'horloge
+   monte ensuite à cheval sur son bord. */
+.js .ct-hero .statement__ligne > span {
+  animation: cab-ligne 1.2s var(--ease-expo) 0.25s both;
+}
+
+.js .ct-hero .statement__ligne + .statement__ligne > span {
+  animation-delay: 0.4s;
+}
+
+.js .ct-hero__eyebrow {
+  animation: cab-fondu 0.9s var(--ease-out) 0.1s both;
+}
+
+.js .ct-hero__eyebrow > span::after {
+  animation: cab-trait 1s var(--ease-expo) 0.5s both;
+}
+
+.js .ct-hero__filet {
+  animation: cab-trait 1s var(--ease-expo) 0.85s both;
+}
+
+.js .ct-hero__intro {
+  animation: cab-flou 1.1s var(--ease-out) 0.95s both;
+}
+
+.js .ct-hero__actions > * {
+  animation: cab-monte 0.8s var(--ease-out) 1.2s both;
+}
+
+.js .ct-hero__actions > :nth-child(2) {
+  animation-delay: 1.32s;
+}
+
+.js .ct-hero__frame {
+  animation: cab-rideau 1.3s var(--ease-expo) 0.2s both;
+}
+
+.js .ct-hero__frame img {
+  animation: cab-pose 2.2s var(--ease-expo) 0.2s backwards;
+}
+
+.js .ct-hero__media::before,
+.js .ct-hero__legende {
+  animation: cab-fondu 0.9s var(--ease-out) 1.1s both;
+}
+
+.js .ct-hero__horloge {
+  animation: cab-monte 0.9s var(--ease-out) 1.35s both;
+}
+
+.js .ct-hero__scroll {
+  animation: cab-fondu 0.9s var(--ease-out) 1.8s both;
+}
+
+/* Nos projets : même ouverture orchestrée que Le Cabinet. Le rideau de la
+   première image passe par le cadre ; l'image se pose avec fill-mode
+   backwards, pour laisser ensuite la main aux transitions du défilement. */
+.js .pj-hero .statement__ligne > span {
+  animation: cab-ligne 1.2s var(--ease-expo) 0.25s both;
+}
+
+.js .pj-hero .statement__ligne + .statement__ligne > span {
+  animation-delay: 0.4s;
+}
+
+.js .pj-hero__eyebrow {
+  animation: cab-fondu 0.9s var(--ease-out) 0.1s both;
+}
+
+.js .pj-hero__eyebrow > span::after {
+  animation: cab-trait 1s var(--ease-expo) 0.5s both;
+}
+
+.js .pj-hero__intro {
+  animation: cab-flou 1.1s var(--ease-out) 0.85s both;
+}
+
+.js .pj-hero__index {
+  animation: cab-fondu 0.9s var(--ease-out) 1.05s both;
+}
+
+.js .pj-hero__index li {
+  animation: cab-monte 0.8s var(--ease-out) both;
+}
+
+.js .pj-hero__index li:nth-child(1) { animation-delay: 1.15s; }
+.js .pj-hero__index li:nth-child(2) { animation-delay: 1.25s; }
+.js .pj-hero__index li:nth-child(3) { animation-delay: 1.35s; }
+
+.js .pj-hero__frame {
+  animation: cab-rideau 1.4s var(--ease-expo) 0.2s both;
+}
+
+.js .pj-hero__media:not(.a-defile) .pj-hero__frame img.is-active {
+  animation: cab-pose 2.2s var(--ease-expo) 0.2s backwards;
+}
+
+.js .pj-hero__media::before {
+  animation: cab-fondu 1.2s var(--ease-out) 1.1s both;
+}
+
+.js .pj-hero__stat {
+  animation: cab-fondu 0.9s var(--ease-out) 1s both;
+}
+
+.js .pj-hero__caption {
+  animation: cab-fondu 0.9s var(--ease-out) 1.3s both;
+}
+
+.js .pj-hero__scroll {
+  animation: cab-fondu 0.9s var(--ease-out) 1.8s both;
+}
+
+/* --- Cartes projet (page Projets, pages départements) -----------------------
+   Au lieu du fondu générique : la photo se découvre par un rideau qui monte
+   et se pose en dézoomant, puis la légende monte ligne à ligne. Dans une
+   paire, la seconde carte suit d'un temps (--decale, assets/js/filter.js). */
+.js .project-card[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.js .project-card[data-reveal] .project-card__media {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s var(--ease-expo) calc(var(--decale, 0) * 0.15s);
+}
+
+.js .project-card[data-reveal] .project-card__media > img:first-child {
+  scale: 1.18;
+  transition:
+    transform 1.4s var(--ease-out),
+    filter 1s var(--ease-out),
+    scale 2.2s var(--ease-out) calc(var(--decale, 0) * 0.15s);
+}
+
+.js .project-card[data-reveal] .project-card__meta,
+.js .project-card[data-reveal] .project-card__title,
+.js .project-card[data-reveal] .project-card__place {
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.9s var(--ease-out) calc(0.4s + var(--decale, 0) * 0.15s),
+    translate 1s var(--ease-out) calc(0.4s + var(--decale, 0) * 0.15s),
+    color var(--dur-base) var(--ease-out);
+}
+
+.js .project-card[data-reveal] .project-card__title {
+  transition-delay: calc(0.5s + var(--decale, 0) * 0.15s), calc(0.5s + var(--decale, 0) * 0.15s), 0s;
+}
+
+.js .project-card[data-reveal] .project-card__place {
+  transition-delay: calc(0.6s + var(--decale, 0) * 0.15s), calc(0.6s + var(--decale, 0) * 0.15s), 0s;
+}
+
+.js .project-card[data-reveal] .project-card__caption::after {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    opacity 0.8s var(--ease-out) calc(0.7s + var(--decale, 0) * 0.15s),
+    scale 0.8s var(--ease-out) calc(0.7s + var(--decale, 0) * 0.15s);
+}
+
+.js .project-card[data-reveal].is-visible .project-card__media {
+  clip-path: inset(0 0 0 0);
+}
+
+.js .project-card[data-reveal].is-visible .project-card__media > img:first-child {
+  scale: 1;
+}
+
+.js .project-card[data-reveal].is-visible .project-card__meta,
+.js .project-card[data-reveal].is-visible .project-card__title,
+.js .project-card[data-reveal].is-visible .project-card__place {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.js .project-card[data-reveal].is-visible .project-card__caption::after {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Nos services, Pourquoi Grey Concrete : chaque ligne trace son filet de
+   gauche à droite, puis son numéro, son titre et son texte montent. Les
+   lignes entrées ensemble se suivent (une tous les 0,15 s). */
+.js .sv-pourquoi__ligne[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  --entree: 0s;
+}
+
+.js .sv-pourquoi__ligne[data-reveal]:nth-child(2) { --entree: 0.15s; }
+.js .sv-pourquoi__ligne[data-reveal]:nth-child(3) { --entree: 0.3s; }
+
+.js .sv-pourquoi__ligne[data-reveal]::after {
+  transform: scaleX(0);
+  transition: transform 1.3s var(--ease-expo) var(--entree);
+}
+
+.js .sv-pourquoi__ligne[data-reveal] .sv-pourquoi__num,
+.js .sv-pourquoi__ligne[data-reveal] .sv-pourquoi__titre,
+.js .sv-pourquoi__ligne[data-reveal] .sv-pourquoi__texte {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 0.9s var(--ease-out) calc(var(--entree) + 0.3s),
+    translate 1.1s var(--ease-out) calc(var(--entree) + 0.3s),
+    transform 0.6s var(--ease-out),
+    color 0.5s var(--ease-out);
+}
+
+.js .sv-pourquoi__ligne[data-reveal] .sv-pourquoi__titre {
+  transition-delay: calc(var(--entree) + 0.4s), calc(var(--entree) + 0.4s), 0s, 0s;
+}
+
+.js .sv-pourquoi__ligne[data-reveal] .sv-pourquoi__texte {
+  transition-delay: calc(var(--entree) + 0.52s), calc(var(--entree) + 0.52s), 0s, 0s;
+}
+
+.js .sv-pourquoi__ligne[data-reveal].is-visible::after {
+  transform: scaleX(1);
+}
+
+.js .sv-pourquoi__ligne[data-reveal].is-visible .sv-pourquoi__num,
+.js .sv-pourquoi__ligne[data-reveal].is-visible .sv-pourquoi__titre,
+.js .sv-pourquoi__ligne[data-reveal].is-visible .sv-pourquoi__texte {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Nos services, méthode (grand écran) : tant que le bloc n'est pas à
+   l'écran, la ligne est repliée, les points éteints, les étapes en attente
+   sous leur position ; les transitions de components.css (minutées sur le
+   passage de la ligne) jouent à l'arrivée. */
+@media (min-width: 901px) {
+  .js [data-scene]:not(.is-current) .sv-methode__etapes::after {
+    transform: scaleX(0);
+    transition: none;
+  }
+
+  .js [data-scene]:not(.is-current) .sv-etape__point {
+    background: var(--noir-profond);
+    border-color: var(--blanc-40);
+    transition: none;
+  }
+
+  .js [data-scene]:not(.is-current) .sv-etape__num,
+  .js [data-scene]:not(.is-current) .sv-etape__titre,
+  .js [data-scene]:not(.is-current) .sv-etape__texte {
+    opacity: 0.12;
+    translate: 0 1rem;
+    transition: none;
+  }
+
+  .js [data-scene]:not(.is-current) .sv-methode__intro {
+    opacity: 0;
+    translate: 0 1rem;
+    transition: none;
+  }
+
+  .js [data-scene]:not(.is-current) .sv-methode__lien {
+    opacity: 0;
+    transition: none;
+  }
+}
+
+/* Nos services, mobile : la photo de chaque département se découvre par un
+   rideau. Le clip est sur l'<img>, la <figure> reste observable. */
+.js .sv-dept__media[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.js .sv-dept__media[data-reveal] img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.15;
+  transition: clip-path 1.2s var(--ease-expo), scale 1.8s var(--ease-out);
+}
+
+.js .sv-dept__media[data-reveal].is-visible img {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+
+/* Changement de filtre : les cartes s'effacent, la grille se recompose,
+   puis elles rentrent en cascade (--ordre) */
+.projects__grid.is-sortie .project-card {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition: opacity 0.3s var(--ease-out), translate 0.3s var(--ease-out);
+}
+
+.projects__grid.is-entree .project-card {
+  animation: pj-carte-entree 0.9s var(--ease-out) calc(var(--ordre, 0) * 80ms) both;
+}
+
+@keyframes pj-carte-entree {
+  from { opacity: 0; translate: 0 2rem; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes cab-ligne {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes cab-trait {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes cab-fondu {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cab-monte {
+  from { opacity: 0; transform: translateY(0.6em); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes cab-flou {
+  from { opacity: 0; filter: blur(8px); transform: translateY(0.5em); }
+  to   { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes cab-rideau {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes cab-pose {
+  from { scale: 1.3; }
+  to   { scale: 1.06; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0.01; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* --- Respect des préférences utilisateur --------------------------------- */
@@ -132,10 +910,6 @@ body {
   [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-
-  .dept__media[data-reveal] img {
-    clip-path: none;
   }
 
   html {

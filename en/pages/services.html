@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- JS disponible : active les animations d'apparition. Filet de sécurité :
+       si les modules ne démarrent pas en 6 s (window.gcPret, posé par main.js),
+       .js est retiré et tout le contenu s'affiche sans animation. -->
+  <script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.gcPret)h.classList.remove('js')},6000)})(document.documentElement)</script>
+
+  <!-- @inclure:tete -->
+  <link rel="preload" href="../../assets/fonts/a-space-demo/A-Space%20Bold%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/a-space-demo/A-Space%20Regular%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../assets/images/identite/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/images/identite/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/images/identite/favicon/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="../../pages/services.html">
+  <link rel="alternate" hreflang="en" href="services.html">
+  <link rel="alternate" hreflang="x-default" href="../../pages/services.html">
+  <!-- @/inclure -->
+
+  <title>Our services — Grey Concrete</title>
+  <meta name="description" content="The three departments of Grey Concrete — real estate development, architectural design and interior design — and the way they work.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Grey Concrete">
+  <meta property="og:title" content="Our services — Grey Concrete">
+  <meta property="og:description" content="The three departments of Grey Concrete — real estate development, architectural design and interior design — and the way they work.">
+  <meta property="og:image" content="../../assets/images/partage/services.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body class="page-flow">
+  <a class="skip-link" href="#contenu">Skip to content</a>
+
+  <!-- @inclure:nav -->
+  <nav class="nav nav--page">
+    <a href="../index.html" class="nav__logo">
+      <img src="../../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
+    </a>
+
+    <div class="nav__links">
+      <a href="le-cabinet.html">The firm</a>
+      <span class="nav__divider"></span>
+      <a href="projets.html">Projects</a>
+      <span class="nav__divider"></span>
+      <a href="services.html" class="is-active" aria-current="page">Services</a>
+      <span class="nav__divider"></span>
+      <a href="contact.html">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Our departments</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="developpement.html">Development</a></li>
+        <li><a href="conception.html">Architecture</a></li>
+        <li><a href="amenagements.html">Interiors</a></li>
+        <li><a href="methode.html">Our approach</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Call</a>
+        <a href="https://wa.me/221770000000?text=Hello%20Grey%20Concrete%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (new tab)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (new tab)</span></a>
+      </p>
+    </div>
+
+    <!-- Langue : la même page en français / en anglais (jetons ../../pages/services.html services.html) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="Site language">
+        <a href="../../pages/services.html" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="services.html" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
+
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <!-- @/inclure -->
+
+  <main id="contenu" tabindex="-1">
+
+  <header class="page-hero sv-hero">
+    <div class="container sv-hero__inner">
+      <div class="sv-hero__body">
+        <p class="statement__eyebrow statement__eyebrow--gauche sv-hero__eyebrow"><span>Three departments — one value chain</span></p>
+
+        <h1 class="sv-hero__title">
+          <span class="statement__ligne"><span class="page-hero__outline">Our</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">services<span class="page-hero__dot">.</span></span></span>
+        </h1>
+
+        <span class="sv-hero__filet" aria-hidden="true"></span>
+
+        <p class="sv-hero__intro">
+          From the plot of land to the door handle: three integrated
+          departments that hand over to one another with nothing lost along
+          the way. A single point of contact, one uncompromising standard,
+          from the first meeting to the handover of the keys.
+        </p>
+
+        <ul class="sv-hero__faits" aria-label="Grey Concrete in figures">
+          <li><span class="sv-hero__fait-n">3</span>Integrated departments</li>
+          <li><span class="sv-hero__fait-n">1</span>Single point of contact</li>
+          <li><span class="sv-hero__fait-n" data-count-to="60">0</span>Projects completed</li>
+        </ul>
+      </div>
+
+      <!-- Triptyque : un panneau par département ; celui qu'on survole
+           s'ouvre et dévoile sa promesse, un clic descend vers sa section.
+           TODO : visuel Aménagements provisoire (pas encore de photo d'intérieur) -->
+      <nav class="sv-hero__triptyque" aria-label="Our three departments">
+        <a href="#developpement" class="sv-hero__panneau is-ouvert">
+          <img src="../../assets/images/projets/tour-corniche-3.jpg" alt="" fetchpriority="high">
+          <span class="sv-hero__panneau-texte">
+            <span class="sv-hero__panneau-label"><span class="sv-hero__panneau-num">01</span><span class="sv-hero__panneau-nom">Development</span></span>
+            <span class="sv-hero__panneau-promesse">From land to delivery <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a href="#conception" class="sv-hero__panneau">
+          <img src="../../assets/images/projets/villa-fann-hock-3.jpg" alt="">
+          <span class="sv-hero__panneau-texte">
+            <span class="sv-hero__panneau-label"><span class="sv-hero__panneau-num">02</span><span class="sv-hero__panneau-nom">Architecture</span></span>
+            <span class="sv-hero__panneau-promesse">From site plan to detail <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a href="#amenagements" class="sv-hero__panneau">
+          <img src="../../assets/images/hero/hero-droite.jpg" alt="">
+          <span class="sv-hero__panneau-texte">
+            <span class="sv-hero__panneau-label"><span class="sv-hero__panneau-num">03</span><span class="sv-hero__panneau-nom">Interiors</span></span>
+            <span class="sv-hero__panneau-promesse">Down to the last detail <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </nav>
+    </div>
+
+    <button class="statement__scroll sv-hero__scroll" type="button" data-scroll-cue aria-label="Scroll to our departments">
+      <span class="statement__scroll-label">Our departments</span>
+      <span class="statement__scroll-track"></span>
+    </button>
+  </header>
+
+  <!-- Les trois départements : visuel fixe à gauche (image, numéro et
+       progression suivent le département lu), les départements défilent à
+       droite ; celui qui passe au centre de l'écran s'allume
+       (assets/js/services-depts.js). Sur mobile : pile classique, chaque
+       département avec sa photo.
+       TODO : prestations à valider avec le cabinet ; visuel Aménagements
+       provisoire (pas encore de photo d'intérieur) -->
+  <section class="sv-depts" aria-label="Our three departments" data-depts>
+    <div class="container sv-depts__grid">
+      <div class="sv-depts__visuel" aria-hidden="true">
+        <div class="sv-depts__cadre">
+          <img src="../../assets/images/projets/immeuble-point-e-3.jpg" alt="" class="is-montee" loading="lazy" data-dept-img="developpement">
+          <img src="../../assets/images/projets/villa-saly-3.jpg" alt="" loading="lazy" data-dept-img="conception">
+          <img src="../../assets/images/hero/hero-centre.jpg" alt="" loading="lazy" data-dept-img="amenagements">
+        </div>
+        <div class="sv-depts__repere">
+          <p class="sv-depts__num">
+            <span class="is-actif" data-dept-num="developpement">01</span>
+            <span data-dept-num="conception">02</span>
+            <span data-dept-num="amenagements">03</span>
+          </p>
+          <p class="sv-depts__nom">
+            <span class="is-actif" data-dept-nom="developpement">Development</span>
+            <span data-dept-nom="conception">Architecture</span>
+            <span data-dept-nom="amenagements">Interiors</span>
+          </p>
+        </div>
+        <div class="sv-depts__rail">
+          <span data-dept-rail="developpement"><span></span></span>
+          <span data-dept-rail="conception"><span></span></span>
+          <span data-dept-rail="amenagements"><span></span></span>
+        </div>
+      </div>
+
+      <div class="sv-depts__liste">
+        <article class="sv-dept is-actif" id="developpement" data-dept="developpement" data-stop>
+          <figure class="sv-dept__media" data-reveal>
+            <img src="../../assets/images/projets/immeuble-point-e-3.jpg" alt="Immeuble Point E, Dakar — real estate development by Grey Concrete" loading="lazy">
+          </figure>
+          <div class="sv-dept__corps" data-reveal>
+            <p class="sv-dept__tete">
+              <span class="sv-dept__num">01</span>
+              <img src="../../assets/images/services/icon-developpement.svg" alt="" class="sv-dept__icone">
+            </p>
+            <h2 class="sv-dept__titre">Real estate development</h2>
+            <p class="sv-dept__texte">
+            We identify the land, structure the investment and carry the
+            project through to delivery. Every scheme is conceived as an
+            asset: profitable on exit, enduring over time, right for its
+            neighbourhood.
+            </p>
+            <ul class="sv-dept__liste" aria-label="Services — Real estate development">
+              <li><span>01</span>Land sourcing &amp; title security</li>
+              <li><span>02</span>Feasibility studies &amp; programming</li>
+              <li><span>03</span>Legal &amp; financial structuring</li>
+              <li><span>04</span>Construction management</li>
+              <li><span>05</span>Sales &amp; delivery</li>
+            </ul>
+            <a href="developpement.html" class="sv-dept__lien">Explore the department <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="sv-dept" id="conception" data-dept="conception" data-stop>
+          <figure class="sv-dept__media" data-reveal>
+            <img src="../../assets/images/projets/villa-saly-3.jpg" alt="Villa Saly, Petite Côte — architectural design by Grey Concrete" loading="lazy">
+          </figure>
+          <div class="sv-dept__corps" data-reveal>
+            <p class="sv-dept__tete">
+              <span class="sv-dept__num">02</span>
+              <img src="../../assets/images/services/icon-conception.svg" alt="" class="sv-dept__icone">
+            </p>
+            <h2 class="sv-dept__titre">Architectural design</h2>
+            <p class="sv-dept__texte">
+            Architecture that is right: rooted in its site, sized for its
+            uses, restrained in its means. We draw everything — from the
+            site plan to the construction detail — and we stay on site
+            until the line on paper becomes concrete.
+            </p>
+            <ul class="sv-dept__liste" aria-label="Services — Architectural design">
+              <li><span>01</span>Sketch &amp; preliminary design</li>
+              <li><span>02</span>Building permit</li>
+              <li><span>03</span>Construction drawings &amp; details</li>
+              <li><span>04</span>Contractor tendering</li>
+              <li><span>05</span>Architectural site supervision</li>
+            </ul>
+            <a href="conception.html" class="sv-dept__lien">Explore the department <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="sv-dept" id="amenagements" data-dept="amenagements" data-stop>
+          <figure class="sv-dept__media" data-reveal>
+            <img src="../../assets/images/hero/hero-centre.jpg" alt="Interior design — mood image, project visuals to come" loading="lazy">
+          </figure>
+          <div class="sv-dept__corps" data-reveal>
+            <p class="sv-dept__tete">
+              <span class="sv-dept__num">03</span>
+              <img src="../../assets/images/services/icon-suivi.svg" alt="" class="sv-dept__icone">
+            </p>
+            <h2 class="sv-dept__titre">Interior design</h2>
+            <p class="sv-dept__texte">
+            Architecture does not stop at the façade. Materials, light,
+            bespoke furniture: we carry the project through to the very
+            last detail, for spaces that live up to the promise of the
+            building.
+            </p>
+            <ul class="sv-dept__liste" aria-label="Services — Interior design">
+              <li><span>01</span>Interior design &amp; space planning</li>
+              <li><span>02</span>Bespoke furniture</li>
+              <li><span>03</span>Materials &amp; finishes selection</li>
+              <li><span>04</span>FF&amp;E &amp; styling</li>
+              <li><span>05</span>Turnkey delivery</li>
+            </ul>
+            <a href="amenagements.html" class="sv-dept__lien">Explore the department <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode : les 5 étapes sur une frise. À l'arrivée du bloc, la ligne se
+       trace de gauche à droite et allume chaque étape en passant ; sur
+       mobile, frise verticale remplie au fil du défilement
+       (assets/js/services-methode.js).
+       TODO : texte de l'étape « Étudier » à valider avec le cabinet -->
+  <section class="sv-methode" aria-labelledby="sv-methode-titre" data-scene>
+    <div class="container sv-methode__inner">
+      <div class="sv-methode__tete">
+        <div>
+          <p class="statement__eyebrow statement__eyebrow--gauche sv-methode__eyebrow"><span>Our approach</span></p>
+          <h2 class="sv-methode__titre" id="sv-methode-titre">
+            <span class="statement__ligne"><span class="page-hero__outline">Five steps,</span></span>
+            <span class="statement__ligne"><span class="page-hero__fill">one standard<span class="page-hero__dot">.</span></span></span>
+          </h2>
+        </div>
+        <p class="sv-methode__intro">
+          A proven process, with the same milestones for every project —
+          whatever its scale. You always know where yours stands.
+        </p>
+      </div>
+
+      <ol class="sv-methode__etapes" data-methode>
+        <li class="sv-etape">
+          <span class="sv-etape__point" aria-hidden="true"></span>
+          <p class="sv-etape__num" aria-hidden="true">01</p>
+          <h3 class="sv-etape__titre">Listen</h3>
+          <p class="sv-etape__texte">Understanding the brief, the site, the budget.</p>
+        </li>
+        <li class="sv-etape">
+          <span class="sv-etape__point" aria-hidden="true"></span>
+          <p class="sv-etape__num" aria-hidden="true">02</p>
+          <h3 class="sv-etape__titre">Design</h3>
+          <p class="sv-etape__texte">From first sketch to construction detail.</p>
+        </li>
+        <li class="sv-etape">
+          <span class="sv-etape__point" aria-hidden="true"></span>
+          <p class="sv-etape__num" aria-hidden="true">03</p>
+          <h3 class="sv-etape__titre">Engineer</h3>
+          <p class="sv-etape__texte">Technical studies, costing, permits.</p>
+        </li>
+        <li class="sv-etape">
+          <span class="sv-etape__point" aria-hidden="true"></span>
+          <p class="sv-etape__num" aria-hidden="true">04</p>
+          <h3 class="sv-etape__titre">Supervise</h3>
+          <p class="sv-etape__texte">Site management: quality, timing, costs.</p>
+        </li>
+        <li class="sv-etape">
+          <span class="sv-etape__point" aria-hidden="true"></span>
+          <p class="sv-etape__num" aria-hidden="true">05</p>
+          <h3 class="sv-etape__titre">Deliver</h3>
+          <p class="sv-etape__texte">Handover, warranties, ongoing support.</p>
+        </li>
+      </ol>
+
+      <a href="methode.html" class="sv-methode__lien">See our approach in detail <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- Pourquoi Grey Concrete : trois engagements en lignes éditoriales.
+       Chaque ligne se dessine en entrant à l'écran (filet tracé de gauche à
+       droite, puis numéro, titre et texte) ; au survol, un voile clair la
+       balaie. -->
+  <section class="sv-pourquoi" aria-labelledby="sv-pourquoi-titre" data-scene>
+    <div class="container">
+      <div class="sv-pourquoi__tete">
+        <p class="statement__eyebrow statement__eyebrow--gauche sv-pourquoi__eyebrow"><span>Our commitments</span></p>
+        <h2 class="sv-pourquoi__titre-section" id="sv-pourquoi-titre">
+          <span class="statement__ligne"><span class="page-hero__outline">Why</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">Grey Concrete<span class="page-hero__dot">.</span></span></span>
+        </h2>
+      </div>
+
+      <ol class="sv-pourquoi__liste">
+        <li class="sv-pourquoi__ligne" data-reveal>
+          <span class="sv-pourquoi__num" aria-hidden="true">01</span>
+          <h3 class="sv-pourquoi__titre">A single point of contact</h3>
+          <p class="sv-pourquoi__texte">
+            From land to delivery, one team carries your project. Nothing
+            lost along the way, no responsibility diluted across ten
+            different parties.
+          </p>
+        </li>
+        <li class="sv-pourquoi__ligne" data-reveal>
+          <span class="sv-pourquoi__num" aria-hidden="true">02</span>
+          <h3 class="sv-pourquoi__titre">Local roots &amp; high standards</h3>
+          <p class="sv-pourquoi__texte">
+            Rooted in Dakar, international in our standards: local
+            materials, with design and management practices on a par with
+            the best.
+          </p>
+        </li>
+        <li class="sv-pourquoi__ligne" data-reveal>
+          <span class="sv-pourquoi__num" aria-hidden="true">03</span>
+          <h3 class="sv-pourquoi__titre">Promises kept</h3>
+          <p class="sv-pourquoi__texte">
+            Timing, costs, quality: every commitment is written into the
+            contract, tracked and made visible. You always know where your
+            project stands.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- @inclure:footer -->
+  <footer class="footer">
+    <div class="footer__inner container">
+
+      <!-- Invitation : le footer est la dernière chance de convertir la visite en conversation -->
+      <div class="footer__cta">
+        <p class="statement__eyebrow statement__eyebrow--gauche footer__eyebrow" data-reveal><span>Have a project in mind?</span></p>
+        <div class="footer__cta-row">
+          <a href="contact.html" class="footer__cta-link" data-reveal="fade">
+            <span class="footer__cta-text">
+              <span class="statement__ligne"><span class="footer__cta-outline">Together</span></span>
+              <span class="statement__ligne"><span class="footer__cta-fill">Let's design your project<span class="footer__cta-dot">.</span></span></span>
+            </span>
+            <span class="footer__cta-circle" aria-hidden="true"><span>→</span></span>
+          </a>
+          <div class="footer__stat" data-reveal>
+            <p class="footer__stat-number" data-count-to="60">0</p>
+            <p class="footer__stat-label">Projects</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__grid" data-reveal>
+        <div class="footer__col footer__col--brand">
+          <img src="../../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
+          <p class="footer__tagline">Real estate development, architecture and interior design in Dakar — from the first sketch to the handover of the keys.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Site map">
+          <p class="footer__col-title">Navigation</p>
+          <ul class="footer__list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="le-cabinet.html">The firm</a></li>
+            <li><a href="projets.html">Projects</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="methode.html">Our approach</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Our departments">
+          <p class="footer__col-title">Departments</p>
+          <ul class="footer__list">
+            <li><a href="developpement.html">Development</a></li>
+            <li><a href="conception.html">Architecture</a></li>
+            <li><a href="amenagements.html">Interiors</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Contact</p>
+          <!-- TODO : email et téléphone à confirmer avec le cabinet -->
+          <address class="footer__address">
+            <p>Dakar, Senegal</p>
+            <p><a href="mailto:contact@greyconcrete.group">contact@greyconcrete.group</a></p>
+            <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
+          </address>
+          <div class="footer__socials">
+            <!-- TODO : URL de la page LinkedIn à renseigner (lien masqué ci-dessous) -->
+            <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer" aria-label="Grey Concrete on Instagram (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <!-- LinkedIn masqué tant que l'URL de la page n'est pas connue :
+            <a href="URL_LINKEDIN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="7.6" y1="10.2" x2="7.6" y2="17"/><circle cx="7.6" cy="6.8" r="1" fill="currentColor" stroke="none"/><path d="M11.4 17v-4.3c0-1.6 1.2-2.6 2.6-2.6s2.4 1 2.4 2.6V17"/><line x1="11.4" y1="10.2" x2="11.4" y2="17"/></svg>LinkedIn</a> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature : le wordmark géant en contour, qui se fond vers le bas ;
+           un reflet de lumière le traverse de temps en temps -->
+      <div class="footer__wordmark" aria-hidden="true" data-reveal="fade">
+        <span>Greyconcrete</span>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Grey Concrete — All rights reserved</p>
+        <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Senegal</p>
+        <nav class="footer__legal-links" aria-label="Legal information">
+          <a href="mentions-legales.html" class="footer__legal">Legal notice</a>
+          <a href="confidentialite.html" class="footer__legal">Privacy</a>
+          <button type="button" class="footer__legal footer__top" data-scroll-top>Back to top <span aria-hidden="true">↑</span></button>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant (assets/js/whatsapp.js) : apparaît après le
+       premier écran, s'efface au bas du pied de page.
+       TODO : remplacer 221770000000 par le vrai numéro WhatsApp du cabinet
+       (indicatif + numéro, sans « + » ni espaces) — ici et sur contact.html. -->
+  <a class="wa" href="https://wa.me/221770000000?text=Hello%20Grey%20Concrete%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Message Grey Concrete on WhatsApp (new tab)">
+    <span class="wa__label" aria-hidden="true">Message us on WhatsApp</span>
+    <span class="wa__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+  </a>
+  <!-- @/inclure -->
+
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

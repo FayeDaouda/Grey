@@ -2,88 +2,198 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- JS disponible : active les animations d'apparition. Filet de sécurité :
+       si les modules ne démarrent pas en 6 s (window.gcPret, posé par main.js),
+       .js est retiré et tout le contenu s'affiche sans animation. -->
+  <script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.gcPret)h.classList.remove('js')},6000)})(document.documentElement)</script>
+
+  <!-- @inclure:tete -->
+  <link rel="preload" href="../assets/fonts/a-space-demo/A-Space%20Bold%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/a-space-demo/A-Space%20Regular%20Demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/roboto/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../assets/images/identite/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../assets/images/identite/favicon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/images/identite/favicon/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="le-cabinet.html">
+  <link rel="alternate" hreflang="en" href="../en/pages/le-cabinet.html">
+  <link rel="alternate" hreflang="x-default" href="le-cabinet.html">
+  <!-- @/inclure -->
+
   <title>Le Cabinet — Grey Concrete</title>
   <meta name="description" content="Grey Concrete, cabinet de développement immobilier, d'architecture et d'aménagement intérieur à Dakar — vision, histoire, équipe et partenaires.">
 
-  <!-- Google Fonts : Space Grotesk (titres) · Poppins (sous-titres) · Roboto (corps de texte) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Grey Concrete">
+  <meta property="og:title" content="Le Cabinet — Grey Concrete">
+  <meta property="og:description" content="Grey Concrete, cabinet de développement immobilier, d'architecture et d'aménagement intérieur à Dakar — vision, histoire, équipe et partenaires.">
+  <meta property="og:image" content="../assets/images/partage/cabinet.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
 
   <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="page-flow">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
+  <!-- @inclure:nav -->
   <nav class="nav nav--page">
     <a href="../index.html" class="nav__logo">
       <img src="../assets/images/identite/logo-grey.png" alt="Grey Concrete" class="nav__logo-img">
     </a>
 
     <div class="nav__links">
-      <a href="../index.html">Accueil</a>
-      <span class="nav__divider"></span>
-      <a href="le-cabinet.html">À propos</a>
+      <a href="le-cabinet.html" class="is-active" aria-current="page">Le cabinet</a>
       <span class="nav__divider"></span>
       <a href="projets.html">Nos projets</a>
       <span class="nav__divider"></span>
       <a href="services.html">Nos services</a>
       <span class="nav__divider"></span>
       <a href="contact.html">Contact</a>
+
+      <!-- Menu mobile seulement (masqué sur ordinateur) : départements, méthode
+           et contacts directs. Aucun bloc div imbriqué ici : tools/assembler.py
+           repère la fin des liens à la première fermeture de div.
+           TODO : numéro de téléphone / WhatsApp à confirmer (comme le pied de page). -->
+      <p class="nav__sub-title">Nos départements</p>
+      <ul class="nav__sub" role="list">
+        <li><a href="developpement.html">Développement</a></li>
+        <li><a href="conception.html">Conception</a></li>
+        <li><a href="amenagements.html">Aménagements</a></li>
+        <li><a href="methode.html">Notre méthode</a></li>
+      </ul>
+      <p class="nav__contact">
+        <a href="tel:+221770000000">Appeler</a>
+        <a href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (nouvel onglet)</span></a>
+      </p>
     </div>
 
-    <span class="nav__bars" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </span>
+    <!-- Langue : la même page en français / en anglais (jetons le-cabinet.html ../en/pages/le-cabinet.html) -->
+    <div class="nav__droite">
+      <div class="nav__langues" role="group" aria-label="Langue du site">
+        <a href="le-cabinet.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">FR</a>
+        <span aria-hidden="true">/</span>
+        <a href="../en/pages/le-cabinet.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+
+      <span class="nav__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </span>
+    </div>
 
     <button class="nav__toggle" aria-label="Ouvrir le menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
+  <!-- @/inclure -->
 
-  <header class="page-hero">
-    <div class="container">
-      <p class="page-hero__eyebrow" data-reveal>À propos — Dakar, Sénégal</p>
+  <main id="contenu" tabindex="-1">
 
-      <h1 class="page-hero__title" data-reveal>
-        <span class="page-hero__outline">Le</span>
-        <span class="page-hero__fill">cabinet<span class="page-hero__dot">.</span></span>
-      </h1>
+  <!-- Ouverture plein écran : titre et présentation à gauche, une réalisation
+       en grand à droite (rideau qui se lève au chargement) -->
+  <header class="page-hero cab-hero">
+    <div class="container cab-hero__inner">
+      <div class="cab-hero__body">
+        <p class="statement__eyebrow statement__eyebrow--gauche cab-hero__eyebrow"><span>Le cabinet — Dakar, Sénégal</span></p>
 
-      <div class="page-hero__row" data-reveal>
-        <p class="page-hero__intro">
+        <h1 class="cab-hero__title">
+          <span class="statement__ligne"><span class="page-hero__outline">Le</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">cabinet<span class="page-hero__dot">.</span></span></span>
+        </h1>
+
+        <span class="cab-hero__filet" aria-hidden="true"></span>
+
+        <p class="cab-hero__intro">
           Grey Concrete réunit sous un même toit le développement immobilier,
           la conception architecturale et l'aménagement intérieur. Une chaîne
           de valeur complète, une seule exigence : la justesse.
         </p>
+
+        <ul class="cab-hero__metiers" aria-label="Nos trois métiers">
+          <li><span class="cab-hero__num">01</span>Développement</li>
+          <li><span class="cab-hero__num">02</span>Conception</li>
+          <li><span class="cab-hero__num">03</span>Aménagement</li>
+        </ul>
       </div>
+
+      <figure class="cab-hero__media">
+        <span class="cab-hero__frame">
+          <img src="../assets/images/projets/tour-corniche-2.jpg" alt="Tour Corniche Ouest, Dakar — une réalisation Grey Concrete" fetchpriority="high">
+        </span>
+        <figcaption class="cab-hero__caption">
+          <span>Tour Corniche Ouest</span>
+          <span>Dakar — 2026</span>
+        </figcaption>
+      </figure>
     </div>
+
+    <button class="statement__scroll cab-hero__scroll" type="button" data-scroll-cue aria-label="Défiler vers notre vision">
+      <span class="statement__scroll-label">Notre vision</span>
+      <span class="statement__scroll-track"></span>
+    </button>
   </header>
 
-  <!-- Manifeste : la vision en une phrase, beaucoup d'air -->
-  <section class="manifesto">
-    <div class="container">
-      <p class="manifesto__eyebrow" data-reveal>Notre vision</p>
-      <p class="manifesto__text" data-reveal>
-        <span class="manifesto__fill">Concevoir l'espace,</span>
-        <span class="manifesto__outline">concrétiser la valeur.</span>
-      </p>
+  <!-- Notre vision : la phrase-manifeste seule à l'écran. « Concrétiser la
+       valeur » naît en contour (le projet sur le papier) puis se remplit de
+       béton (le projet réalisé). Trame d'architecte en fond. -->
+  <section class="cab-vision" data-scene aria-labelledby="vision-titre">
+    <div class="cab-vision__trame" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
     </div>
+
+    <div class="container cab-vision__inner">
+      <p class="statement__eyebrow cab-vision__eyebrow"><span>Notre vision</span></p>
+      <h2 class="cab-vision__texte" id="vision-titre">
+        <span class="statement__ligne"><span class="manifesto__fill">Concevoir l'espace,</span></span>
+        <span class="statement__ligne"><span class="cab-vision__concret" data-texte="concrétiser la valeur.">concrétiser la valeur.</span></span>
+      </h2>
+    </div>
+
+    <button class="statement__scroll cab-vision__scroll" type="button" data-scroll-cue aria-label="Défiler vers notre histoire">
+      <span class="statement__scroll-label">Notre histoire</span>
+      <span class="statement__scroll-track"></span>
+    </button>
   </section>
 
-  <!-- Histoire + chiffres clés -->
-  <section class="story">
-    <div class="container">
-      <div class="story__grid">
-        <div class="story__body" data-reveal>
-          <h2 class="story__heading">Un cabinet, une ambition</h2>
-          <!-- TODO : récit à valider avec le cabinet (année de fondation, parcours réel) -->
+  <!-- Notre histoire : un écran éditorial. Photo à gauche (en alternance
+       avec l'ouverture), récit à droite — chapeau puis deux colonnes —,
+       chiffres clés en pied d'écran qui comptent à l'arrivée. -->
+  <section class="cab-story" data-scene aria-labelledby="histoire-titre">
+    <div class="container cab-story__inner">
+      <figure class="cab-story__media">
+        <span class="cab-story__frame">
+          <img src="../assets/images/hero/hero-fond.jpg" alt="Galerie de portiques en béton, lumière rasante" loading="lazy">
+        </span>
+        <figcaption class="cab-story__caption">Dakar, Sénégal</figcaption>
+      </figure>
+
+      <div class="cab-story__body">
+        <p class="statement__eyebrow statement__eyebrow--gauche cab-story__eyebrow"><span>Notre histoire</span></p>
+
+        <h2 class="cab-story__title" id="histoire-titre">
+          <span class="statement__ligne"><span class="page-hero__outline">Un cabinet,</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">une ambition<span class="page-hero__dot">.</span></span></span>
+        </h2>
+
+        <!-- TODO : récit à valider avec le cabinet (année de fondation, parcours réel) -->
+        <p class="cab-story__lead">
+          Né à Dakar, Grey Concrete est parti d'une conviction : les villes
+          africaines méritent une architecture qui leur ressemble — précise,
+          durable, sans emprunt ni imitation.
+        </p>
+
+        <div class="cab-story__cols">
           <p>
-            Né à Dakar, Grey Concrete est parti d'une conviction : les villes
-            africaines méritent une architecture qui leur ressemble — précise,
-            durable, sans emprunt ni imitation. Ni tour de verre importée,
-            ni pastiche : une écriture contemporaine ancrée dans le climat,
-            les matériaux et les usages du continent.
+            Ni tour de verre importée, ni pastiche : une écriture contemporaine
+            ancrée dans le climat, les matériaux et les usages du continent.
+            Aujourd'hui, Grey Concrete dessine l'héritage d'un continent en
+            émergence — un projet à la fois.
           </p>
           <p>
             En intégrant le développement, la conception et l'aménagement au
@@ -91,197 +201,268 @@
             la chaîne : du foncier à la poignée de porte, une seule vision
             porte le projet, sans dilution.
           </p>
-          <p>
-            Aujourd'hui, Grey Concrete dessine l'héritage d'un continent en
-            émergence — un projet à la fois.
-          </p>
         </div>
-
-        <figure class="story__media" data-reveal>
-          <img src="../assets/images/hero/hero-fond.jpg" alt="Architecture en béton signée Grey Concrete" loading="lazy">
-        </figure>
       </div>
 
       <!-- TODO : chiffres à confirmer avec le cabinet -->
-      <dl class="story__stats" data-reveal data-reveal-group>
-        <div class="story__stat" data-reveal>
-          <dt class="story__stat-label">Projets livrés</dt>
-          <dd class="story__stat-number"><span data-count-to="60">0</span></dd>
+      <dl class="cab-story__stats">
+        <div class="cab-story__stat">
+          <dt>Projets livrés</dt>
+          <dd data-count-to="60">60</dd>
         </div>
-        <div class="story__stat" data-reveal>
-          <dt class="story__stat-label">M² conçus &amp; livrés</dt>
-          <dd class="story__stat-number"><span data-count-to="45000">0</span></dd>
+        <div class="cab-story__stat">
+          <dt>M² conçus &amp; livrés</dt>
+          <dd data-count-to="45000">45 000</dd>
         </div>
-        <div class="story__stat" data-reveal>
-          <dt class="story__stat-label">Experts &amp; partenaires</dt>
-          <dd class="story__stat-number"><span data-count-to="25">0</span></dd>
+        <div class="cab-story__stat">
+          <dt>Experts &amp; partenaires</dt>
+          <dd data-count-to="25">25</dd>
         </div>
-        <div class="story__stat" data-reveal>
-          <dt class="story__stat-label">Départements intégrés</dt>
-          <dd class="story__stat-number"><span data-count-to="3">0</span></dd>
+        <div class="cab-story__stat">
+          <dt>Départements intégrés</dt>
+          <dd data-count-to="3">3</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- Les trois piliers -->
-  <section class="pillars">
-    <div class="container">
-      <h2 class="pillars__heading" data-reveal>Trois piliers, une chaîne de valeur</h2>
+  <!-- Trois piliers : la « chaîne de valeur » rendue visible. Un rail se
+       trace du foncier à la remise des clés ; les trois départements s'y
+       accrochent dans l'ordre, chacun sur son nœud. Vertical sur mobile. -->
+  <section class="cab-pillars" data-scene aria-labelledby="piliers-titre">
+    <div class="container cab-pillars__inner">
+      <div class="cab-pillars__head">
+        <p class="statement__eyebrow statement__eyebrow--gauche cab-pillars__eyebrow"><span>Nos départements</span></p>
+        <h2 class="cab-pillars__title" id="piliers-titre">
+          <span class="statement__ligne"><span class="page-hero__outline">Trois piliers,</span></span>
+          <span class="statement__ligne"><span class="page-hero__fill">une chaîne de valeur<span class="page-hero__dot">.</span></span></span>
+        </h2>
+      </div>
 
-      <div class="pillars__grid" data-reveal-group>
-        <a href="developpement.html" class="pillar" data-reveal>
-          <p class="pillar__number">I</p>
-          <div class="pillar__icon-frame">
-            <img src="../assets/images/services/icon-developpement.svg" alt="" class="pillar__icon">
-          </div>
-          <h3 class="pillar__title">Développement</h3>
-          <p class="pillar__text">
-            Identifier le foncier, structurer l'investissement, porter le
-            projet de la première étude à la livraison. Nous développons des
-            actifs pensés pour durer et prendre de la valeur.
-          </p>
-          <span class="pillar__link">Découvrir <span aria-hidden="true">→</span></span>
-        </a>
-
-        <a href="conception.html" class="pillar" data-reveal>
-          <p class="pillar__number">II</p>
-          <div class="pillar__icon-frame">
-            <img src="../assets/images/services/icon-conception.svg" alt="" class="pillar__icon">
-          </div>
-          <h3 class="pillar__title">Conception</h3>
-          <p class="pillar__text">
-            Dessiner des architectures justes : ancrées dans leur site,
-            dimensionnées pour leurs usages, sobres dans leurs moyens.
-            Du plan masse au détail d'exécution.
-          </p>
-          <span class="pillar__link">Découvrir <span aria-hidden="true">→</span></span>
-        </a>
-
-        <a href="amenagements.html" class="pillar" data-reveal>
-          <p class="pillar__number">III</p>
-          <div class="pillar__icon-frame">
-            <!-- TODO : confirmer l'icône dédiée aux aménagements (casque = "suivi") -->
-            <img src="../assets/images/services/icon-suivi.svg" alt="" class="pillar__icon">
-          </div>
-          <h3 class="pillar__title">Aménagements</h3>
-          <p class="pillar__text">
-            Prolonger l'architecture jusqu'à l'intérieur : matériaux,
-            lumière, mobilier sur mesure. Des espaces habités qui tiennent
-            la promesse de la façade.
-          </p>
-          <span class="pillar__link">Découvrir <span aria-hidden="true">→</span></span>
-        </a>
+      <div class="cab-pillars__chaine">
+        <p class="cab-pillars__borne cab-pillars__borne--debut" aria-hidden="true">Foncier</p>
+        <ol class="cab-pillars__list">
+          <li class="cab-pillar">
+            <a href="developpement.html" class="cab-pillar__link">
+              <span class="cab-pillar__noeud" aria-hidden="true"></span>
+              <span class="cab-pillar__top">
+                <img src="../assets/images/services/icon-developpement.svg" alt="" class="cab-pillar__icon">
+                <span class="cab-pillar__num" aria-hidden="true">01</span>
+              </span>
+              <h3 class="cab-pillar__title">Développement</h3>
+              <p class="cab-pillar__text">
+                Identifier le foncier, structurer l'investissement, porter le
+                projet de la première étude à la livraison. Nous développons des
+                actifs pensés pour durer et prendre de la valeur.
+              </p>
+              <span class="cab-pillar__more">Découvrir <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="cab-pillar">
+            <a href="conception.html" class="cab-pillar__link">
+              <span class="cab-pillar__noeud" aria-hidden="true"></span>
+              <span class="cab-pillar__top">
+                <img src="../assets/images/services/icon-conception.svg" alt="" class="cab-pillar__icon">
+                <span class="cab-pillar__num" aria-hidden="true">02</span>
+              </span>
+              <h3 class="cab-pillar__title">Conception</h3>
+              <p class="cab-pillar__text">
+                Dessiner des architectures justes : ancrées dans leur site,
+                dimensionnées pour leurs usages, sobres dans leurs moyens.
+                Du plan masse au détail d'exécution.
+              </p>
+              <span class="cab-pillar__more">Découvrir <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li class="cab-pillar">
+            <a href="amenagements.html" class="cab-pillar__link">
+              <span class="cab-pillar__noeud" aria-hidden="true"></span>
+              <span class="cab-pillar__top">
+                <!-- TODO : confirmer l'icône dédiée aux aménagements (casque = "suivi") -->
+                <img src="../assets/images/services/icon-suivi.svg" alt="" class="cab-pillar__icon">
+                <span class="cab-pillar__num" aria-hidden="true">03</span>
+              </span>
+              <h3 class="cab-pillar__title">Aménagements</h3>
+              <p class="cab-pillar__text">
+                Prolonger l'architecture jusqu'à l'intérieur : matériaux,
+                lumière, mobilier sur mesure. Des espaces habités qui tiennent
+                la promesse de la façade.
+              </p>
+              <span class="cab-pillar__more">Découvrir <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ol>
+        <p class="cab-pillars__borne cab-pillars__borne--fin" aria-hidden="true">Remise des clés <span>→</span></p>
       </div>
     </div>
   </section>
 
-  <!-- L'équipe -->
-  <section class="team">
-    <div class="container">
-      <h2 class="team__heading" data-reveal>L'équipe</h2>
-      <p class="team__intro" data-reveal>
-        Architectes, ingénieurs, développeurs et designers : une équipe
-        resserrée, des partenaires choisis.
-      </p>
-
-      <!-- TODO : noms, rôles, bios et photos réels (assets/images/equipe/ +
-           profils dans assets/js/team-modal.js) — clic = pop-up profil -->
-      <div class="team__grid" data-reveal-group>
-        <button type="button" class="team-card" data-member="directeur-general" data-reveal>
-          <span class="team-card__photo" aria-hidden="true">
-            <span class="team-card__mono">GC</span>
-            <span class="team-card__cta">Voir le profil <span>+</span></span>
-          </span>
-          <span class="team-card__name">Prénom Nom</span>
-          <span class="team-card__role">Fondateur — Directeur général</span>
-        </button>
-        <button type="button" class="team-card" data-member="direction-conception" data-reveal>
-          <span class="team-card__photo" aria-hidden="true">
-            <span class="team-card__mono">GC</span>
-            <span class="team-card__cta">Voir le profil <span>+</span></span>
-          </span>
-          <span class="team-card__name">Prénom Nom</span>
-          <span class="team-card__role">Direction de la conception</span>
-        </button>
-        <button type="button" class="team-card" data-member="direction-developpement" data-reveal>
-          <span class="team-card__photo" aria-hidden="true">
-            <span class="team-card__mono">GC</span>
-            <span class="team-card__cta">Voir le profil <span>+</span></span>
-          </span>
-          <span class="team-card__name">Prénom Nom</span>
-          <span class="team-card__role">Direction du développement</span>
-        </button>
-        <button type="button" class="team-card" data-member="responsable-amenagements" data-reveal>
-          <span class="team-card__photo" aria-hidden="true">
-            <span class="team-card__mono">GC</span>
-            <span class="team-card__cta">Voir le profil <span>+</span></span>
-          </span>
-          <span class="team-card__name">Prénom Nom</span>
-          <span class="team-card__role">Responsable des aménagements</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partenaires -->
-  <section class="partners">
-    <div class="container">
-      <p class="partners__heading" data-reveal>Ils nous font confiance</p>
-      <!-- TODO : logos placeholder (assets/images/partenaires/) — remplacer par les
-           logos officiels des partenaires, en version blanche de préférence
-           (le filtre CSS force le blanc de toute façon) -->
-      <div class="partners__marquee" data-reveal>
-        <div class="marquee__track">
-          <img src="../assets/images/partenaires/opal-plus.svg" alt="Opal+" class="partners__logo-img">
-          <img src="../assets/images/partenaires/cognac.svg" alt="Cognac" class="partners__logo-img">
-          <img src="../assets/images/partenaires/sahel-ciments.svg" alt="Sahel Ciments" class="partners__logo-img">
-          <img src="../assets/images/partenaires/baobab-capital.svg" alt="Baobab Capital" class="partners__logo-img">
-          <img src="../assets/images/partenaires/atlantik-btp.svg" alt="Atlantik BTP" class="partners__logo-img">
-          <img src="../assets/images/partenaires/nio-far-studio.svg" alt="Nio Far Studio" class="partners__logo-img">
-          <!-- Second jeu, décoratif : permet la boucle sans couture -->
-          <img src="../assets/images/partenaires/opal-plus.svg" alt="" aria-hidden="true" class="partners__logo-img">
-          <img src="../assets/images/partenaires/cognac.svg" alt="" aria-hidden="true" class="partners__logo-img">
-          <img src="../assets/images/partenaires/sahel-ciments.svg" alt="" aria-hidden="true" class="partners__logo-img">
-          <img src="../assets/images/partenaires/baobab-capital.svg" alt="" aria-hidden="true" class="partners__logo-img">
-          <img src="../assets/images/partenaires/atlantik-btp.svg" alt="" aria-hidden="true" class="partners__logo-img">
-          <img src="../assets/images/partenaires/nio-far-studio.svg" alt="" aria-hidden="true" class="partners__logo-img">
+  <!-- L'équipe : en-tête éditorial (titre à gauche, présentation à droite),
+       quatre portraits en noir et blanc qui reprennent leurs couleurs au
+       survol ; un clic ouvre le profil (assets/js/team-modal.js, via
+       data-member). Piste au doigt sur mobile avec compteur. -->
+  <section class="cab-team" data-scene aria-labelledby="equipe-titre">
+    <div class="container cab-team__inner">
+      <div class="cab-team__head">
+        <div>
+          <p class="statement__eyebrow statement__eyebrow--gauche cab-team__eyebrow"><span>L'équipe</span></p>
+          <h2 class="cab-team__title" id="equipe-titre">
+            <span class="statement__ligne"><span class="page-hero__outline">Les visages</span></span>
+            <span class="statement__ligne"><span class="page-hero__fill">du cabinet<span class="page-hero__dot">.</span></span></span>
+          </h2>
         </div>
+        <p class="cab-team__intro">
+          Architectes, ingénieurs, développeurs et designers : une équipe
+          resserrée, des partenaires choisis.
+        </p>
+      </div>
+
+      <!-- TODO : noms complets et bios encore à recevoir (ici + assets/js/team-modal.js) —
+           rôles confirmés, photos posées (assets/images/equipe/). -->
+      <ul class="cab-team__grid" data-swipe role="list">
+        <li class="cab-member">
+          <button type="button" class="cab-member__card" data-member="architecte">
+            <span class="cab-member__photo">
+              <span class="cab-member__mono" aria-hidden="true">GC</span>
+              <img src="../assets/images/equipe/architecte.jpg" alt="" loading="lazy" data-optionnelle>
+              <span class="cab-member__plus" aria-hidden="true"></span>
+            </span>
+            <span class="cab-member__meta">
+              <span class="cab-member__num" aria-hidden="true">01</span>
+              <span class="cab-member__name">Prénom Nom</span>
+              <span class="cab-member__role">Architecte</span>
+              <span class="cab-member__cta">Voir le profil</span>
+            </span>
+          </button>
+        </li>
+        <li class="cab-member">
+          <button type="button" class="cab-member__card" data-member="responsable-rh">
+            <span class="cab-member__photo">
+              <span class="cab-member__mono" aria-hidden="true">GC</span>
+              <img src="../assets/images/equipe/responsable-rh.jpg" alt="" loading="lazy" data-optionnelle>
+              <span class="cab-member__plus" aria-hidden="true"></span>
+            </span>
+            <span class="cab-member__meta">
+              <span class="cab-member__num" aria-hidden="true">02</span>
+              <span class="cab-member__name">Prénom Nom</span>
+              <span class="cab-member__role">Responsable Ressources Humaines</span>
+              <span class="cab-member__cta">Voir le profil</span>
+            </span>
+          </button>
+        </li>
+        <li class="cab-member">
+          <button type="button" class="cab-member__card" data-member="infographie-motion-design">
+            <span class="cab-member__photo">
+              <span class="cab-member__mono" aria-hidden="true">GC</span>
+              <img src="../assets/images/equipe/infographie-motion-design.jpg" alt="" loading="lazy" data-optionnelle>
+              <span class="cab-member__plus" aria-hidden="true"></span>
+            </span>
+            <span class="cab-member__meta">
+              <span class="cab-member__num" aria-hidden="true">03</span>
+              <span class="cab-member__name">Prénom Nom</span>
+              <span class="cab-member__role">Infographiste — Motion Designer</span>
+              <span class="cab-member__cta">Voir le profil</span>
+            </span>
+          </button>
+        </li>
+        <li class="cab-member">
+          <button type="button" class="cab-member__card" data-member="logistique">
+            <span class="cab-member__photo">
+              <span class="cab-member__mono" aria-hidden="true">GC</span>
+              <img src="../assets/images/equipe/logistique.jpg" alt="" loading="lazy" data-optionnelle>
+              <span class="cab-member__plus" aria-hidden="true"></span>
+            </span>
+            <span class="cab-member__meta">
+              <span class="cab-member__num" aria-hidden="true">04</span>
+              <span class="cab-member__name">Prénom Nom</span>
+              <span class="cab-member__role">Responsable Logistique</span>
+              <span class="cab-member__cta">Voir le profil</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="swipe-progress" data-swipe-progress aria-hidden="true">
+        <span class="swipe-progress__count"><span data-swipe-current>01</span> / <span data-swipe-total>04</span></span>
+        <span class="swipe-progress__bar"><span class="swipe-progress__fill" data-swipe-bar></span></span>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="footer__inner container">
+  <!-- Un projet en tête : écran de clôture avant le footer. En haut, la
+       preuve (partenaires, bandeau entre deux filets) ; en bas, la question
+       et l'invitation à nous écrire. En fond, une maquette posée sur ses
+       plans (le projet avant le chantier), assombrie, qui avance doucement. -->
+  <section class="cab-final" data-scene aria-labelledby="final-titre">
+    <div class="cab-final__fond" aria-hidden="true">
+      <img src="../assets/images/cabinet/maquette-plans.jpg" alt="" loading="lazy">
+    </div>
 
-      <div class="footer__cta">
-        <p class="footer__eyebrow" data-reveal>Un projet en tête ?</p>
-        <a href="contact.html" class="footer__cta-link" data-reveal>
+    <div class="container cab-final__inner">
+      <div class="cab-final__partners">
+        <!-- @inclure:partenaires -->
+      <p class="partners__heading" data-reveal>Ils nous font confiance</p>
+      <div class="partners__marquee" data-reveal>
+        <ul class="marquee__track partners__track" role="list">
+          <li class="partner"><span class="partner__name">Opal+</span></li>
+          <li class="partner"><span class="partner__name">Cognac</span></li>
+          <li class="partner"><span class="partner__name">Sahel Ciments</span></li>
+          <li class="partner"><span class="partner__name">Baobab Capital</span></li>
+          <li class="partner"><span class="partner__name">Atlantik BTP</span></li>
+          <li class="partner"><span class="partner__name">Nio Far Studio</span></li>
+          <!-- Second jeu, décoratif : permet la boucle sans couture -->
+          <li class="partner" aria-hidden="true"><span class="partner__name">Opal+</span></li>
+          <li class="partner" aria-hidden="true"><span class="partner__name">Cognac</span></li>
+          <li class="partner" aria-hidden="true"><span class="partner__name">Sahel Ciments</span></li>
+          <li class="partner" aria-hidden="true"><span class="partner__name">Baobab Capital</span></li>
+          <li class="partner" aria-hidden="true"><span class="partner__name">Atlantik BTP</span></li>
+          <li class="partner" aria-hidden="true"><span class="partner__name">Nio Far Studio</span></li>
+        </ul>
+      </div>
+
+        <!-- @/inclure -->
+      </div>
+
+      <div class="cab-final__cta">
+        <div class="cab-final__top">
+          <p class="statement__eyebrow statement__eyebrow--gauche cab-final__eyebrow" id="final-titre"><span>Un projet en tête ?</span></p>
+          <div class="footer__stat cab-final__stat">
+            <p class="footer__stat-number" data-count-to="60">0</p>
+            <p class="footer__stat-label">Projets</p>
+          </div>
+        </div>
+
+        <a href="contact.html" class="footer__cta-link cab-final__link">
           <span class="footer__cta-text">
-            <span class="footer__cta-outline">Concevons</span>
-            <span class="footer__cta-fill">ensemble<span class="footer__cta-dot">.</span></span>
+            <span class="statement__ligne"><span class="footer__cta-outline">Ensemble</span></span>
+            <span class="statement__ligne"><span class="footer__cta-fill">Concevons votre projet<span class="footer__cta-dot">.</span></span></span>
           </span>
-          <span class="footer__cta-arrow" aria-hidden="true">→</span>
+          <span class="footer__cta-circle" aria-hidden="true"><span>→</span></span>
         </a>
       </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- @inclure:footer compact -->
+  <footer class="footer footer--compact">
+    <div class="footer__inner container">
 
       <div class="footer__grid" data-reveal>
         <div class="footer__col footer__col--brand">
           <img src="../assets/images/identite/logo-footer.png" alt="Grey Concrete" class="footer__brand-img" loading="lazy">
-          <p class="footer__text">
-            Cabinet de développement immobilier, d'architecture et
-            d'aménagement intérieur. Nous dessinons l'héritage d'un
-            continent en émergence.
-          </p>
+          <p class="footer__tagline">Développement immobilier, architecture et aménagement intérieur à Dakar — du premier trait à la remise des clés.</p>
         </div>
 
         <nav class="footer__col" aria-label="Plan du site">
           <p class="footer__col-title">Navigation</p>
           <ul class="footer__list">
             <li><a href="../index.html">Accueil</a></li>
-            <li><a href="le-cabinet.html">À propos</a></li>
+            <li><a href="le-cabinet.html">Le cabinet</a></li>
             <li><a href="projets.html">Nos projets</a></li>
             <li><a href="services.html">Nos services</a></li>
+            <li><a href="methode.html">Notre méthode</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
@@ -292,7 +473,6 @@
             <li><a href="developpement.html">Développement</a></li>
             <li><a href="conception.html">Conception</a></li>
             <li><a href="amenagements.html">Aménagements</a></li>
-            <li><a href="methode.html">Notre méthode</a></li>
           </ul>
         </nav>
 
@@ -301,29 +481,46 @@
           <!-- TODO : email et téléphone à confirmer avec le cabinet -->
           <address class="footer__address">
             <p>Dakar, Sénégal</p>
-            <p><a href="mailto:contact@greyconcrete.sn">contact@greyconcrete.sn</a></p>
+            <p><a href="mailto:contact@greyconcrete.group">contact@greyconcrete.group</a></p>
             <p><a href="tel:+221770000000">+221 77 000 00 00</a></p>
           </address>
           <div class="footer__socials">
-            <!-- TODO : URLs des réseaux à renseigner -->
-            <a href="#" rel="noopener">Instagram</a>
-            <a href="#" rel="noopener">LinkedIn</a>
+            <!-- TODO : URL de la page LinkedIn à renseigner (lien masqué ci-dessous) -->
+            <a href="https://www.instagram.com/grey_concrete_group/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Grey Concrete (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <!-- LinkedIn masqué tant que l'URL de la page n'est pas connue :
+            <a href="URL_LINKEDIN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="7.6" y1="10.2" x2="7.6" y2="17"/><circle cx="7.6" cy="6.8" r="1" fill="currentColor" stroke="none"/><path d="M11.4 17v-4.3c0-1.6 1.2-2.6 2.6-2.6s2.4 1 2.4 2.6V17"/><line x1="11.4" y1="10.2" x2="11.4" y2="17"/></svg>LinkedIn</a> -->
           </div>
         </div>
       </div>
 
-      <div class="footer__wordmark" aria-hidden="true">
+      <!-- Signature : le wordmark géant en contour, qui se fond vers le bas ;
+           un reflet de lumière le traverse de temps en temps -->
+      <div class="footer__wordmark" aria-hidden="true" data-reveal="fade">
         <span>Greyconcrete</span>
       </div>
 
       <div class="footer__bottom">
         <p>© 2026 Grey Concrete — Tous droits réservés</p>
         <p class="footer__coords">14.6928° N — 17.4467° W · Dakar, Sénégal</p>
-        <a href="contact.html" class="footer__legal">Mentions légales</a>
+        <nav class="footer__legal-links" aria-label="Informations légales">
+          <a href="mentions-legales.html" class="footer__legal">Mentions légales</a>
+          <a href="confidentialite.html" class="footer__legal">Confidentialité</a>
+          <button type="button" class="footer__legal footer__top" data-scroll-top>Haut de page <span aria-hidden="true">↑</span></button>
+        </nav>
       </div>
 
     </div>
   </footer>
+
+  <!-- Bouton WhatsApp flottant (assets/js/whatsapp.js) : apparaît après le
+       premier écran, s'efface au bas du pied de page.
+       TODO : remplacer 221770000000 par le vrai numéro WhatsApp du cabinet
+       (indicatif + numéro, sans « + » ni espaces) — ici et sur contact.html. -->
+  <a class="wa" href="https://wa.me/221770000000?text=Bonjour%20Grey%20Concrete%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer" aria-label="Écrire à Grey Concrete sur WhatsApp (nouvel onglet)">
+    <span class="wa__label" aria-hidden="true">Écrire sur WhatsApp</span>
+    <span class="wa__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+  </a>
+  <!-- @/inclure -->
 
   <script type="module" src="../assets/js/main.js"></script>
 </body>
